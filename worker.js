@@ -28,7 +28,7 @@ export default { async fetch(request, env) {
         "خروجی فقط JSON معتبر با کلیدهای hooks (آرایه 5تایی)، script، caption، hashtags، cover، edit باشد.",
         "سناریو طبیعی و مناسب گویندگی فارسی باشد؛ از ادعاهای ساختگی درباره بازی پرهیز کن.",
         JSON.stringify({game:body.game,platform:body.platform,format:body.format,tone:body.tone,topic:body.topic,duration:body.duration,goal:body.goal})
-      ].join("\\n");
+      ].join("\n");
       content=[{type:"input_text",text:brief}];
     } else if(body.mode==="analyze_video") {
       if(!Array.isArray(body.frames)||body.frames.length<1||body.frames.length>5) return Response.json({error:"Please send 1 to 5 frames."},{status:400,headers:cors});
@@ -44,7 +44,7 @@ export default { async fetch(request, env) {
     });
     const data=await response.json();
     if(!response.ok) return Response.json({error:data.error?.message||"OpenAI request failed"},{status:response.status,headers:cors});
-    const result=(data.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join("\\n");
+    const result=(data.output||[]).flatMap(x=>x.content||[]).filter(x=>x.type==="output_text").map(x=>x.text).join("\n");
     if(!result) return Response.json({error:"The AI returned an empty response."},{status:502,headers:cors});
     return Response.json({result},{headers:cors});
   } catch(e) {
