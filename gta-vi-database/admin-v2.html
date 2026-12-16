@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090d"><title>پنل مدیریت جدید | EmiX.VI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#09090d;--panel:#121219;--panel2:#191922;--line:#292933;--muted:#9292a2;--text:#f6f6fa;--red:#ff334f;--orange:#ff8a3d;--green:#32c98b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#42131d55,transparent 38%),var(--bg);color:var(--text);font-family:Vazirmatn,sans-serif;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.side{border-left:1px solid var(--line);background:#0d0d12;padding:22px 15px;position:sticky;top:0;height:100vh}.brand{font-weight:900;letter-spacing:1px;font-size:19px;padding:8px 12px}.brand span{color:var(--red)}.subbrand{font-size:10px;color:var(--muted);padding:0 12px 25px}.nav{display:grid;gap:7px}.nav button{width:100%;text-align:right;background:transparent;color:#b8b8c5;border:1px solid transparent;border-radius:10px;padding:12px;font-size:12px}.nav button.active,.nav button:hover{background:#251217;border-color:#5a202b;color:white}.nav button:disabled{opacity:.42;cursor:not-allowed}.nav .ico{display:inline-block;width:25px}.side-foot{position:absolute;bottom:20px;right:15px;left:15px;color:var(--muted);font-size:10px;line-height:2}.main{min-width:0;padding:24px clamp(14px,3vw,38px) 50px;max-width:1500px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--red);font-size:10px;letter-spacing:2px}.top h1{font-size:25px;margin:5px 0}.muted{color:var(--muted);font-size:11px;line-height:1.9}.user-pill{border:1px solid var(--line);border-radius:999px;padding:9px 13px;font-size:11px;color:#ddd}.btn{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:var(--panel2);color:white;font-size:11px}.btn:hover{border-color:#6a3941}.btn.primary{background:linear-gradient(110deg,#c91e39,var(--red));border:0}.btn.good{background:#123d30;border-color:#1b684d}.btn.danger{background:#42151d;border-color:#742332}.btn:disabled{opacity:.5;cursor:wait}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:20px 0}.stat,.panel{background:linear-gradient(145deg,#17171f,#111117);border:1px solid var(--line);border-radius:15px;padding:17px}.stat small{color:var(--muted);font-size:10px}.stat strong{display:block;font-size:28px;margin-top:5px}.stat .hint{font-size:10px;color:var(--muted)}.section{display:none}.section.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:5px 0 16px}.section-head h2{font-size:17px;margin:0}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.field{background:#0b0b10;color:white;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:11px;min-width:160px}.field:focus{outline:1px solid var(--red);border-color:var(--red)}.list{display:grid;gap:10px}.item{display:grid;grid-template-columns:64px minmax(0,1fr);gap:13px;align-items:start;padding:13px;border:1px solid var(--line);border-radius:12px;background:#0d0d13}.thumb{width:64px;height:64px;border-radius:9px;background:#24242e;object-fit:cover}.item h3{font-size:13px;margin:1px 0 5px}.item p{font-size:11px;color:#b6b6c3;line-height:1.8;margin:6px 0}.meta{font-size:10px;color:var(--muted)}.actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px}.note{min-width:min(100%,240px);max-width:100%;background:#09090d;color:white;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:11px}.tag{display:inline-block;border-radius:999px;padding:3px 8px;font-size:9px;background:#252530;color:#c7c7d2}.tag.green{background:#123b2d;color:#73e0b1}.tag.red{background:#42151d;color:#ff9baa}.tag.orange{background:#422b18;color:#ffc18a}.empty{padding:30px;text-align:center;border:1px dashed #363641;border-radius:12px;color:var(--muted);font-size:11px;line-height:2}.alert{border:1px solid #6b3b20;background:#26190f;color:#ffd2a8;border-radius:11px;padding:12px 14px;font-size:11px;line-height:1.9;margin:12px 0}.error{border-color:#742332;background:#2c1117;color:#ffb4be}.login{max-width:460px;margin:10vh auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:25px}.login h1{font-size:20px}.login .field{width:100%;margin:7px 0}.hidden{display:none!important}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:11px}th,td{text-align:right;padding:12px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--muted);font-weight:500}.footnote{margin-top:16px;color:var(--muted);font-size:10px;line-height:2}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.side{position:relative;height:auto;padding:12px;border-left:0;border-bottom:1px solid var(--line)}.brand{display:inline-block}.subbrand{display:inline-block;padding:0 8px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto}.side-foot{display:none}.main{padding-top:18px}}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.top{align-items:flex-start;flex-direction:column}.item{grid-template-columns:48px minmax(0,1fr)}.thumb{width:48px;height:48px}.top h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div id="loginView" class="login hidden">
+<div class="eyebrow">EMIX.VI · SECURE ACCESS</div><h1>ورود به مرکز مدیریت</h1><p class="muted">با همان حساب کاربری EmiX.VI وارد شو. فقط حساب دارای نقش admin اجازه ورود دارد.</p>
+<form id="loginForm"><input class="field" id="email" type="email" autocomplete="username" placeholder="ایمیل حساب" required><input class="field" id="password" type="password" autocomplete="current-password" placeholder="رمز عبور" required><button class="btn primary" style="width:100%;margin-top:10px">ورود امن</button></form>
+<div id="loginError" class="alert error hidden"></div>
+</div>
+<div id="app" class="shell hidden">
+<aside class="side"><div class="brand">EMI<span>X</span>.VI</div><div class="subbrand">ADMIN CONTROL CENTER</div>
+<nav class="nav">
+<button class="active" data-page="overview"><span class="ico">◈</span> نمای کلی</button>
+<button data-page="submissions"><span class="ico">🚘</span> بررسی خودروها</button>
+<button data-page="users"><span class="ico">♙</span> کاربران</button>
+<button disabled title="تا زمان تأیید ساختار جدول‌ها فعال نمی‌شود"><span class="ico">▤</span> اخبار و محتوا</button>
+<button disabled title="تا زمان تأیید ساختار جدول‌ها فعال نمی‌شود"><span class="ico">⌖</span> مکان‌ها و نقشه</button>
+<button disabled title="تا زمان تأیید ساختار جدول‌ها فعال نمی‌شود"><span class="ico">✉</span> پیام‌ها و پشتیبانی</button>
+</nav><div class="side-foot">نسخه بازسازی‌شده · محیط آزمایشی<br>هیچ تغییری روی نسخه اصلی اعمال نمی‌شود.</div></aside>
+<main class="main">
+<header class="top"><div><div class="eyebrow">PRIVATE MANAGEMENT</div><h1 id="pageTitle">نمای کلی</h1><div class="muted" id="statusLine">در حال بررسی نشست و سطح دسترسی…</div></div><div class="toolbar"><span class="user-pill" id="adminIdentity">مدیر</span><button class="btn" id="refreshBtn">↻ بروزرسانی</button><button class="btn danger" id="logoutBtn">خروج</button></div></header>
+<div id="globalError" class="alert error hidden"></div>
+<section class="section active" id="overview">
+<div class="stats">
+<div class="stat"><small>کل کاربران ثبت‌شده</small><strong id="userCount">—</strong><span class="hint">از جدول profiles</span></div>
+<div class="stat"><small>در انتظار بررسی</small><strong id="pendingCount">—</strong><span class="hint">ارسال‌های جدید</span></div>
+<div class="stat"><small>تأییدشده‌ها</small><strong id="approvedCount">—</strong><span class="hint">خودروهای منتشرشده</span></div>
+</div>
+<div class="panel"><div class="section-head"><h2>وضعیت سامانه</h2><span class="tag green">اتصال اولیه</span></div><p class="muted">این نسخه فقط از جدول‌ها و ستون‌هایی استفاده می‌کند که در schema.sql فعلی مخزن تعریف شده‌اند. بخش‌های دیگر بعد از بررسی ساختار واقعی دیتابیس فعال می‌شوند.</p><div id="healthChecks" class="list"></div></div>
+<div class="alert">نکته امنیتی: نمایش این صفحه به‌تنهایی مجوز دسترسی ایجاد نمی‌کند. کنترل اصلی باید توسط Row Level Security دیتابیس انجام شود. کلید محرمانه یا service_role در این فایل استفاده نشده است.</div>
+</section>
+<section class="section" id="submissions">
+<div class="section-head"><div><h2>مدیریت ارسال‌های خودرو</h2><div class="muted">بررسی، تأیید یا رد عکس‌های ارسالی کاربران</div></div>
+<div class="toolbar"><select class="field" id="statusFilter"><option value="pending">در انتظار بررسی</option><option value="approved">تأییدشده</option><option value="rejected">ردشده</option><option value="all">همه موارد</option></select><button class="btn" id="loadSubmissions">بارگذاری</button></div></div>
+<div class="list" id="submissionList"><div class="empty">در حال بارگذاری…</div></div>
+</section>
+<section class="section" id="users">
+<div class="section-head"><div><h2>کاربران</h2><div class="muted">فهرست محدود و فقط‌خواندنی؛ بدون نمایش ایمیل یا اطلاعات حساس</div></div><button class="btn" id="loadUsers">بارگذاری کاربران</button></div>
+<div class="panel table-wrap"><table><thead><tr><th>شناسه</th><th>نام کاربری</th><th>نقش</th><th>تاریخ عضویت</th></tr></thead><tbody id="userRows"><tr><td colspan="4" class="muted">برای دریافت فهرست، بارگذاری را بزن.</td></tr></tbody></table></div>
+<div class="footnote">ویرایش نقش، مسدودسازی حساب و حذف کاربر در این نسخه عمداً فعال نیست؛ این عملیات به API سمت سرور و سیاست‌های دسترسی تأییدشده نیاز دارد.</div>
+</section>
+</main></div>
+<script src="./supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),cfg=window.EMIX_SUPABASE_CONFIG;
+const loginView=$('#loginView'),app=$('#app');
+let db=null,adminUser=null;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date=v=>v?new Date(v).toLocaleString('fa-IR'):'—';
+const showError=(el,msg)=>{el.textContent=msg;el.classList.remove('hidden')};
+const clearError=el=>{el.textContent='';el.classList.add('hidden')};
+const explain=e=>e?.message||e?.details||'خطای نامشخص';
+function setPage(name){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name));$('#pageTitle').textContent=({overview:'نمای کلی',submissions:'بررسی خودروها',users:'کاربران'})[name]||'مدیریت';}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
+async function requireAdmin(){
+ if(!cfg?.url||!cfg?.anonKey)throw new Error('تنظیمات عمومی Supabase در supabase-config.js کامل نیست.');
+ if(!window.supabase?.createClient)throw new Error('کتابخانه Supabase بارگذاری نشد؛ اتصال اینترنت یا CDN را بررسی کن.');
+ db=window.supabase.createClient(cfg.url,cfg.anonKey);
+ const {data:{user},error}=await db.auth.getUser();
+ if(error)throw error;
+ if(!user){loginView.classList.remove('hidden');return false;}
+ const {data:profile,error:pError}=await db.from('profiles').select('username,role').eq('id',user.id).maybeSingle();
+ if(pError)throw new Error('بررسی نقش مدیر ناموفق بود: '+explain(pError));
+ if(profile?.role!=='admin')throw new Error('این حساب نقش admin ندارد. هیچ دسترسی مدیریتی فعال نشد.');
+ adminUser={...user,...profile};
+ $('#adminIdentity').textContent='@'+(profile.username||'admin');
+ $('#statusLine').textContent='نشست تأیید شد · دسترسی مدیر فعال است';
+ loginView.classList.add('hidden');app.classList.remove('hidden');
+ return true;
+}
+async function loadStats(){
+ const checks=[];
+ const [users,pending,approved]=await Promise.all([
+ db.from('profiles').select('id',{count:'exact',head:true}),
+ db.from('vehicle_submissions').select('id',{count:'exact',head:true}).eq('status','pending'),
+ db.from('vehicle_submissions').select('id',{count:'exact',head:true}).eq('status','approved')
+ ]);
+ $('#userCount').textContent=users.error?'!':(users.count??0);
+ $('#pendingCount').textContent=pending.error?'!':(pending.count??0);
+ $('#approvedCount').textContent=approved.error?'!':(approved.count??0);
+ for(const [name,res] of [['profiles',users],['vehicle_submissions / pending',pending],['vehicle_submissions / approved',approved]]){
+  checks.push('<div class="item"><div class="thumb" style="display:grid;place-items:center">◉</div><div><h3>'+esc(name)+'</h3><span class="tag '+(res.error?'red':'green')+'">'+(res.error?'خطا در دسترسی':'دسترسی موفق')+'</span><p class="meta">'+(res.error?esc(explain(res.error)):'پاسخ دیتابیس دریافت شد')+'</p></div></div>');
+ }
+ $('#healthChecks').innerHTML=checks.join('');
+}
+async function loadSubmissions(){
+ const root=$('#submissionList');root.innerHTML='<div class="empty">در حال دریافت اطلاعات…</div>';
+ const status=$('#statusFilter').value;
+ let query=db.from('vehicle_submissions').select('id,user_id,username,title,description,image_path,status,admin_note,created_at,reviewed_at').order('created_at',{ascending:false}).limit(100);
+ if(status!=='all')query=query.eq('status',status);
+ const {data,error}=await query;
+ if(error){root.innerHTML='<div class="empty">دریافت ارسال‌ها ناموفق بود.<br>'+esc(explain(error))+'</div>';return;}
+ if(!data?.length){root.innerHTML='<div class="empty">موردی در این دسته وجود ندارد.</div>';return;}
+ const items=await Promise.all(data.map(async item=>{
+  let image='';
+  if(item.image_path){const {data:img,error:imgError}=await db.storage.from('vehicle-submissions').createSignedUrl(item.image_path,300);if(!imgError)image=img?.signedUrl||'';}
+  return {...item,image};
+ }));
+ root.innerHTML=items.map(x=>'<article class="item" data-id="'+esc(x.id)+'">'+(x.image?'<img class="thumb" src="'+esc(x.image)+'" alt="تصویر ارسالی">':'<div class="thumb" aria-label="بدون تصویر"></div>')+'<div><div class="meta">@'+esc(x.username)+' · '+esc(date(x.created_at))+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.description||'بدون توضیحات')+'</p><span class="tag '+(x.status==='approved'?'green':x.status==='rejected'?'red':'orange')+'">'+({pending:'در انتظار بررسی',approved:'تأیید شده',rejected:'رد شده'}[x.status]||esc(x.status))+'</span><div class="actions"><input class="note" maxlength="500" placeholder="یادداشت مدیر" value="'+esc(x.admin_note||'')+'">'+(x.status!=='approved'?'<button class="btn good" data-action="approved">تأیید و انتشار</button>':'')+(x.status!=='rejected'?'<button class="btn danger" data-action="rejected">رد ارسال</button>':'')+'</div></div></article>').join('');
+ root.querySelectorAll('[data-action]').forEach(button=>button.addEventListener('click',async()=>{
+  const card=button.closest('[data-id]'),id=card.dataset.id,note=card.querySelector('.note').value;
+  const next=button.dataset.action;
+  if(!confirm(next==='approved'?'این ارسال تأیید و در گالری عمومی منتشر شود؟':'این ارسال رد شود؟'))return;
+  button.disabled=true;
+  const {data:updated,error:updateError}=await db.from('vehicle_submissions').update({status:next,admin_note:note,reviewed_at:new Date().toISOString()}).eq('id',id).select('id').maybeSingle();
+  if(updateError){alert('ذخیره انجام نشد: '+explain(updateError));button.disabled=false;return;}
+  if(!updated){alert('هیچ ردیفی تغییر نکرد. سیاست SELECT/UPDATE دیتابیس یا دسترسی مدیر را بررسی کن.');button.disabled=false;return;}
+  await Promise.all([loadSubmissions(),loadStats()]);
+ }));
+}
+async function loadUsers(){
+ const body=$('#userRows');body.innerHTML='<tr><td colspan="4">در حال دریافت…</td></tr>';
+ const {data,error}=await db.from('profiles').select('id,username,role,created_at').order('created_at',{ascending:false}).limit(200);
+ if(error){body.innerHTML='<tr><td colspan="4">'+esc(explain(error))+'</td></tr>';return;}
+ if(!data?.length){body.innerHTML='<tr><td colspan="4">کاربری پیدا نشد.</td></tr>';return;}
+ body.innerHTML=data.map(u=>'<tr><td>'+esc(u.id.slice(0,8))+'…</td><td>@'+esc(u.username)+'</td><td><span class="tag '+(u.role==='admin'?'orange':'')+'">'+esc(u.role)+'</span></td><td>'+esc(date(u.created_at))+'</td></tr>').join('');
+}
+$('#loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();clearError($('#loginError'));
+ try{
+  if(!db){if(!cfg?.url||!cfg?.anonKey)throw new Error('تنظیمات Supabase پیدا نشد.');db=window.supabase.createClient(cfg.url,cfg.anonKey);}
+  const {error}=await db.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});
+  if(error)throw error;
+  const ok=await requireAdmin();if(ok){await loadStats();await loadSubmissions();}
+ }catch(err){showError($('#loginError'),explain(err));}
+});
+$('#logoutBtn').addEventListener('click',async()=>{if(db)await db.auth.signOut();location.reload();});
+$('#refreshBtn').addEventListener('click',async()=>{clearError($('#globalError'));try{await Promise.all([loadStats(),loadSubmissions()]);}catch(e){showError($('#globalError'),explain(e));}});
+$('#loadSubmissions').addEventListener('click',loadSubmissions);
+$('#statusFilter').addEventListener('change',loadSubmissions);
+$('#loadUsers').addEventListener('click',loadUsers);
+(async()=>{
+ try{const ok=await requireAdmin();if(ok){await loadStats();await loadSubmissions();}}
+ catch(e){app.classList.add('hidden');loginView.classList.remove('hidden');showError($('#loginError'),explain(e));}
+})();
+})();
+</script>
+</body></html>
