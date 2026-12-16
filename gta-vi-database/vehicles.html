@@ -49,11 +49,11 @@ footer{border-color:#ffffff15;color:#a8adbd}footer .join{border-radius:12px}
 <div class="modal" id="modal"><article class="dialog" id="dialog"></article></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let all=[],filtered=[],kind='all',page=1,selected=null;const perPage=24;
+let all=[],filtered=[],kind=new URLSearchParams(location.search).get('kind')||'all',page=1,selected=null;const perPage=24;if(!['all','car','moto','other'].includes(kind))kind='all';
 function category(x){
  const s=[x.name,x.type,x.description].join(' ').toLowerCase();
- if(/motorcycle|motorbike|scooter|bike|manchez|avarus|daemon|carbon rs|bati|faggio|sanchez|nagasaki|dirt.?bike|chopper|double t|enduro|fcr 1000|lectro|nightblade|zombie chopper|endurex|cruiser/.test(s))return 'moto';
- if(/boat|dinghy|jet ski|seashark|yacht|tug|marquis|watercraft|helicopter|plane|aircraft|volatus|mammatus|maverick|frogger|buzzard|hydra|hangar/.test(s))return 'other';
+ if(/motorcycle|motorbike|motorcycle|scooter|manchez|avarus|daemon|carbon rs|bati|faggio|sanchez|nagasaki|dirt.?bike|chopper|double t|enduro|fcr 1000|lectro|nightblade|zombie bobber|zombie chopper|cruiser|sovereign|scorcher|seashark/.test(s))return 'moto';
+ if(/boat|dinghy|jet ski|yacht|tug|marquis|watercraft|helicopter|plane|aircraft|volatus|mammatus|maverick|frogger|buzzard|hydra|hangar|sea sparrow|seasparrow/.test(s))return 'other';
  return 'car';
 }
 function emoji(k){return k==='moto'?'🏍️':k==='other'?'🚤':'🚘'}
@@ -84,7 +84,7 @@ const VEHICLE_IMAGE_MATCHES=[
  ['electric bike','https://gta6journal.com/media/wiki/vehicles/electric-bike.webp'],
  ['electric scooter','https://gta6journal.com/media/wiki/vehicles/electric-scooter.webp'],
 ];
-function vehicleImageFor(x){const n=String(x.name||'').toLowerCase();return VEHICLE_IMAGE_MATCHES.find(([key])=>n.includes(key))?.[1]||''}
+function vehicleImageFor(x){const n=String(x.name||'').toLowerCase();const known=VEHICLE_IMAGE_MATCHES.find(([key])=>n.includes(key))?.[1];return known||(x.id?'https://gta6.fbritoferreira.com/screenshots/'+encodeURIComponent(x.id)+'.webp':'')}
 function vehicleArt(x,k){
  const src=vehicleImageFor(x);
  return '<div class="art">'+(src?'<img class="vehicle-photo" src="'+src+'" alt="'+esc(x.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'vehicle-fallback\',innerHTML:\'<span>'+emoji(k)+'</span><small>تصویر مرجع در دسترس نیست</small>\'}))">':'<div class="vehicle-fallback"><span>'+emoji(k)+'</span><small>تصویر مرجع در دیتابیس موجود نیست</small></div>')+'<span class="tag">تصویر مرجع · جامعه طرفداران</span></div>';
@@ -94,7 +94,7 @@ function render(){
  const q=$('#q').value.trim().toLowerCase();
  filtered=all.filter(x=>(kind==='all'||category(x)===kind)&&(!q||[x.name,x.type,x.description,x.region].join(' ').toLowerCase().includes(q)));
  const pages=Math.max(1,Math.ceil(filtered.length/perPage));page=Math.min(page,pages);
- $('#count').textContent=filtered.length.toLocaleString('fa-IR')+' وسیله · '+all.length.toLocaleString('fa-IR')+' در آرشیو';
+ const counts={car:all.filter(x=>category(x)==='car').length,moto:all.filter(x=>category(x)==='moto').length,other:all.filter(x=>category(x)==='other').length};$('#count').textContent=filtered.length.toLocaleString('fa-IR')+' نتیجه · '+all.length.toLocaleString('fa-IR')+' وسیله | 🚗 '+counts.car.toLocaleString('fa-IR')+' ماشین · 🏍️ '+counts.moto.toLocaleString('fa-IR')+' موتور · 🚤 '+counts.other.toLocaleString('fa-IR')+' سایر';
  $('#page').textContent=page.toLocaleString('fa-IR')+' / '+pages.toLocaleString('fa-IR');
  $('#prev').disabled=page===1;$('#next').disabled=page===pages;
  const items=filtered.slice((page-1)*perPage,page*perPage);
@@ -111,7 +111,7 @@ function openItem(x){
 }
 $('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')};
 $('#q').oninput=()=>{page=1;render()};
-document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{kind=b.dataset.kind;page=1;document.querySelectorAll('[data-kind]').forEach(t=>t.classList.toggle('active',t===b));render()});
+document.querySelectorAll('[data-kind]').forEach(b=>{b.classList.toggle('active',b.dataset.kind===kind);b.onclick=()=>{kind=b.dataset.kind;page=1;const u=new URL(location.href);if(kind==='all')u.searchParams.delete('kind');else u.searchParams.set('kind',kind);history.replaceState({},'',u);document.querySelectorAll('[data-kind]').forEach(t=>t.classList.toggle('active',t===b));render()}});
 $('#reset').onclick=()=>{$('#q').value='';kind='all';page=1;document.querySelectorAll('[data-kind]').forEach(t=>t.classList.toggle('active',t.dataset.kind==='all'));render()};
 $('#prev').onclick=()=>{page--;render();window.scrollTo({top:250,behavior:'smooth'})};
 $('#next').onclick=()=>{page++;render();window.scrollTo({top:250,behavior:'smooth'})};
