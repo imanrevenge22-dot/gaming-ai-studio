@@ -25,9 +25,8 @@
 <button class="active" data-page="overview"><span class="ico">◈</span> نمای کلی</button>
 <button data-page="submissions"><span class="ico">🚘</span> بررسی خودروها</button>
 <button data-page="users"><span class="ico">♙</span> کاربران</button>
-<button disabled title="تا زمان تأیید ساختار جدول‌ها فعال نمی‌شود"><span class="ico">▤</span> اخبار و محتوا</button>
-<button disabled title="تا زمان تأیید ساختار جدول‌ها فعال نمی‌شود"><span class="ico">⌖</span> مکان‌ها و نقشه</button>
-<button disabled title="تا زمان تأیید ساختار جدول‌ها فعال نمی‌شود"><span class="ico">✉</span> پیام‌ها و پشتیبانی</button>
+<button data-page="reports"><span class="ico">⚑</span> گزارش‌های کاربران</button>
+<button data-page="users"><span class="ico">♙</span> کاربران و مدیریت</button>
 </nav><div class="side-foot">نسخه بازسازی‌شده · محیط آزمایشی<br>هیچ تغییری روی نسخه اصلی اعمال نمی‌شود.</div></aside>
 <main class="main">
 <header class="top"><div><div class="eyebrow">PRIVATE MANAGEMENT</div><h1 id="pageTitle">نمای کلی</h1><div class="muted" id="statusLine">در حال بررسی نشست و سطح دسترسی…</div></div><div class="toolbar"><span class="user-pill" id="adminIdentity">مدیر</span><button class="btn" id="refreshBtn">↻ بروزرسانی</button><button class="btn danger" id="logoutBtn">خروج</button></div></header>
@@ -47,9 +46,13 @@
 <div class="list" id="submissionList"><div class="empty">در حال بارگذاری…</div></div>
 </section>
 <section class="section" id="users">
-<div class="section-head"><div><h2>کاربران</h2><div class="muted">فهرست محدود و فقط‌خواندنی؛ بدون نمایش ایمیل یا اطلاعات حساس</div></div><button class="btn" id="loadUsers">بارگذاری کاربران</button></div>
-<div class="panel table-wrap"><table><thead><tr><th>شناسه</th><th>نام کاربری</th><th>نقش</th><th>تاریخ عضویت</th></tr></thead><tbody id="userRows"><tr><td colspan="4" class="muted">برای دریافت فهرست، بارگذاری را بزن.</td></tr></tbody></table></div>
-<div class="footnote">ویرایش نقش، مسدودسازی حساب و حذف کاربر در این نسخه عمداً فعال نیست؛ این عملیات به API سمت سرور و سیاست‌های دسترسی تأییدشده نیاز دارد.</div>
+<div class="section-head"><div><h2>کاربران و مدیریت حساب</h2><div class="muted">جست‌وجو، مشاهده وضعیت و مسدودسازی امن از طریق توابع مدیریتی دیتابیس</div></div><div class="toolbar"><input class="field" id="userSearch" placeholder="نام کاربری یا نام نمایشی…"><button class="btn" id="loadUsers">جست‌وجو</button></div></div>
+<div class="list" id="userList"><div class="empty">برای مشاهده کاربران، جست‌وجو را بزن.</div></div>
+<div class="footnote">مدت صفر یعنی مسدودسازی دائمی. مدیر نمی‌تواند حساب خودش را مسدود کند. همه عملیات از توابع دارای کنترل دسترسی مدیر انجام می‌شوند.</div>
+</section>
+<section class="section" id="reports">
+<div class="section-head"><div><h2>گزارش‌های کاربران</h2><div class="muted">رسیدگی به گزارش‌های ثبت‌شده و ثبت یادداشت مدیریتی</div></div><div class="toolbar"><select class="field" id="reportFilter"><option value="open">باز</option><option value="reviewing">در حال بررسی</option><option value="resolved">رسیدگی‌شده</option><option value="dismissed">ردشده</option><option value="all">همه گزارش‌ها</option></select><button class="btn" id="loadReports">بارگذاری گزارش‌ها</button></div></div>
+<div class="list" id="reportList"><div class="empty">در حال بارگذاری…</div></div>
 </section>
 </main></div>
 <script src="./supabase-config.js"></script>
@@ -65,7 +68,7 @@ const date=v=>v?new Date(v).toLocaleString('fa-IR'):'—';
 const showError=(el,msg)=>{el.textContent=msg;el.classList.remove('hidden')};
 const clearError=el=>{el.textContent='';el.classList.add('hidden')};
 const explain=e=>e?.message||e?.details||'خطای نامشخص';
-function setPage(name){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name));$('#pageTitle').textContent=({overview:'نمای کلی',submissions:'بررسی خودروها',users:'کاربران'})[name]||'مدیریت';}
+function setPage(name){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name));$('#pageTitle').textContent=({overview:'نمای کلی',submissions:'بررسی خودروها',users:'کاربران و مدیریت حساب',reports:'گزارش‌های کاربران'})[name]||'مدیریت';}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
 async function requireAdmin(){
  if(!cfg?.url||!cfg?.anonKey)throw new Error('تنظیمات عمومی Supabase در supabase-config.js کامل نیست.');
@@ -124,11 +127,42 @@ async function loadSubmissions(){
  }));
 }
 async function loadUsers(){
- const body=$('#userRows');body.innerHTML='<tr><td colspan="4">در حال دریافت…</td></tr>';
- const {data,error}=await db.from('profiles').select('id,username,role,created_at').order('created_at',{ascending:false}).limit(200);
- if(error){body.innerHTML='<tr><td colspan="4">'+esc(explain(error))+'</td></tr>';return;}
- if(!data?.length){body.innerHTML='<tr><td colspan="4">کاربری پیدا نشد.</td></tr>';return;}
- body.innerHTML=data.map(u=>'<tr><td>'+esc(u.id.slice(0,8))+'…</td><td>@'+esc(u.username)+'</td><td><span class="tag '+(u.role==='admin'?'orange':'')+'">'+esc(u.role)+'</span></td><td>'+esc(date(u.created_at))+'</td></tr>').join('');
+ const root=$('#userList');root.innerHTML='<div class="empty">در حال جست‌وجو…</div>';
+ const {data,error}=await db.rpc('admin_search_users',{p_search:$('#userSearch').value.trim()});
+ if(error){root.innerHTML='<div class="empty">جست‌وجوی کاربران ناموفق بود.<br>'+esc(explain(error))+'</div>';return;}
+ if(!data?.length){root.innerHTML='<div class="empty">کاربری با این مشخصات پیدا نشد.</div>';return;}
+ root.innerHTML=data.map(u=>'<article class="item" data-user="'+esc(u.id)+'"><div class="thumb" style="display:grid;place-items:center">♙</div><div><div class="meta">'+esc(date(u.created_at))+'</div><h3>@'+esc(u.username)+(u.display_name?' · '+esc(u.display_name):'')+'</h3><span class="tag '+(u.is_banned?'red':'green')+'">'+(u.is_banned?'حساب مسدود است':'حساب فعال')+'</span>'+(u.is_banned?'<p>دلیل: '+esc(u.ban_reason||'ثبت نشده')+'<br>تا: '+(u.banned_until?esc(date(u.banned_until)):'دائمی')+'</p>':'')+'<div class="actions">'+(u.is_banned?'<button class="btn good" data-unban>رفع مسدودی</button>':'<select class="field" data-duration><option value="24">۲۴ ساعت</option><option value="168">۷ روز</option><option value="720">۳۰ روز</option><option value="0">دائمی</option></select><input class="note" data-reason maxlength="300" placeholder="دلیل مسدودسازی (اختیاری)"><button class="btn danger" data-ban>مسدودسازی</button>')+'</div></div></article>').join('');
+ root.querySelectorAll('[data-ban]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const card=btn.closest('[data-user]'),id=card.dataset.user,duration=Number(card.querySelector('[data-duration]').value),reason=card.querySelector('[data-reason]').value.trim();
+  if(!confirm(duration===0?'این حساب برای همیشه مسدود شود؟':'این حساب برای مدت انتخاب‌شده مسدود شود؟'))return;
+  btn.disabled=true;
+  const {data,error}=await db.rpc('admin_set_user_ban',{p_target_user:id,p_duration_hours:duration,p_reason:reason});
+  if(error||data!==true){alert('مسدودسازی انجام نشد: '+(error?explain(error):'پاسخ دیتابیس تأیید نشد'));btn.disabled=false;return;}
+  await loadUsers();
+ }));
+ root.querySelectorAll('[data-unban]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const id=btn.closest('[data-user]').dataset.user;if(!confirm('مسدودی این حساب برداشته شود؟'))return;
+  btn.disabled=true;const {data,error}=await db.rpc('admin_unban_user',{p_target_user:id});
+  if(error||data!==true){alert('رفع مسدودی انجام نشد: '+(error?explain(error):'پاسخ دیتابیس تأیید نشد'));btn.disabled=false;return;}
+  await loadUsers();
+ }));
+}
+async function loadReports(){
+ const root=$('#reportList');root.innerHTML='<div class="empty">در حال دریافت گزارش‌ها…</div>';
+ const status=$('#reportFilter').value;
+ let query=db.from('user_reports').select('id,reporter_id,target_user_id,message_id,reason,details,status,admin_note,created_at,reviewed_at').order('created_at',{ascending:false}).limit(100);
+ if(status!=='all')query=query.eq('status',status);
+ const {data,error}=await query;
+ if(error){root.innerHTML='<div class="empty">دریافت گزارش‌ها ناموفق بود.<br>'+esc(explain(error))+'</div>';return;}
+ if(!data?.length){root.innerHTML='<div class="empty">گزارشی در این دسته وجود ندارد.</div>';return;}
+ root.innerHTML=data.map(r=>'<article class="item" data-report="'+esc(r.id)+'"><div class="thumb" style="display:grid;place-items:center">⚑</div><div><div class="meta">'+esc(date(r.created_at))+' · گزارش‌دهنده '+esc(r.reporter_id.slice(0,8))+'…</div><h3>گزارش کاربر '+esc(r.target_user_id.slice(0,8))+'…</h3><p>دلیل: '+esc(r.reason)+'<br>'+esc(r.details||'بدون توضیحات')+(r.message_id?'<br>شناسه پیام مرتبط: '+esc(r.message_id.slice(0,8))+'…':'')+'</p><span class="tag '+(r.status==='resolved'?'green':r.status==='dismissed'?'red':'orange')+'">'+esc(r.status)+'</span><div class="actions"><input class="note" data-report-note maxlength="500" placeholder="یادداشت مدیر" value="'+esc(r.admin_note||'')+'"><select class="field" data-report-status><option value="open" '+(r.status==='open'?'selected':'')+'>باز</option><option value="reviewing" '+(r.status==='reviewing'?'selected':'')+'>در حال بررسی</option><option value="resolved" '+(r.status==='resolved'?'selected':'')+'>رسیدگی‌شده</option><option value="dismissed" '+(r.status==='dismissed'?'selected':'')+'>رد گزارش</option></select><button class="btn primary" data-save-report>ذخیره</button></div></div></article>').join('');
+ root.querySelectorAll('[data-save-report]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const card=btn.closest('[data-report]'),id=card.dataset.report,status=card.querySelector('[data-report-status]').value,note=card.querySelector('[data-report-note]').value.trim();
+  btn.disabled=true;
+  const {data:updated,error:updateError}=await db.from('user_reports').update({status,admin_note:note,reviewed_at:new Date().toISOString()}).eq('id',id).select('id').maybeSingle();
+  if(updateError||!updated){alert('ذخیره گزارش انجام نشد: '+(updateError?explain(updateError):'هیچ ردیفی تغییر نکرد'));btn.disabled=false;return;}
+  await loadReports();
+ }));
 }
 $('#loginForm').addEventListener('submit',async e=>{
  e.preventDefault();clearError($('#loginError'));
@@ -136,7 +170,7 @@ $('#loginForm').addEventListener('submit',async e=>{
   if(!db){if(!cfg?.url||!cfg?.anonKey)throw new Error('تنظیمات Supabase پیدا نشد.');db=window.supabase.createClient(cfg.url,cfg.anonKey);}
   const {error}=await db.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});
   if(error)throw error;
-  const ok=await requireAdmin();if(ok){await loadStats();await loadSubmissions();}
+  const ok=await requireAdmin();if(ok){await loadStats();await loadSubmissions();await loadUsers();await loadReports();}
  }catch(err){showError($('#loginError'),explain(err));}
 });
 $('#logoutBtn').addEventListener('click',async()=>{if(db)await db.auth.signOut();location.reload();});
@@ -144,8 +178,11 @@ $('#refreshBtn').addEventListener('click',async()=>{clearError($('#globalError')
 $('#loadSubmissions').addEventListener('click',loadSubmissions);
 $('#statusFilter').addEventListener('change',loadSubmissions);
 $('#loadUsers').addEventListener('click',loadUsers);
+$('#userSearch').addEventListener('keydown',e=>{if(e.key==='Enter')loadUsers();});
+$('#loadReports').addEventListener('click',loadReports);
+$('#reportFilter').addEventListener('change',loadReports);
 (async()=>{
- try{const ok=await requireAdmin();if(ok){await loadStats();await loadSubmissions();}}
+ try{const ok=await requireAdmin();if(ok){await loadStats();await loadSubmissions();await loadUsers();await loadReports();}}
  catch(e){app.classList.add('hidden');loginView.classList.remove('hidden');showError($('#loginError'),explain(e));}
 })();
 })();
