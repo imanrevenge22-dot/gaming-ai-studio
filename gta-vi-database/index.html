@@ -253,7 +253,19 @@ footer{padding:24px clamp(16px,5vw,76px);background:#0d0f11;border-top:1px solid
 @keyframes contactButtonGlow{0%,100%{box-shadow:0 0 0 #ffffff00}50%{box-shadow:0 4px 18px #ffffff0b}}
 @media(max-width:760px){.contact{min-height:166px;padding:17px}.contact-action{min-height:42px}}
 @media(prefers-reduced-motion:reduce){.contact-icon,.contact-action{animation:none!important;transition:none!important}}
-</style></head>
+</style>
+<style id="emix-performance-fix">
+/* Keep the visual identity while avoiding expensive full-screen effects. */
+html{scroll-behavior:auto}
+body:before{animation:none!important;filter:none!important;opacity:.42}
+.brand span,.brand b{animation:none!important}
+@media(max-width:900px){
+ .top,.map-shell,.contact,.about{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .hero:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
 <body>
 <header class="top"><a class="brand" href="./">EmiX<span>.VI</span></a><nav class="nav"><a href="#about">درباره پروژه</a><a href="vehicles.html">🚘 گالری خودروها</a><a href="#contact">ارتباط با ما</a><a href="auth.html" id="accountLink">👤 ورود / ثبت‌نام</a><button id="homeLogout" type="button" style="display:none;background:#ffffff0b;color:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 13px;font:700 11px Vazirmatn;cursor:pointer">خروج از حساب</button><a href="admin-v2.html">🔐 مدیریت</a><a class="hot" href="map.html">ورود به نقشه ↙</a><details class="menu"><summary aria-label="منوی سایت">⋮</summary><div class="menu-pop"><a href="map.html">🗺️ نقشه تعاملی</a><a href="vehicles.html">🚘 گالری خودروها</a><a href="news.html">📰 اخبار جدید GTA VI</a><a href="auth.html">👤 ورود / ثبت‌نام</a><a href="community.html">🏆 گالری کاربران</a><a href="messages.html">💬 پیام‌های خصوصی</a><a href="notifications.html">🔔 اعلان‌ها</a><a href="profile.html">⚙️ پروفایل من</a><a href="https://t.me/EmiroXG" target="_blank" rel="noopener noreferrer">✈️ کانال تلگرام</a></div></details></nav></header>
 <main>
