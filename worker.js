@@ -1,4 +1,5 @@
-const cors={ "Access-Control-Allow-Origin":"*", "Access-Control-Allow-Methods":"POST, OPTIONS", "Access-Control-Allow-Headers":"Content-Type" };
+const SITE_ORIGIN="https://imanrevenge22-dot.github.io";
+const cors={ "Access-Control-Allow-Origin":SITE_ORIGIN, "Access-Control-Allow-Methods":"POST, OPTIONS", "Access-Control-Allow-Headers":"Content-Type", "Vary":"Origin" };
 export default { async fetch(request, env) {
   const url=new URL(request.url);
   if(request.method==="OPTIONS") return new Response(null,{headers:cors});
