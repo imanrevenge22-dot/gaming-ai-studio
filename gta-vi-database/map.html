@@ -5,6 +5,8 @@
 <meta name="theme-color" content="#090b14"><title>EmiX.VI — نقشه تعاملی GTA VI</title>
 <link rel="preconnect" href="https://gta6.fbritoferreira.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css'">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css'">
 <style>
 :root{--bg:#090b14;--panel:#141827;--panel2:#1b2132;--line:#ffffff1c;--pink:#ff5eae;--cyan:#59e1df;--muted:#9ba2b4;--text:#f7f5fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,DM Sans,sans-serif}
@@ -209,6 +211,16 @@ header{position:relative;z-index:800;gap:14px}
   .detail{grid-template-columns:72px minmax(0,1fr)!important;gap:8px!important}
   .detail-photo{height:74px!important}
 }
+/* Mobile search stays available; compact header keeps the gallery shortcut. */
+@media(max-width:760px){
+  header .global-search{display:block!important;flex:1 1 auto!important;min-width:0!important;max-width:none!important}
+  header .global-search .searchbox input{font-size:10px!important;padding:8px 9px!important}
+  header .head-actions .btn:not(.gallery-link){display:none!important}
+  header .head-actions{flex:0 0 auto!important}
+}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(255,94,174,.22)!important}
+.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:#e94b9b!important;color:#fff!important;font:800 12px Vazirmatn,sans-serif!important;border:2px solid #fff!important;box-shadow:0 2px 9px #0008}
+
 @media(min-width:761px){
   main{grid-template-columns:320px minmax(0,1fr)!important}
   .map-area{position:relative!important;display:block!important;min-width:0!important;min-height:0!important}
@@ -248,6 +260,7 @@ body:before{content:"";position:fixed;inset:-35%;z-index:0;pointer-events:none;b
 </section>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js'"></script>
 <script>
 const BASE='https://gta6.fbritoferreira.com';
 const VEHICLE_IMAGE_MATCHES=[
@@ -344,21 +357,95 @@ function markerGlyph(x){
 function markerIcon(x){const color=COLORS[x.kind]||'#e9edf7';const html='<div class="radar-pin" style="--pin-color:'+color+'"><svg viewBox="0 0 32 32" aria-hidden="true">'+markerGlyph(x)+'</svg></div>';return L.divIcon({className:'emix-marker',html,iconSize:[36,36],iconAnchor:[18,18],tooltipAnchor:[0,-17]})}
 function renderRegionLabels(){if(!regionLayer)regionLayer=L.layerGroup().addTo(map);regionLayer.clearLayers();const sums={};for(const x of all){if(!x.region||typeof x.x!=='number'||typeof x.y!=='number')continue;const s=sums[x.region]||(sums[x.region]={x:0,y:0,n:0});s.x+=x.x;s.y+=x.y;s.n++}for(const [k,s] of Object.entries(sums)){if(s.n<2)continue;const label=REGION_EN[k]||k.toUpperCase();L.marker([-s.y/s.n,s.x/s.n],{interactive:false,keyboard:false,zIndexOffset:-1000,icon:L.divIcon({className:'',html:'<div class="region-label">'+esc(label)+'</div>',iconSize:null})}).addTo(regionLayer)}}
 function safePlace(p){if(!SAFE_PLACE_KINDS.has(p.kind))return false;const text=(p.name+' '+p.service+' '+p.real_life).toLowerCase();return !/liquor|wine|beer|pub|nightclub|bar\b|casino|gambling|gun|weapon|ammo/.test(text)}
-function makeItem(x,place=false){return {...x,place,kind:x.kind||'other',type:x.type||kindName(x.kind),desc:x.description||x.service||'',area:x.area||x.region||'',key:(place?'p:':'l:')+x.id}}
+function makeItem(x,place=false){
+ const screenshot=typeof x.screenshot==='string'&&x.screenshot?(/^https?:\/\//i.test(x.screenshot)?x.screenshot:BASE+'/'+x.screenshot.replace(/^\/+/,'')):'';
+ return {...x,place,kind:x.kind||'other',type:x.type||kindName(x.kind),desc:x.description||x.service||'',area:x.area||x.region||'',image_url:x.image_url||x.image||x.thumbnail||screenshot,key:(place?'p:':'l:')+x.id}
+}
 function groupFor(k){if(k==='vehicle')return 'Vehicles';if(['safehouse','shop','food','hotel','transport','civic','leisure','nature','building'].includes(k))return 'Places';if(['card','scoop','waink','magazine','underwater','kenton','playlist','loot','doubloon','watch','clothing','easteregg','package','meteorite','treasure','bottle','bookswap','mural','streetart'].includes(k))return 'Collectibles';if(['meditation','hoop','arcade'].includes(k))return 'Activities';return 'Other'}
 function iconFor(k){return ({card:'🃏',scoop:'🧰',waink:'📷',magazine:'📚',meditation:'🧘',underwater:'🐚',kenton:'🎯',playlist:'🎵',hoop:'🏀',arcade:'🕹️',loot:'🎁',doubloon:'🪙',watch:'⌚',clothing:'👕',easteregg:'🥚',package:'📦',meteorite:'☄️',treasure:'💎',bottle:'🍾',bookswap:'📖',mural:'🎨',streetart:'🖌️',vehicle:'🚗',safehouse:'🏠',shop:'🛍️',food:'☕',hotel:'🛏️',transport:'🚉',civic:'🏛️',leisure:'🎡',nature:'🌴',building:'🏢'})[k]||'📍'}
-function initMap(){map=L.map('map',{renderer:L.canvas({padding:0.25}),crs:L.CRS.Simple,minZoom:-2,maxZoom:7,zoomControl:true,attributionControl:false,preferCanvas:true,fadeAnimation:false,zoomAnimation:false,markerZoomAnimation:false,updateWhenIdle:true,zoomSnap:0.5});L.tileLayer(BASE+'/tiles/day/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,keepBuffer:0,updateWhenIdle:true,updateWhenZooming:false,updateInterval:250,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map);markerLayer=L.layerGroup().addTo(map);map.fitBounds([[0,0],[-1024,1024]]);map.setMaxBounds([[100,-100],[-1124,1124]]);map.on('zoomend moveend',scheduleMarkerRender)}
+function initMap(){
+ map=L.map('map',{renderer:L.canvas({padding:0.25}),crs:L.CRS.Simple,minZoom:-2,maxZoom:7,zoomControl:true,attributionControl:false,preferCanvas:true,fadeAnimation:false,zoomAnimation:false,markerZoomAnimation:false,updateWhenIdle:true,zoomSnap:0.5});
+ L.tileLayer(BASE+'/tiles/day/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,keepBuffer:0,updateWhenIdle:true,updateWhenZooming:false,updateInterval:250,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map);
+ markerLayer=typeof L.markerClusterGroup==='function'?L.markerClusterGroup({maxClusterRadius:42,chunkedLoading:true,chunkInterval:80,chunkDelay:20,spiderfyOnMaxZoom:true,showCoverageOnHover:false,disableClusteringAtZoom:5}):L.layerGroup();
+ markerLayer.addTo(map);
+ map.fitBounds([[0,0],[-1024,1024]]);
+ map.setMaxBounds([[100,-100],[-1124,1124]]);
+ map.on('zoomend moveend',scheduleMarkerRender);
+ window.addEventListener('resize',()=>{map.invalidateSize({pan:false});scheduleMarkerRender()},{passive:true});
+}
 function filtered(){const q=$('#search').value.trim().toLowerCase();return all.filter(x=>(!pinnedVehicleId||(x.kind==='vehicle'&&String(x.id)===pinnedVehicleId))&&(!pinnedVehicleName||(x.kind==='vehicle'&&String(x.name||'').trim().toLowerCase()===pinnedVehicleName.trim().toLowerCase()))&&(activeKind==='all'||x.kind===activeKind)&&(activeGroup==='all'||groupFor(x.kind)===activeGroup)&&(!hideFound||!found.has(x.key))&&(!onlyFav||favs.has(x.key))&&(!q||[x.name,x.type,x.area,x.desc].join(' ').toLowerCase().includes(q)))}
 function renderCategories(){const counts={};all.forEach(x=>counts[x.kind]=(counts[x.kind]||0)+1);const keys=Object.keys(counts).sort((a,b)=>kindName(a).localeCompare(kindName(b),'fa'));$('#categories').innerHTML='<button class="category '+(activeKind==='all'?'active':'')+'" data-kind="all"><span class="cat-left">🌐 همه دسته‌ها</span><span class="count">'+all.length.toLocaleString()+'</span></button>'+keys.map(k=>'<button class="category '+(activeKind===k?'active':'')+'" data-kind="'+k+'"><span class="cat-left"><i class="dot" style="background:'+COLORS[k]+'"></i>'+esc(kindName(k))+'</span><span class="count">'+counts[k].toLocaleString()+'</span></button>').join('');document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{activeKind=b.dataset.kind;activeGroup='all';document.querySelectorAll('[data-group]').forEach(t=>t.classList.toggle('active',t.dataset.group==='all'));render()})}
-function popup(x){selected=x;$('#detailType').textContent=kindName(x.kind)+' · '+(x.type||'مورد نقشه');$('#detailName').textContent=x.name||'آیتم بدون نام';$('#detailArea').textContent='محدوده: '+(x.area||'ثبت نشده')+' · منطقه: '+regionName(x.region)+' · مختصات: '+Number(x.x).toFixed(1)+', '+Number(x.y).toFixed(1);$('#detailDesc').textContent=x.desc||'برای این آیتم توضیحات بیشتری در دیتابیس ثبت نشده است.';$('#markFound').textContent=found.has(x.key)?'↶ لغو پیدا‌شده':'✓ پیدا کردم';$('#markFav').textContent=favs.has(x.key)?'★ حذف از علاقه‌مندی':'☆ علاقه‌مندی';const image=x.image_url||x.image||x.thumbnail||vehicleImageFor(x)||'';const img=$('#detailImage'),fallback=$('#detailImageFallback');if(/^https?:\/\//i.test(image)){img.src=image;img.hidden=false;fallback.style.display='none';img.onerror=()=>{img.hidden=true;fallback.style.display='flex'}}else{img.removeAttribute('src');img.hidden=true;fallback.style.display='flex';$('#detailFallbackGlyph').innerHTML='<svg viewBox="0 0 32 32" width="48" height="48" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+markerGlyph(x)+'</svg>'}$('#detail').classList.add('open');}
+function popup(x){
+ selected=x;
+ $('#detailType').textContent=kindName(x.kind)+' · '+(x.type||'مورد نقشه');
+ $('#detailName').textContent=x.name||'آیتم بدون نام';
+ $('#detailArea').textContent='محدوده: '+(x.area||'ثبت نشده')+' · منطقه: '+regionName(x.region)+' · مختصات: '+Number(x.x).toFixed(1)+', '+Number(x.y).toFixed(1);
+ $('#detailDesc').textContent=x.desc||'برای این آیتم توضیحات بیشتری در دیتابیس ثبت نشده است.';
+ $('#markFound').textContent=found.has(x.key)?'↶ لغو پیدا‌شده':'✓ پیدا کردم';
+ $('#markFav').textContent=favs.has(x.key)?'★ حذف از علاقه‌مندی':'☆ علاقه‌مندی';
+ const image=x.image_url||x.image||x.thumbnail||vehicleImageFor(x)||(x.id?BASE+'/screenshots/'+encodeURIComponent(x.id)+'.webp':'');
+ const img=$('#detailImage'),fallback=$('#detailImageFallback');
+ img.onerror=()=>{img.hidden=true;img.removeAttribute('src');fallback.style.display='flex'};
+ if(/^https?:\/\//i.test(image)){img.src=image;img.hidden=false;fallback.style.display='none'}
+ else{img.removeAttribute('src');img.hidden=true;fallback.style.display='flex';$('#detailFallbackGlyph').innerHTML='<svg viewBox="0 0 32 32" width="48" height="48" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+markerGlyph(x)+'</svg>'}
+ $('#detail').classList.add('open');
+}
 function scheduleMarkerRender(){if(markerFrame)return;markerFrame=requestAnimationFrame(()=>{markerFrame=0;renderMarkers()})}
-function renderMarkers(){if(!map||!markerLayer)return;markerLayer.clearLayers();markers=[];const bounds=map.getBounds();const inView=visible.filter(x=>typeof x.x==='number'&&typeof x.y==='number'&&bounds.contains([-x.y,x.x]));const limit=window.innerWidth<760?60:150;const step=Math.max(1,Math.ceil(inView.length/limit));for(let i=0;i<inView.length;i+=step){const x=inView[i];const color=COLORS[x.kind]||'#e9edf7';const m=L.circleMarker([-x.y,x.x],{renderer:map.options.renderer||L.canvas({padding:0.25}),radius:window.innerWidth<760?5:6,color:'#fff',weight:1.2,opacity:.95,fillColor:color,fillOpacity:.95,interactive:true});m.addTo(markerLayer);m.on('click',e=>{L.DomEvent.stop(e);popup(x)});markers.push(m)}}
+function renderMarkers(){
+ if(!map||!markerLayer)return;
+ markerLayer.clearLayers();markers=[];
+ const bounds=map.getBounds();
+ const inView=visible.filter(x=>Number.isFinite(Number(x.x))&&Number.isFinite(Number(x.y))&&bounds.contains([-Number(x.y),Number(x.x)]));
+ if(typeof L.markerClusterGroup==='function'){
+  const batch=inView.map(x=>{
+   const m=L.marker([-Number(x.y),Number(x.x)],{icon:markerIcon(x),title:String(x.name||kindName(x.kind)),alt:String(x.name||kindName(x.kind)),keyboard:true});
+   m.on('click',()=>popup(x));
+   return m;
+  });
+  markerLayer.addLayers(batch);markers=batch;
+ }else{
+  for(const x of inView){
+   const color=COLORS[x.kind]||'#e9edf7';
+   const m=L.circleMarker([-Number(x.y),Number(x.x)],{renderer:map.options.renderer||L.canvas({padding:0.25}),radius:window.innerWidth<760?5:6,color:'#fff',weight:1.2,opacity:.95,fillColor:color,fillOpacity:.95,interactive:true});
+   m.addTo(markerLayer);m.on('click',e=>{L.DomEvent.stop(e);popup(x)});markers.push(m);
+  }
+ }
+}
 function render(){visible=filtered();scheduleMarkerRender();$('#globalSearch').classList.toggle('show-results',$('#search').value.trim().length>0);$('#resultCount').textContent=visible.length.toLocaleString()+' مورد';$('#results').innerHTML=visible.slice(0,100).map(x=>'<button class="result" data-result="'+esc(x.key)+'">'+esc(x.name)+'<small>'+esc(kindName(x.kind))+' · '+esc(x.area)+'</small></button>').join('')||'<div class="sub" style="padding:12px">موردی پیدا نشد.</div>';document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{const x=visible.find(a=>a.key===b.dataset.result);if(x){map.setView([-x.y,x.x],Math.max(map.getZoom(),2));popup(x)}});renderCategories()}
 
 function save(){localStorage.setItem('vi-map-found',JSON.stringify([...found]));localStorage.setItem('vi-map-favs',JSON.stringify([...favs]));render()}
 let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,130)});$('#foundToggle').onclick=()=>{hideFound=!hideFound;$('#foundToggle').classList.toggle('active',hideFound);$('#foundToggle').textContent=hideFound?'نمایش پیدا‌شده‌ها':'مخفی‌کردن پیدا‌شده‌ها';render()};$('#favToggle').onclick=()=>{onlyFav=!onlyFav;$('#favToggle').classList.toggle('active',onlyFav);render()};$('#reset').onclick=()=>{activeKind='all';activeGroup='all';onlyFav=false;hideFound=false;$('#search').value='';document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('active',b.dataset.group==='all'));$('#favToggle').classList.remove('active');$('#foundToggle').classList.remove('active');$('#foundToggle').textContent='مخفی‌کردن پیدا‌شده‌ها';render()};document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;activeKind='all';document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('active',x===b));render()});
 $('#markFound').onclick=()=>{if(!selected)return;found.has(selected.key)?found.delete(selected.key):found.add(selected.key);save();popup(selected)};$('#markFav').onclick=()=>{if(!selected)return;favs.has(selected.key)?favs.delete(selected.key):favs.add(selected.key);save();popup(selected)};$('#closeDetail').onclick=()=>{selected=null;$('#detailName').textContent='روی یکی از نشانگرهای نقشه بزن';$('#detailType').textContent='جزئیات آیتم انتخاب‌شده';$('#detailArea').textContent='نام مکان و اطلاعات آن اینجا نمایش داده می‌شود.';$('#detailDesc').textContent='برای هر مکان، جزئیات مربوط به همان نقطه در این بخش قرار می‌گیرد.';$('#detailImage').hidden=true;$('#detailImageFallback').style.display='flex'};$('#clearPins').onclick=()=>$('#closeDetail').click();$('#fit').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#home').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#style').onclick=()=>{const b=$('#style');const night=b.classList.toggle('active');b.textContent=night?'نقشه رنگی':'نقشه شب';map.eachLayer(l=>{if(l instanceof L.TileLayer)map.removeLayer(l)});L.tileLayer(BASE+'/tiles/'+(night?'day':'night')+'/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map)};
-async function load(){try{if(!window.L)throw Error('Leaflet library did not load');initMap();const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);let response;try{response=await fetch('./safe-map-data.json',{cache:'force-cache',signal:controller.signal})}finally{clearTimeout(timeout)}if(!response.ok)throw Error('HTTP '+response.status+' while loading map data');const data=await response.json();const a=data.locations.map(x=>makeItem(x));const b=data.places.map(x=>makeItem(x,true));const blocked=/\b(weapon|weapons|gun|guns|ammo|ammunition|firearm|firearms|rifle|pistol|shotgun|grenade|bomb|explosive|fighter jets?|military aircraft)\b/i;const safe=[...a,...b].filter(x=>!blocked.test([x.name,x.type,x.desc].join(' ')));const seen=new Set();all=safe.filter(x=>{const k=x.key;if(seen.has(k))return false;seen.add(k);return true});$('#loading').classList.add('hide');
+async function load(){
+ try{
+  if(!window.L)throw Error('Leaflet library did not load');
+  initMap();
+  let data,localError;
+  try{
+   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),18000);
+   let response;
+   try{response=await fetch('./safe-map-data.json?v='+Date.now(),{cache:'no-store',signal:controller.signal})}finally{clearTimeout(timeout)}
+   if(!response.ok)throw Error('Local database HTTP '+response.status);
+   data=await response.json();
+   if(!Array.isArray(data.locations)||!Array.isArray(data.places))throw Error('Local database format is invalid');
+  }catch(error){
+   localError=error;
+   const [locations,places]=await Promise.all([
+    fetch(BASE+'/data/locations.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Locations HTTP '+r.status);return r.json()}),
+    fetch(BASE+'/data/places.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Places HTTP '+r.status);return r.json()})
+   ]);
+   if(!Array.isArray(locations)||!Array.isArray(places))throw Error('Remote database format is invalid');
+   data={locations,places};
+   console.warn('Using upstream map data because the local file could not be loaded:',localError);
+  }
+  const a=data.locations.map(x=>makeItem(x));
+  const b=data.places.map(x=>makeItem(x,true));
+  const blocked=/\b(weapon|weapons|gun|guns|ammo|ammunition|firearm|firearms|rifle|pistol|shotgun|grenade|bomb|explosive|fighter jets?|military aircraft)\b/i;
+  const safe=[...a,...b].filter(x=>!blocked.test([x.name,x.type,x.desc].join(' ')));
+  const seen=new Set();
+  all=safe.filter(x=>{const k=x.key;if(seen.has(k))return false;seen.add(k);return true});
+  if(!all.length)throw Error('The map database is empty');
+  $('#loading').classList.add('hide');
 const vehicleId=new URLSearchParams(location.search).get('vehicle');
 const vehicleName=new URLSearchParams(location.search).get('vehicle_name');
 if(vehicleId||vehicleName){
@@ -369,6 +456,6 @@ if(vehicleId||vehicleName){
   $('#search').value='';render();
   requestAnimationFrame(()=>{map.invalidateSize({pan:false});map.setView([-Number(target.y),Number(target.x)],4);popup(target)});
  }else{render();$('#detailName').textContent='این خودرو در نقشه پیدا نشد';$('#detailDesc').textContent='ممکن است شناسه این مورد در دیتابیس تغییر کرده باشد.'}
-}else{render();requestAnimationFrame(()=>map.invalidateSize({pan:false}))}}catch(e){$('#loading').classList.remove('hide');$('#loading').innerHTML='<div><b>بارگذاری دیتابیس انجام نشد.</b><p class="sub">اتصال اینترنت یا فایل دیتابیس در دسترس نیست. صفحه را دوباره بارگذاری کن.</p><button class="btn" onclick="location.reload()">بارگذاری دوباره</button></div>';console.error(e)}}
+}else{render();requestAnimationFrame(()=>map.invalidateSize({pan:false}))}}catch(e){$('#loading').classList.remove('hide');$('#loading').innerHTML='<div><b>بارگذاری نقشه انجام نشد.</b><p class="sub">دریافت اطلاعات از فایل سایت و منبع پشتیبان ناموفق بود. اتصال اینترنت را بررسی کن و دوباره تلاش کن.</p><button class="btn" onclick="location.reload()">تلاش دوباره</button></div>';console.error(e)}}
 load();
 </script></body></html>
