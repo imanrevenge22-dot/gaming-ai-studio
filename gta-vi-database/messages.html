@@ -54,7 +54,7 @@ $('#chatTitle').textContent=(p?.display_name||p?.username||'کاربر')+' · @'
 $('#reportUser').style.display='inline-block';$('#blockUser').style.display='inline-block';
 $('#messages').innerHTML='<div class="empty">در حال بارگذاری پیام‌ها…</div>';
 const {data:bl}=await db.from('user_blocks').select('blocked_id').eq('blocker_id',me).eq('blocked_id',partner).maybeSingle();
-blocked=!!bl;
+blocked=!!bl;$('#blockUser').textContent=blocked?'رفع مسدودی':'مسدودکردن';
 $('#messageInput').disabled=blocked;$('#sendButton').disabled=blocked;
 $('#chatNotice').textContent=blocked?'این کاربر را مسدود کرده‌ای؛ برای ارسال پیام ابتدا از حالت مسدود خارجش کن.':'پیام‌ها فقط برای اعضای این گفتگو قابل مشاهده‌اند.';
 await loadMessages();
