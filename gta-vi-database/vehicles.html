@@ -52,7 +52,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>
 let all=[],filtered=[],kind=new URLSearchParams(location.search).get('kind')||'all',page=1,selected=null;const perPage=24;if(!['all','car','moto','other'].includes(kind))kind='all';
 function category(x){
  const s=[x.name,x.type,x.description].join(' ').toLowerCase();
- if(/motorcycle|motorbike|motorcycle|scooter|manchez|avarus|daemon|carbon rs|bati|faggio|sanchez|nagasaki|dirt.?bike|chopper|double t|enduro|fcr 1000|lectro|nightblade|zombie bobber|zombie chopper|cruiser|sovereign|scorcher|seashark/.test(s))return 'moto';
+ if(/motorcycle|motorbike|motorcycle|scooter|manchez|avarus|daemon|carbon rs|bati|faggio|sanchez|nagasaki|dirt.?bike|chopper|double t|enduro|fcr 1000|lectro|nightblade|zombie bobber|zombie chopper|cruiser|sovereign|scorcher/.test(s))return 'moto';
  if(/boat|dinghy|jet ski|yacht|tug|marquis|watercraft|helicopter|plane|aircraft|volatus|mammatus|maverick|frogger|buzzard|hydra|hangar|sea sparrow|seasparrow/.test(s))return 'other';
  return 'car';
 }
