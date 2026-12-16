@@ -19,7 +19,26 @@ body:before{content:"";position:fixed;inset:-35%;z-index:0;pointer-events:none;b
 @keyframes emixAurora{0%{transform:translate3d(-2%,1%,0) rotate(0deg) scale(1)}50%{transform:translate3d(2%,-2%,0) rotate(5deg) scale(1.08)}100%{transform:translate3d(-1%,2%,0) rotate(-4deg) scale(1.03)}}
 @media(prefers-reduced-motion:reduce){body:before{animation:none}}
 .vehicle-photo{width:100%;height:100%;object-fit:cover;display:block}.vehicle-fallback{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:radial-gradient(circle at 50% 20%,#ff58b51f,transparent 58%),linear-gradient(145deg,#19172b,#2a2440)}.vehicle-fallback span{font-size:68px;filter:drop-shadow(0 10px 15px #0008)}.vehicle-fallback small{font-size:9px;color:#c5bfd5}
-</style></head>
+</style><style id="emix-modern-skin">
+:root{--bg:#080910;--panel:#11131f;--panel2:#171a29;--line:#ffffff18;--pink:#ff4fb8;--violet:#8d65ff;--cyan:#62e8dd;--muted:#a9aec0}
+body{background:#080910;color:#f8f8fc}body:before{opacity:.8;background:radial-gradient(ellipse at 15% 0%,#8d55ff27,transparent 38%),radial-gradient(ellipse at 88% 55%,#ff38bd1b,transparent 35%);filter:blur(32px)}
+.top{height:72px;padding:0 clamp(13px,5vw,70px);background:#090a12e8;border-color:#ffffff14;box-shadow:0 10px 40px #0004}
+.brand{font-size:17px;letter-spacing:1px}.top-actions{gap:7px}.btn{border-radius:11px;padding:10px 14px;background:#ffffff09;border-color:#ffffff1b;transition:.2s}.btn:hover{border-color:#ff4fb8aa;background:#ff4fb814;transform:translateY(-1px)}.btn.primary{background:linear-gradient(110deg,#ff4fb8,#8758ff);box-shadow:0 8px 25px #a13c9b40}
+.hero{max-width:1150px;padding:55px 20px 34px}.eyebrow{letter-spacing:2.5px;color:var(--cyan)}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-1.6px;margin:13px 0}.hero p{font-size:13px;line-height:2.1;color:#b8bdcc}
+.wrap{max-width:1360px;padding:0 clamp(12px,3vw,36px) 60px}.toolbar{gap:12px;margin:14px 0 18px}.search{border-radius:14px;background:#11131f;border-color:#ffffff1c;padding:14px 17px;font-size:13px}.search:focus{border-color:#ff4fb8;box-shadow:0 0 0 4px #ff4fb81a}
+.filters{gap:9px;padding-bottom:15px}.filter{border-radius:999px;background:#11131f;border-color:#ffffff17;padding:9px 16px;transition:.2s}.filter:hover{border-color:#ff4fb877;color:white}.filter.active{background:linear-gradient(110deg,#ff4fb8,#8758ff);border-color:transparent;color:#fff;box-shadow:0 7px 22px #a13c9b30}
+.status{padding:10px 3px 17px;font-size:11px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.card{border-radius:19px;background:linear-gradient(155deg,#1a1b2b,#10121d 72%);border-color:#ffffff16;box-shadow:0 12px 35px #0003;transition:transform .24s,border-color .24s,box-shadow .24s}.card:hover{transform:translateY(-6px);border-color:#ff4fb899;box-shadow:0 22px 48px #0007}
+.art{height:178px;background:radial-gradient(ellipse at 50% 90%,#ff36b744,transparent 58%),linear-gradient(135deg,#242047,#0c1020)}.art .tag{border-radius:999px;padding:5px 10px;font-size:8px;backdrop-filter:blur(10px)}
+.body{padding:14px}.name{font-size:14px;margin:7px 0 9px}.meta{font-size:10px}.card-actions{gap:8px;margin-top:13px}.card-actions a,.card-actions button{border-radius:10px;padding:9px 7px;font-size:10px;background:#ffffff0a;border-color:#ffffff1b;transition:.2s}.card-actions a:hover,.card-actions button:hover{border-color:#ff4fb899}.card-actions .map-link{background:linear-gradient(110deg,#ff4fb8,#8758ff);border:0}
+.pagination{gap:14px}.pagination button{min-width:100px}
+.dialog{border-radius:22px;background:#141624;border-color:#ffffff24}.dialog-content{padding:22px}.dialog h2{font-size:22px}.spec{border-radius:12px;background:#ffffff08;border-color:#ffffff14}.modal{backdrop-filter:blur(10px)}
+footer{border-color:#ffffff15;color:#a8adbd}footer .join{border-radius:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.top{height:auto;min-height:58px;gap:8px}.top-actions{overflow-x:auto;max-width:72vw;padding:4px 0}.top .btn{white-space:nowrap}.hero{padding:34px 14px 22px}.hero p{font-size:11px}.wrap{padding:0 11px 38px}.toolbar{gap:8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{height:130px}.body{padding:10px}.name{font-size:12px}.card{border-radius:15px}.filters{margin-inline:-2px}.filter{padding:8px 12px}.dialog .art{height:175px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+</head>
 <body>
 <header class="top" style="position:sticky"><a class="brand" href="./map.html">EMIRO<b>X</b>G <span style="color:#fff">· VI</span></a><div class="top-actions"><a class="btn" href="./map.html">بازگشت به نقشه</a><a class="btn" href="./news.html">اخبار GTA VI</a><a class="btn" href="./auth.html">ورود کاربران</a><a class="btn" href="./community.html">گالری جامعه</a><a class="btn primary" href="https://t.me/EmiroXG" target="_blank" rel="noopener noreferrer">عضویت در تلگرام ↗</a></div></header>
 <section class="hero"><div class="eyebrow">EMIROXG PRESENTS · VEHICLE DATABASE</div><h1>گالری خودروهای <span style="color:var(--pink)">GTA VI</span></h1><p>نمایشگاه خودروها، موتورها و وسایل نقلیه لئونیدا. اطلاعات این فهرست از دیتابیس جامعه طرفداران آمده و <strong>به معنی تأیید رسمی Rockstar نیست.</strong></p></section>
