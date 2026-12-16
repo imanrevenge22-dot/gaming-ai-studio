@@ -106,7 +106,64 @@ footer{border-color:#ff30382b;background:#08090b}
  .map-shell{border-radius:12px}
 }
 @media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
-</style></head>
+</style>
+<style id="emix-header-card-nav">
+/* Header navigation: compact glass cards */
+.top{
+  height:auto;min-height:88px;padding:13px clamp(14px,4vw,64px);
+  gap:22px;align-items:center;background:rgba(7,8,10,.94);
+  border-bottom:1px solid #ff30384d;box-shadow:0 14px 42px #0009;
+}
+.top>.brand{flex:0 0 auto;font-size:28px}
+.top .nav{
+  display:flex;align-items:center;justify-content:flex-end;gap:9px;
+  flex:1;min-width:0;flex-wrap:wrap;
+}
+.top .nav>a,.top .nav>button{
+  min-height:43px;display:inline-flex;align-items:center;justify-content:center;
+  gap:7px;padding:10px 14px;border:1px solid #ffffff20;border-radius:12px;
+  background:linear-gradient(145deg,#1b1c21dd,#101114ee);
+  color:#e9e9ec;font:700 11px Vazirmatn,sans-serif;
+  box-shadow:inset 0 1px #ffffff0b,0 5px 16px #0005;
+  white-space:nowrap;transition:transform .18s ease,border-color .18s ease,
+  background .18s ease,box-shadow .18s ease;
+}
+.top .nav>a:hover,.top .nav>button:hover{
+  transform:translateY(-3px);border-color:#ff454c99;
+  background:linear-gradient(145deg,#321518,#171114);
+  box-shadow:0 9px 24px #ff30381c,inset 0 1px #ffffff12;
+}
+.top .nav>a.hot{
+  background:linear-gradient(135deg,#ff454c,#a90e18);border-color:#ff656b;
+  color:#fff;box-shadow:0 7px 22px #ff30383b,inset 0 1px #ffffff35;
+}
+.top .nav>button#homeLogout{background:linear-gradient(145deg,#261518,#151114);border-color:#8f3036;color:#ffb1b4}
+.top .menu summary{
+  width:44px;height:44px;border-radius:12px;border:1px solid #ff454c55;
+  background:linear-gradient(145deg,#211518,#111215);color:#fff;
+  box-shadow:0 5px 16px #0006;transition:.18s;
+}
+.top .menu summary:hover{transform:translateY(-2px);border-color:#ff656b}
+.top .menu-pop{top:calc(100% + 12px);border-radius:15px;border-color:#ff454c55;background:#101114f7;padding:9px}
+.top .menu-pop a{min-height:40px;border:1px solid transparent;border-radius:10px;padding:10px 12px}
+.top .menu-pop a:hover{border-color:#ff454c55;background:#ff303812}
+@media(max-width:900px){
+ .top{align-items:flex-start;gap:12px;flex-direction:column;padding:12px 15px}
+ .top>.brand{font-size:24px}
+ .top .nav{width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;
+   overflow-y:hidden;padding:2px 1px 9px;scrollbar-width:thin;scrollbar-color:#853037 transparent}
+ .top .nav>a,.top .nav>button{flex:0 0 auto;min-height:41px;padding:9px 12px}
+ .top .menu{flex:0 0 auto}
+ .top .menu-pop{position:fixed;top:118px;right:14px;left:auto}
+}
+@media(max-width:480px){
+ .top{gap:7px}.top .nav{gap:7px}
+ .top .nav>a,.top .nav>button{font-size:10px;padding:8px 10px;border-radius:10px}
+ .top .menu summary{width:40px;height:40px}
+}
+@media(prefers-reduced-motion:reduce){.top .nav>a,.top .nav>button,.top .menu summary{transition:none}}
+</style>
+</head>
 <body>
 <header class="top"><a class="brand" href="./">EmiX<span>.VI</span></a><nav class="nav"><a href="#about">درباره پروژه</a><a href="vehicles.html">🚘 گالری خودروها</a><a href="#contact">ارتباط با ما</a><a href="auth.html" id="accountLink">👤 ورود / ثبت‌نام</a><button id="homeLogout" type="button" style="display:none;background:#ffffff0b;color:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 13px;font:700 11px Vazirmatn;cursor:pointer">خروج از حساب</button><a href="admin-v2.html">🔐 مدیریت</a><a class="hot" href="map.html">ورود به نقشه ↙</a><details class="menu"><summary aria-label="منوی سایت">⋮</summary><div class="menu-pop"><a href="map.html">🗺️ نقشه تعاملی</a><a href="vehicles.html">🚘 گالری خودروها</a><a href="news.html">📰 اخبار جدید GTA VI</a><a href="auth.html">👤 ورود / ثبت‌نام</a><a href="community.html">🏆 گالری کاربران</a><a href="messages.html">💬 پیام‌های خصوصی</a><a href="notifications.html">🔔 اعلان‌ها</a><a href="profile.html">⚙️ پروفایل من</a><a href="https://t.me/EmiroXG" target="_blank" rel="noopener noreferrer">✈️ کانال تلگرام</a></div></details></nav></header>
 <main>
