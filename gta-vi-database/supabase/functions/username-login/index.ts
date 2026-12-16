@@ -25,7 +25,7 @@ Deno.serve(async (req: Request) => {
     const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const admin = createClient(url, serviceKey, { auth: { persistSession: false } });
     const { data: profile } = await admin.from("profiles").select("id")
-      .ilike("username", username).maybeSingle();
+      .eq("username", username).maybeSingle();
 
     if (!profile) {
       return new Response(JSON.stringify({ error: "نام کاربری یا رمز عبور اشتباه است." }), { status: 401, headers: cors });
