@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090711">
+<title>پیام‌های خصوصی | EmiX.VI</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090711;color:#fff;font-family:Vazirmatn,sans-serif;min-height:100vh}a{color:#69e4db;text-decoration:none}header{height:64px;padding:0 4vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;background:#0d0b18}header b{letter-spacing:2px}.wrap{max-width:1180px;margin:auto;padding:22px 14px}.muted{color:#a9a4b8;font-size:11px;line-height:1.8}.layout{display:grid;grid-template-columns:330px 1fr;gap:14px;height:calc(100vh - 125px);min-height:520px}.panel{background:#171426;border:1px solid #ffffff20;border-radius:15px;overflow:hidden;min-width:0}.side{display:flex;flex-direction:column}.search{padding:14px;border-bottom:1px solid #ffffff18}.search input{width:100%;padding:11px;border:1px solid #ffffff20;border-radius:9px;background:#0b0a15;color:#fff;font:12px Vazirmatn}.results,.threads{overflow:auto}.user,.thread{width:100%;display:flex;gap:10px;align-items:center;padding:11px 13px;background:transparent;color:#fff;border:0;border-bottom:1px solid #ffffff12;text-align:right;font:12px Vazirmatn;cursor:pointer}.user:hover,.thread:hover,.thread.active{background:#ffffff0c}.avatar{width:40px;height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;background:#2a2340}.user small,.thread small{display:block;color:#a8a2b8;font-size:10px;margin-top:3px}.chat{display:flex;flex-direction:column}.chat-head{padding:13px 16px;border-bottom:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center;gap:8px}.chat-head b{font-size:13px}.actions{display:flex;gap:6px;flex-wrap:wrap}.btn,button{border:1px solid #ffffff22;border-radius:8px;padding:8px 11px;background:#28213a;color:#fff;font:600 10px Vazirmatn;cursor:pointer}.btn-danger{background:#4b2035}.messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:9px}.bubble{max-width:min(78%,520px);padding:10px 13px;border-radius:13px;background:#28233c;align-self:flex-start;overflow-wrap:anywhere;font-size:12px;line-height:1.8}.bubble.mine{align-self:flex-end;background:linear-gradient(120deg,#763bd4,#ad3f9e)}.bubble time{display:block;font-size:9px;color:#ddd;opacity:.7;margin-top:4px}.send{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff18}.send input{flex:1;min-width:0;padding:12px;border:1px solid #ffffff20;border-radius:10px;background:#0b0a15;color:#fff;font:12px Vazirmatn}.send button{background:linear-gradient(110deg,#ff42b5,#8853ff);border:0;padding:0 20px}.empty{padding:20px;text-align:center;color:#a9a4b8;font-size:11px}.notice{font-size:10px;color:#ffca78;padding:0 15px 10px}@media(max-width:760px){.layout{grid-template-columns:1fr;height:auto;min-height:0}.side{max-height:270px}.chat{height:65vh;min-height:420px}.wrap{padding:12px}.chat-head{align-items:flex-start;flex-direction:column}.bubble{max-width:88%}}
+</style></head>
+<body><header><a href="./index.html"><b>EMIROXG · VI</b></a><nav><a href="./profile.html">پروفایل من</a> · <a href="./index.html">صفحه اصلی</a></nav></header>
+<main class="wrap"><h1 style="font-size:23px;margin:6px 0">پیام‌های خصوصی 💬</h1><p class="muted">با اعضای EmiX.VI گفتگو کن. پیام‌ها خصوصی‌اند؛ کاربران را می‌توانی مسدود یا گزارش کنی.</p>
+<div class="layout"><aside class="panel side"><div class="search"><input id="userSearch" placeholder="جست‌وجوی آیدی کاربر…"><div class="muted" id="searchHint">برای شروع گفتگو، آیدی یک کاربر را جست‌وجو کن.</div></div><div id="searchResults" class="results"></div><div style="padding:10px 14px;color:#69e4db;font-size:11px;border-top:1px solid #ffffff18">گفتگوهای اخیر</div><div id="threads" class="threads"><div class="empty">در حال بارگذاری…</div></div></aside>
+<section class="panel chat"><div class="chat-head"><b id="chatTitle">یک گفتگو انتخاب کن</b><div class="actions"><button id="reportUser" style="display:none">گزارش</button><button id="blockUser" class="btn-danger" style="display:none">مسدودکردن</button></div></div><div id="messages" class="messages"><div class="empty">از ستون کناری یک کاربر انتخاب کن یا آیدی‌اش را جست‌وجو کن.</div></div><div id="chatNotice" class="notice"></div><form id="sendForm" class="send"><input id="messageInput" maxlength="1500" placeholder="پیامت را بنویس…" autocomplete="off" disabled><button id="sendButton" disabled>ارسال</button></form></section></div></main>
+<script src="./supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s),cfg=window.EMIX_SUPABASE_CONFIG;
+if(!cfg?.url||!cfg?.anonKey){$('#threads').textContent='اتصال دیتابیس تنظیم نشده است.';return}
+const db=window.supabase.createClient(cfg.url,cfg.anonKey);
+const {data:{session}}=await db.auth.getSession();if(!session){location.replace('./auth.html');return}
+const {data:{user}}=await db.auth.getUser();const me=user.id;
+let activeConversation=null,activePartner=null,channel=null,blocked=false;
+const avatarUrl=p=>p?.avatar_path?db.storage.from('profile-avatars').getPublicUrl(p.avatar_path).data.publicUrl:'https://placehold.co/80x80/201b32/ffffff?text=G';
+const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function userButton(p){return '<button class="user" data-user="'+p.id+'"><img class="avatar" src="'+safe(avatarUrl(p))+'" alt=""><span><b>'+safe(p.display_name||p.username)+'</b><small>@'+safe(p.username)+'</small></span></button>'}
+async function loadThreads(){
+const {data,error}=await db.from('direct_conversations').select('id,user_one,user_two,created_at').or('user_one.eq.'+me+',user_two.eq.'+me).order('created_at',{ascending:false});
+if(error){$('#threads').textContent=error.message;return}
+if(!data?.length){$('#threads').innerHTML='<div class="empty">هنوز گفتگویی نداری.</div>';return}
+const ids=[...new Set(data.map(c=>c.user_one===me?c.user_two:c.user_one))];
+const {data:people}=await db.from('profiles').select('id,username,display_name,avatar_path').in('id',ids);
+const byId=Object.fromEntries((people||[]).map(p=>[p.id,p]));
+$('#threads').innerHTML=data.map(c=>{const p=byId[c.user_one===me?c.user_two:c.user_one];return p?'<button class="thread" data-conversation="'+c.id+'" data-partner="'+p.id+'"><img class="avatar" src="'+safe(avatarUrl(p))+'" alt=""><span><b>'+safe(p.display_name||p.username)+'</b><small>@'+safe(p.username)+'</small></span></button>':''}).join('')||'<div class="empty">گفتگویی پیدا نشد.</div>';
+$('#threads').querySelectorAll('[data-conversation]').forEach(b=>b.onclick=()=>openConversation(b.dataset.conversation,b.dataset.partner));
+}
+$('#userSearch').oninput=async()=>{
+const term=$('#userSearch').value.trim().replace(/[%_,]/g,'').slice(0,24);
+if(term.length<2){$('#searchResults').innerHTML='';return}
+const {data,error}=await db.from('profiles').select('id,username,display_name,avatar_path').ilike('username','%'+term+'%').neq('id',me).limit(15);
+if(error){$('#searchResults').textContent=error.message;return}
+$('#searchResults').innerHTML=data?.length?data.map(userButton).join(''):'<div class="empty">کاربری پیدا نشد.</div>';
+$('#searchResults').querySelectorAll('[data-user]').forEach(b=>b.onclick=()=>startConversation(b.dataset.user));
+};
+async function startConversation(other){
+const [one,two]=[me,other].sort();
+let {data,error}=await db.from('direct_conversations').insert({user_one:one,user_two:two}).select('id').single();
+if(error){const found=await db.from('direct_conversations').select('id').eq('user_one',one).eq('user_two',two).maybeSingle();data=found.data;if(!data){$('#chatNotice').textContent=error.message;return}}
+await loadThreads();await openConversation(data.id,other);
+}
+async function openConversation(id,partner){
+activeConversation=id;activePartner=partner;blocked=false;
+if(channel){await db.removeChannel(channel);channel=null}
+const {data:p}=await db.from('profiles').select('id,username,display_name,avatar_path').eq('id',partner).single();
+$('#chatTitle').textContent=(p?.display_name||p?.username||'کاربر')+' · @'+(p?.username||'');
+$('#reportUser').style.display='inline-block';$('#blockUser').style.display='inline-block';
+$('#messages').innerHTML='<div class="empty">در حال بارگذاری پیام‌ها…</div>';
+const {data:bl}=await db.from('user_blocks').select('blocked_id').eq('blocker_id',me).eq('blocked_id',partner).maybeSingle();
+blocked=!!bl;
+$('#messageInput').disabled=blocked;$('#sendButton').disabled=blocked;
+$('#chatNotice').textContent=blocked?'این کاربر را مسدود کرده‌ای؛ برای ارسال پیام ابتدا از حالت مسدود خارجش کن.':'پیام‌ها فقط برای اعضای این گفتگو قابل مشاهده‌اند.';
+await loadMessages();
+channel=db.channel('dm-'+id).on('postgres_changes',{event:'INSERT',schema:'public',table:'direct_messages',filter:'conversation_id=eq.'+id},()=>loadMessages()).subscribe();
+}
+async function loadMessages(){
+if(!activeConversation)return;
+const {data,error}=await db.from('direct_messages').select('id,sender_id,body,created_at,read_at').eq('conversation_id',activeConversation).order('created_at',{ascending:true}).limit(150);
+if(error){$('#messages').textContent=error.message;return}
+$('#messages').innerHTML=data?.length?data.map(m=>'<div class="bubble '+(m.sender_id===me?'mine':'')+'">'+safe(m.body)+'<time>'+new Date(m.created_at).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})+'</time></div>').join(''):'<div class="empty">اولین پیام این گفتگو را بفرست.</div>';
+$('#messages').scrollTop=$('#messages').scrollHeight;
+await db.from('direct_messages').update({read_at:new Date().toISOString()}).eq('conversation_id',activeConversation).neq('sender_id',me).is('read_at',null);
+}
+$('#sendForm').onsubmit=async e=>{
+e.preventDefault();const body=$('#messageInput').value.trim();if(!body||!activeConversation||blocked)return;
+$('#sendButton').disabled=true;
+const {error}=await db.from('direct_messages').insert({conversation_id:activeConversation,sender_id:me,body});
+if(error)$('#chatNotice').textContent=error.message;else{$('#messageInput').value='';await loadMessages()}
+$('#sendButton').disabled=blocked;
+};
+$('#blockUser').onclick=async()=>{
+if(!activePartner)return;
+if(!confirm('این کاربر مسدود شود؟ ارسال پیام در گفتگوی شما متوقف می‌شود.'))return;
+if(blocked){const {error}=await db.from('user_blocks').delete().eq('blocker_id',me).eq('blocked_id',activePartner);if(error){$('#chatNotice').textContent=error.message;return}blocked=false;$('#chatNotice').textContent='مسدودسازی برداشته شد.';$('#blockUser').textContent='مسدودکردن';$('#messageInput').disabled=false;$('#sendButton').disabled=false}
+else{const {error}=await db.from('user_blocks').insert({blocker_id:me,blocked_id:activePartner});if(error){$('#chatNotice').textContent=error.message;return}blocked=true;$('#chatNotice').textContent='کاربر مسدود شد.';$('#blockUser').textContent='رفع مسدودی';$('#messageInput').disabled=true;$('#sendButton').disabled=true}
+};
+$('#reportUser').onclick=async()=>{
+if(!activePartner)return;const details=prompt('توضیح کوتاه برای گزارش (حداکثر ۵۰۰ حرف):');if(details===null)return;
+const {error}=await db.from('user_reports').insert({reporter_id:me,target_user_id:activePartner,reason:'other',details:details.slice(0,500)});
+$('#chatNotice').textContent=error?error.message:'گزارش برای بررسی مدیر ارسال شد. ممنون از اطلاع‌رسانی.';
+};
+await loadThreads();
+const {count}=await db.from('user_notifications').select('id',{count:'exact',head:true}).eq('is_read',false);
+if(count>0)$('#searchHint').textContent='🔔 '+count+' اعلان خوانده‌نشده داری.';
+})();
+</script></body></html>
