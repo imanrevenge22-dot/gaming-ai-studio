@@ -232,7 +232,27 @@ header{position:relative;z-index:800;gap:14px}
 body:before{content:"";position:fixed;inset:-35%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 18% 25%,#8d35ff24,transparent 35%),radial-gradient(ellipse at 78% 72%,#ff38bd1c,transparent 34%),radial-gradient(ellipse at 55% 8%,#42d9d51a,transparent 32%);filter:blur(22px);animation:emixAurora 22s ease-in-out infinite alternate}
 @keyframes emixAurora{0%{transform:translate3d(-2%,1%,0) rotate(0deg) scale(1)}50%{transform:translate3d(2%,-2%,0) rotate(5deg) scale(1.08)}100%{transform:translate3d(-1%,2%,0) rotate(-4deg) scale(1.03)}}
 @media(prefers-reduced-motion:reduce){body:before{animation:none}}
-</style></head>
+</style><style id="emix-modern-skin">
+:root{--bg:#080910;--panel:#111522;--panel2:#171d2d;--line:#ffffff1c;--pink:#ff4fb8;--cyan:#62e8dd;--muted:#a9aec0}
+body{background:#080910;color:#f8f8fc}header{height:70px;padding:0 clamp(12px,3vw,34px);background:#090a12ed;border-color:#ffffff14;box-shadow:0 10px 36px #0005;backdrop-filter:blur(18px)}
+.brand{font-size:15px;letter-spacing:1.6px}.brand b{border-radius:10px;box-shadow:0 7px 22px #a13c9b45}
+.btn{border-radius:11px;background:#ffffff0a;border-color:#ffffff1b;padding:9px 13px;transition:.2s}.btn:hover{border-color:#ff4fb899;background:#ff4fb814}
+main{height:calc(100dvh - 70px);grid-template-columns:350px minmax(0,1fr)}
+aside{background:linear-gradient(180deg,#121725,#0d111c);border-left:1px solid #ffffff16}
+.panel-head{padding:20px 18px 14px}.eyebrow{letter-spacing:2px;color:var(--cyan)}
+.search{border-radius:12px;background:#090e18;border:1px solid #ffffff20;padding:12px 13px}.search:focus{border-color:#ff4fb8;box-shadow:0 0 0 3px #ff4fb81b}
+.filter,.group-btn,.tool-btn{border-radius:10px;transition:.18s}.filter.active,.group-btn.active,.tool-btn.active{background:linear-gradient(110deg,#ff4fb8,#8758ff);border-color:transparent;box-shadow:0 6px 20px #a13c9b35}
+.map-area{background:#090d16}.map-tools button{border-radius:10px;background:#101624eF;border:1px solid #ffffff24;box-shadow:0 7px 20px #0005;backdrop-filter:blur(12px)}
+.detail{border-radius:17px!important;border-color:#ffffff28!important;background:#111725f5!important;box-shadow:0 18px 55px #000a!important}
+.detail-actions button{border-radius:9px!important;background:#ffffff0d!important;border:1px solid #ffffff20!important}
+.detail-actions button.active,.detail-actions button.primary{background:linear-gradient(110deg,#ff4fb8,#8758ff)!important;border-color:transparent!important}
+.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#141a29;color:#f8f8fc}.leaflet-popup-content-wrapper{border:1px solid #ffffff24;border-radius:13px;box-shadow:0 14px 35px #0008}.leaflet-popup-content{font-family:Vazirmatn,sans-serif}
+.marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:#ff4fb844}.marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:linear-gradient(135deg,#ff4fb8,#805cff);color:#fff;font-family:Vazirmatn,sans-serif;font-weight:800}
+@media(max-width:900px){main{grid-template-columns:300px minmax(0,1fr)}}
+@media(max-width:760px){header{height:58px;padding:0 10px}.brand{font-size:12px}.btn{padding:7px 9px;font-size:9px}main{height:calc(100dvh - 58px)}aside{border-left:0;border-bottom:1px solid #ffffff18}.panel-head{padding:11px 12px 8px}.detail{border-radius:13px!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+</head>
 <body>
 <header style="position:relative"><div class="brand"><b>VI</b> EMIX.VI</div><div class="global-search" id="globalSearch"><div class="searchbox"><input id="search" placeholder="جست‌وجوی مکان، خودرو، کارت و آیتم..."></div><div class="results-head" id="resultsHead"><span>نتایج جست‌وجو</span><b id="resultCount">—</b></div><div class="results" id="results"></div></div><div class="head-actions"><a class="btn gallery-link" href="./vehicles.html">گالری خودروها</a><a class="btn" href="./news.html">اخبار GTA VI</a><a class="btn" href="./auth.html">ورود کاربران</a><a class="btn" href="./community.html">گالری جامعه</a><button class="btn" id="home">نمای کلی</button></div></header>
 <main>
