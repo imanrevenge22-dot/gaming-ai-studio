@@ -163,7 +163,82 @@ footer{border-color:#ff30382b;background:#08090b}
 }
 @media(prefers-reduced-motion:reduce){.top .nav>a,.top .nav>button,.top .menu summary{transition:none}}
 </style>
-</head>
+<style id="emix-storefront-redesign">
+/* EmiX.VI storefront redesign — cohesive Game.ir-inspired layout */
+:root{--bg:#090a0c;--panel:#131518;--panel2:#1b1e22;--line:#ffffff18;--pink:#f12b35;--cyan:#ff747a;--muted:#a9adb4}
+html{scroll-padding-top:100px}
+body{background:#090a0c;color:#f5f6f7}
+body:before{opacity:.55;background:radial-gradient(ellipse at 82% 4%,#e9273222,transparent 34%),radial-gradient(ellipse at 8% 55%,#e9273215,transparent 36%);filter:blur(40px)}
+.top{height:auto;min-height:78px;padding:12px clamp(16px,5vw,76px);gap:24px;background:#0d0f11f5;border-bottom:1px solid #ffffff16;box-shadow:0 12px 35px #0008}
+.top>.brand{font-size:26px;letter-spacing:-.7px;white-space:nowrap}
+.top .nav{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.top .nav>a,.top .nav>button{min-height:42px;padding:9px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:#d9dce0;font:700 11px Vazirmatn,sans-serif;transition:.18s}
+.top .nav>a:hover,.top .nav>button:hover{background:#ffffff0b;border-color:#ffffff20;color:#fff}
+.top .nav>a.hot{background:#f12b35;color:#fff;border-color:#f12b35;box-shadow:0 7px 22px #f12b3533}
+.top .menu summary{width:42px;height:42px;border-radius:10px;background:#ffffff09;border-color:#ffffff20}
+.menu-pop{background:#15181b;border:1px solid #ffffff22;border-radius:13px}
+.menu-pop a{font-size:12px}
+.hero{max-width:1400px;min-height:440px;padding:clamp(54px,7vw,92px) clamp(20px,6vw,88px);display:flex;align-items:center;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#0b0d0f 0%,#111316 58%,#1a0d10 100%);border-bottom:1px solid #ffffff12}
+.hero:before{content:"";position:absolute;z-index:-1;left:4%;top:9%;width:43%;height:82%;border-radius:24px;background:radial-gradient(ellipse at 50% 45%,#f12b3544,transparent 47%),linear-gradient(145deg,#282b30,#111316 65%);border:1px solid #ffffff17;box-shadow:0 25px 80px #0009,inset 0 0 70px #f12b3512}
+.hero:after{content:"EMIX";position:absolute;left:7%;bottom:4%;font:900 clamp(75px,14vw,190px)/.8 'DM Sans';letter-spacing:-9px;color:#ffffff08;pointer-events:none}
+.hero>div:first-child{max-width:650px;position:relative;z-index:1}
+.hero .eyebrow,.eyebrow{color:#ff7379;letter-spacing:2px}
+.hero h1{font-size:clamp(58px,8vw,100px);line-height:1;letter-spacing:-4px;margin:17px 0}
+.hero h1 span{color:#f12b35}
+.hero p{font-size:14px;line-height:2.15;color:#c2c5ca;max-width:580px}
+.hero-actions{gap:9px;margin-top:25px}
+.cta{border-radius:10px;padding:13px 18px;background:#f12b35;color:#fff;border:1px solid #f12b35;font-size:11px;box-shadow:0 8px 24px #f12b352b}
+.cta.alt,.cta.secondary{background:#ffffff09;border:1px solid #ffffff25;color:#f4f4f4}
+.cta.purple{background:#24272b;border:1px solid #ffffff20;color:#fff}
+.cta:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.fleet-showcase{max-width:1400px;margin:0 auto;padding:54px clamp(16px,5vw,76px) 68px}
+.fleet-heading{align-items:center;margin-bottom:23px}
+.fleet-heading h2,.section-head h2,.about h2,.contacts h2{font-size:clamp(23px,3vw,32px);letter-spacing:-.5px}
+.fleet-heading p,.fleet-note,.section-head p{color:#aeb3ba;font-size:12px;line-height:2}
+.fleet-all{border:1px solid #f12b3566;background:#f12b3514;color:#ff858a;border-radius:10px;padding:11px 15px}
+.fleet-cards{gap:14px}
+.fleet-card{min-height:185px;border-radius:14px;background:linear-gradient(145deg,#1a1d21,#111315);border:1px solid #ffffff1a;padding:22px;position:relative;overflow:hidden}
+.fleet-card:after{height:3px;background:linear-gradient(90deg,transparent,#f12b35,transparent)}
+.fleet-card:hover{border-color:#f12b3599;box-shadow:0 18px 42px #0008}
+.fleet-card strong{color:#ff5b63;font-size:38px}
+.fleet-card i{color:#ff858a}
+.map-section{padding:48px clamp(14px,4vw,70px) 78px}
+.section-head{align-items:center;margin-bottom:22px}
+.map-shell{border-radius:15px;border:1px solid #ffffff20;background:#131619;padding:9px;box-shadow:0 25px 75px #0009}
+.mapframe{border-radius:9px}
+.about{margin:0 clamp(16px,7vw,100px) 68px;padding:clamp(22px,4vw,40px);border-radius:15px;background:linear-gradient(120deg,#1a1d20,#111315);border:1px solid #ffffff1c}
+.about h2{margin:9px 0 13px}.about p{font-size:13px;line-height:2.2}
+.contacts{padding:0 clamp(16px,7vw,100px) 76px}
+.contacts h2{margin:9px 0 22px}
+.contact-grid{gap:13px}
+.contact{padding:21px;border-radius:13px;background:linear-gradient(145deg,#191c20,#111315);border:1px solid #ffffff19}
+.contact:hover{border-color:#f12b3588;box-shadow:0 16px 40px #0007}
+.contact .handle{color:#ff777d}
+footer{padding:24px clamp(16px,5vw,76px);background:#0d0f11;border-top:1px solid #ffffff17}
+.welcome-card{background:#171a1e;border:1px solid #ffffff25;border-radius:17px}
+.welcome-primary{background:#f12b35}
+:focus-visible{outline:2px solid #ff747a;outline-offset:3px}
+@media(max-width:760px){
+ .top{padding:9px 12px;gap:8px;align-items:center;flex-wrap:wrap}
+ .top>.brand{font-size:21px}
+ .top .nav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;width:100%;padding:2px 0 5px}
+ .top .nav>a,.top .nav>button{font-size:10px;padding:8px 10px;white-space:nowrap;min-height:37px}
+ .hero{min-height:0;padding:49px 20px 42px}
+ .hero:before{left:-22%;top:5%;width:100%;height:90%;opacity:.48}
+ .hero:after{font-size:95px;left:4%;bottom:4%}
+ .hero h1{font-size:clamp(55px,15vw,78px);letter-spacing:-3px}
+ .hero p{font-size:12px}
+ .hero-actions .cta{padding:11px 12px;font-size:10px}
+ .fleet-showcase{padding:36px 13px 45px}
+ .fleet-heading{align-items:flex-start;flex-direction:column}
+ .fleet-cards{grid-template-columns:1fr;gap:9px}
+ .fleet-card{min-height:125px;padding:15px;display:grid;grid-template-columns:42px 1fr auto;align-items:center;column-gap:9px}
+ .fleet-card>span{grid-row:span 2}.fleet-card b{align-self:end}.fleet-card strong{grid-column:3;grid-row:1/3;font-size:30px}.fleet-card small,.fleet-card i{grid-column:2}.fleet-card i{margin-top:0}
+ .map-section{padding:28px 10px 48px}.section-head{display:block;margin:0 7px 13px}.map-shell{padding:5px}
+ .about{margin:0 12px 42px;padding:20px}.about .big{display:none}
+ .contacts{padding:0 12px 45px}.contact-grid{grid-template-columns:1fr}
+}
+</style></head>
 <body>
 <header class="top"><a class="brand" href="./">EmiX<span>.VI</span></a><nav class="nav"><a href="#about">درباره پروژه</a><a href="vehicles.html">🚘 گالری خودروها</a><a href="#contact">ارتباط با ما</a><a href="auth.html" id="accountLink">👤 ورود / ثبت‌نام</a><button id="homeLogout" type="button" style="display:none;background:#ffffff0b;color:#fff;border:1px solid var(--line);border-radius:7px;padding:9px 13px;font:700 11px Vazirmatn;cursor:pointer">خروج از حساب</button><a href="admin-v2.html">🔐 مدیریت</a><a class="hot" href="map.html">ورود به نقشه ↙</a><details class="menu"><summary aria-label="منوی سایت">⋮</summary><div class="menu-pop"><a href="map.html">🗺️ نقشه تعاملی</a><a href="vehicles.html">🚘 گالری خودروها</a><a href="news.html">📰 اخبار جدید GTA VI</a><a href="auth.html">👤 ورود / ثبت‌نام</a><a href="community.html">🏆 گالری کاربران</a><a href="messages.html">💬 پیام‌های خصوصی</a><a href="notifications.html">🔔 اعلان‌ها</a><a href="profile.html">⚙️ پروفایل من</a><a href="https://t.me/EmiroXG" target="_blank" rel="noopener noreferrer">✈️ کانال تلگرام</a></div></details></nav></header>
 <main>
