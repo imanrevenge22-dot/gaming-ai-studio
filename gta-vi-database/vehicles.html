@@ -64,6 +64,59 @@ body:before{opacity:.85;background:radial-gradient(ellipse at 18% 20%,#e51d2828,
 .spec{background:#ffffff08;border-color:#ffffff1c}
 footer{border-color:#ff30382b}
 @media(max-width:620px){.hero{padding:34px 14px 22px}}
+</style><style id="emix-storefront-gallery">
+/* EmiX.VI gallery — storefront card system */
+:root{--bg:#090a0c;--panel:#131518;--panel2:#1b1e22;--line:#ffffff18;--pink:#f12b35;--violet:#a90e18;--cyan:#ff747a;--muted:#a9adb4;--text:#f5f6f7}
+body{background:#090a0c;color:#f5f6f7}
+body:before{opacity:.5;background:radial-gradient(ellipse at 80% 0%,#f12b3524,transparent 38%),radial-gradient(ellipse at 10% 55%,#f12b3514,transparent 38%);filter:blur(36px)}
+.top{height:auto;min-height:72px;padding:11px clamp(13px,5vw,70px);gap:18px;background:#0d0f11f5;border-bottom:1px solid #ffffff18}
+.brand{font-size:21px;letter-spacing:.5px}
+.top-actions{gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border-radius:9px;background:#1a1d20;border-color:#ffffff20;padding:10px 13px;color:#f4f4f4}
+.btn:hover{border-color:#f12b3588;background:#25282c}
+.btn.primary{background:#f12b35;border-color:#f12b35;box-shadow:0 7px 22px #f12b3530}
+.hero{max-width:1300px;text-align:right;padding:48px clamp(16px,5vw,68px) 34px}
+.hero:after{content:"VI";display:block;position:absolute;z-index:-1;top:0;left:7%;font:900 clamp(100px,19vw,210px)/1 'DM Sans';color:#f12b350b;letter-spacing:-12px}
+.hero h1{font-size:clamp(34px,5vw,58px);letter-spacing:-1.5px;margin:12px 0}
+.hero p{font-size:13px;line-height:2.1;color:#b9bdc3}
+.hero strong{color:#ff777d}
+.wrap{max-width:1400px;padding:0 clamp(12px,4vw,52px) 60px}
+.toolbar{gap:10px;margin:14px 0 16px}
+.search{background:#14171a;border:1px solid #ffffff20;border-radius:10px;padding:14px 16px;color:#fff}
+.search:focus{border-color:#f12b35;box-shadow:0 0 0 3px #f12b3518}
+.filters{gap:8px;padding:4px 0 14px}
+.filter{border-radius:9px;background:#171a1d;border-color:#ffffff1c;color:#c2c5ca;padding:9px 15px}
+.filter:hover{border-color:#f12b3588;color:#fff}
+.filter.active{background:#f12b35;border-color:#f12b35;color:#fff;box-shadow:0 6px 20px #f12b3530}
+.status{color:#aeb3ba;font-size:11px}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{border-radius:13px;background:linear-gradient(155deg,#1a1d20,#111315 75%);border:1px solid #ffffff1a;box-shadow:0 9px 28px #0005}
+.card:hover{transform:translateY(-5px);border-color:#f12b3599;box-shadow:0 20px 45px #0009}
+.art{height:180px;background:radial-gradient(ellipse at 50% 90%,#f12b3544,transparent 58%),linear-gradient(135deg,#282a2d,#101214)}
+.art:before{background:linear-gradient(150deg,transparent 35%,#f12b351c 36%,transparent 38%),repeating-linear-gradient(0deg,transparent 0 29px,#ffffff08 30px)}
+.art .tag{background:#0d0f11eF;border:1px solid #f12b3555;color:#ffd9da}
+.vehicle-fallback{background:radial-gradient(circle at 50% 20%,#f12b3524,transparent 58%),linear-gradient(145deg,#25282b,#111315)}
+.body{padding:14px}
+.type{color:#ff777d}
+.name{font-size:14px}
+.meta{color:#aeb3ba}
+.confidence{color:#ffc1c3}
+.card-actions a,.card-actions button{border-radius:9px;background:#ffffff09;border-color:#ffffff20}
+.card-actions a:hover,.card-actions button:hover{border-color:#f12b3588}
+.card-actions .map-link,.dialog-actions .map-link{background:#f12b35;border:0;color:white}
+.dialog{background:#15181b;border:1px solid #ffffff25;border-radius:16px}
+.spec{background:#ffffff08;border-color:#ffffff19;border-radius:10px}
+footer{border-color:#ffffff18;background:#0d0f11}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+ .top{align-items:flex-start;flex-direction:column;padding:10px 12px;gap:9px}
+ .top-actions{width:100%;max-width:100%;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;padding-bottom:3px}
+ .top .btn{white-space:nowrap;font-size:10px}
+ .hero{padding:34px 14px 22px}.hero h1{font-size:34px}.hero p{font-size:11px}
+ .wrap{padding:0 11px 38px}.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .art{height:130px}.body{padding:10px}.name{font-size:12px}.card{border-radius:12px}
+ .filters{margin-inline:-2px}.filter{padding:8px 11px;font-size:10px}
+}
 </style></head>
 <body>
 <header class="top" style="position:sticky"><a class="brand" href="./map.html">EMIRO<b>X</b>G <span style="color:#fff">· VI</span></a><div class="top-actions"><a class="btn" href="./map.html">بازگشت به نقشه</a><a class="btn" href="./news.html">اخبار GTA VI</a><a class="btn" href="./auth.html">ورود کاربران</a><a class="btn" href="./community.html">گالری جامعه</a><a class="btn primary" href="https://t.me/EmiroXG" target="_blank" rel="noopener noreferrer">عضویت در تلگرام ↗</a></div></header>
