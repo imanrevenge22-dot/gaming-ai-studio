@@ -138,16 +138,21 @@ main{grid-template-columns:320px minmax(0,1fr)}
  .detail-actions button{padding:4px 8px!important;font-size:9px!important}
 }
 
-/* Search results live in a compact dropdown under the search field */
-.panel-head{position:relative;z-index:30}
-#panelHead .results-head,#panelHead .results{display:none}
-#panelHead.show-results .results-head{display:flex;position:absolute;top:calc(100% - 1px);right:10px;left:10px;z-index:80;background:#151b2afc;border:1px solid #ffffff25;border-bottom:0;border-radius:9px 9px 0 0;padding:9px 12px}
-#panelHead.show-results .results{display:block;position:absolute;top:100%;right:10px;left:10px;z-index:80;max-height:min(42vh,320px);overflow-y:auto;overscroll-behavior:contain;background:#101827fc;border:1px solid #ffffff25;border-top:0;border-radius:0 0 9px 9px;box-shadow:0 14px 35px #000b}
-#panelHead .result{padding:9px 12px}
+/* Global search in the top header */
+header{position:relative;z-index:800;gap:14px}
+.global-search{position:relative;flex:1;max-width:520px;min-width:120px;z-index:850}
+.global-search .searchbox{width:100%;margin:0}
+.global-search .searchbox input{padding:10px 13px;background:#111827;border-color:#ffffff30}
+.global-search .results-head,.global-search .results{display:none}
+.global-search.show-results .results-head{display:flex;position:absolute;top:calc(100% + 1px);right:0;left:0;z-index:900;background:#151b2afc;border:1px solid #ffffff25;border-bottom:0;border-radius:9px 9px 0 0;padding:9px 12px}
+.global-search.show-results .results{display:block;position:absolute;top:calc(100% + 30px);right:0;left:0;z-index:900;max-height:min(58vh,420px);overflow-y:auto;overscroll-behavior:contain;background:#101827fc;border:1px solid #ffffff25;border-top:0;border-radius:0 0 9px 9px;box-shadow:0 14px 35px #000b}
+.global-search .result{padding:9px 12px;width:100%;min-width:0;text-align:right}
 @media(max-width:760px){
- #panelHead.show-results .results-head{right:10px;left:10px}
- #panelHead.show-results .results{right:10px;left:10px;max-height:34vh;display:block;overflow-y:auto;overflow-x:hidden}
- #panelHead .result{width:100%;min-width:0;text-align:right}
+ header{gap:7px}
+ .global-search{max-width:none;min-width:0;flex:1}
+ .global-search .searchbox input{padding:8px 9px;font-size:10px}
+ .global-search.show-results .results{max-height:48vh}
+ .global-search .result{width:100%;min-width:0;text-align:right}
  /* Full readable item card: the card itself scrolls instead of clipping its text */
  .detail{inset:auto 8px 8px 8px!important;width:auto!important;max-height:46%!important;min-height:0!important;height:auto!important;grid-template-columns:82px minmax(0,1fr)!important;align-items:start!important;overflow-y:auto!important;overflow-x:hidden!important;padding:9px!important;gap:9px!important}
  .detail-photo{height:82px!important;position:sticky;top:0}
@@ -159,10 +164,10 @@ main{grid-template-columns:320px minmax(0,1fr)}
 }
 </style></head>
 <body>
-<header><div class="brand"><b>VI</b> EMIX.VI</div><div class="head-actions"><button class="btn" id="home">نمای کلی</button></div></header>
+<header><div class="brand"><b>VI</b> EMIX.VI</div><div class="global-search" id="globalSearch"><div class="searchbox"><input id="search" placeholder="جست‌وجوی مکان، خودرو، کارت و آیتم..."></div><div class="results-head" id="resultsHead"><span>نتایج جست‌وجو</span><b id="resultCount">—</b></div><div class="results" id="results"></div></div><div class="head-actions"><button class="btn" id="home">نمای کلی</button></div></header>
 <main>
 <aside>
- <div class="panel-head" id="panelHead"><div class="eyebrow">VI DATABASE / INTERACTIVE MAP</div><h1>نقشه EmiX.VI</h1><div class="sub">نقشه تعاملی جامعه طرفداران با نشانگرهای قابل جست‌وجو. اطلاعات ممکن است تقریبی یا تأییدنشده باشند.</div><div class="searchbox"><input id="search" placeholder="جست‌وجوی مکان، آیتم، محله..."></div><div class="results-head" id="resultsHead"><span>نتایج جست‌وجو</span><b id="resultCount">—</b></div><div class="results" id="results"></div></div>
+ <div class="panel-head" id="panelHead"><div class="eyebrow">VI DATABASE / INTERACTIVE MAP</div><h1>نقشه EmiX.VI</h1><div class="sub">نقشه تعاملی جامعه طرفداران با نشانگرهای قابل جست‌وجو. اطلاعات ممکن است تقریبی یا تأییدنشده باشند.</div></div>
  <div class="tabs" id="groups"><button class="tab active" data-group="all">همه</button><button class="tab" data-group="Vehicles">وسایل نقلیه</button><button class="tab" data-group="Collectibles">کلکسیون‌ها</button><button class="tab" data-group="Activities">فعالیت‌های امن</button><button class="tab" data-group="Places">مکان‌ها</button><button class="tab" data-group="Other">سایر</button></div>
  <div class="controls"><button id="foundToggle">مخفی‌کردن پیدا‌شده‌ها</button><button id="favToggle">★ علاقه‌مندی‌ها</button><button id="reset">پاک‌کردن فیلتر</button></div>
  <div class="category-list" id="categories"><div class="sub">در حال دریافت دسته‌ها…</div></div>
@@ -176,7 +181,7 @@ main{grid-template-columns:320px minmax(0,1fr)}
   <div class="loading" id="loading"><div><div class="spinner"></div><b>در حال بارگذاری نقشه و دیتابیس…</b><p class="sub">بار اول ممکن است چند لحظه طول بکشد.</p></div></div>
  </div>
  <section class="detail" id="detail" aria-live="polite">
-  <div class="detail-photo"><img id="detailImage" alt="تصویر آیتم انتخاب‌شده" hidden><div id="detailImageFallback"><span id="detailFallbackGlyph">📍</span><small>تصویر واقعی در دیتابیس ثبت نشده</small></div></div>
+  <div class="detail-photo"><img id="detailImage" alt="تصویر آیتم انتخاب‌شده" hidden><div id="detailImageFallback"><span id="detailFallbackGlyph">📍</span><small>تصویر تأییدشده برای این مورد هنوز اضافه نشده</small></div></div>
   <div class="detail-content"><div class="detail-top"><div class="eyebrow" id="detailType">جزئیات آیتم انتخاب‌شده</div><button class="x" id="closeDetail" aria-label="بستن">×</button></div>
    <h2 id="detailName">روی یکی از نشانگرهای نقشه بزن</h2><div class="detail-meta" id="detailArea">نام مکان و اطلاعات آن اینجا نمایش داده می‌شود.</div><p id="detailDesc">برای هر مکان، جزئیات مربوط به همان نقطه در این بخش قرار می‌گیرد.</p>
    <div class="detail-actions"><button id="markFound">✓ پیدا کردم</button><button id="markFav">☆ علاقه‌مندی</button></div>
@@ -253,7 +258,7 @@ function renderCategories(){const counts={};all.forEach(x=>counts[x.kind]=(count
 function popup(x){selected=x;$('#detailType').textContent=kindName(x.kind)+' · '+(x.type||'مورد نقشه');$('#detailName').textContent=x.name||'آیتم بدون نام';$('#detailArea').textContent='محدوده: '+(x.area||'ثبت نشده')+' · منطقه: '+regionName(x.region)+' · مختصات: '+Number(x.x).toFixed(1)+', '+Number(x.y).toFixed(1);$('#detailDesc').textContent=x.desc||'برای این آیتم توضیحات بیشتری در دیتابیس ثبت نشده است.';$('#markFound').textContent=found.has(x.key)?'↶ لغو پیدا‌شده':'✓ پیدا کردم';$('#markFav').textContent=favs.has(x.key)?'★ حذف از علاقه‌مندی':'☆ علاقه‌مندی';const image=x.image_url||x.image||x.thumbnail||'';const img=$('#detailImage'),fallback=$('#detailImageFallback');if(/^https?:\/\//i.test(image)){img.src=image;img.hidden=false;fallback.style.display='none';img.onerror=()=>{img.hidden=true;fallback.style.display='flex'}}else{img.removeAttribute('src');img.hidden=true;fallback.style.display='flex';$('#detailFallbackGlyph').innerHTML='<svg viewBox="0 0 32 32" width="48" height="48" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+markerGlyph(x)+'</svg>'}$('#detail').classList.add('open');}
 function scheduleMarkerRender(){if(markerFrame)return;markerFrame=requestAnimationFrame(()=>{markerFrame=0;renderMarkers()})}
 function renderMarkers(){if(!map||!markerLayer)return;markerLayer.clearLayers();markers=[];const bounds=map.getBounds();const inView=visible.filter(x=>typeof x.x==='number'&&typeof x.y==='number'&&bounds.contains([-x.y,x.x]));const limit=window.innerWidth<760?60:150;const step=Math.max(1,Math.ceil(inView.length/limit));for(let i=0;i<inView.length;i+=step){const x=inView[i];const color=COLORS[x.kind]||'#e9edf7';const m=L.circleMarker([-x.y,x.x],{renderer:map.options.renderer||L.canvas({padding:0.25}),radius:window.innerWidth<760?5:6,color:'#fff',weight:1.2,opacity:.95,fillColor:color,fillOpacity:.95,interactive:true});m.addTo(markerLayer);m.on('click',e=>{L.DomEvent.stop(e);popup(x)});markers.push(m)}}
-function render(){visible=filtered();scheduleMarkerRender();$('#panelHead').classList.toggle('show-results',$('#search').value.trim().length>0);$('#resultCount').textContent=visible.length.toLocaleString()+' مورد';$('#results').innerHTML=visible.slice(0,100).map(x=>'<button class="result" data-result="'+esc(x.key)+'">'+esc(x.name)+'<small>'+esc(kindName(x.kind))+' · '+esc(x.area)+'</small></button>').join('')||'<div class="sub" style="padding:12px">موردی پیدا نشد.</div>';document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{const x=visible.find(a=>a.key===b.dataset.result);if(x){map.setView([-x.y,x.x],Math.max(map.getZoom(),2));popup(x)}});renderCategories()}
+function render(){visible=filtered();scheduleMarkerRender();$('#globalSearch').classList.toggle('show-results',$('#search').value.trim().length>0);$('#resultCount').textContent=visible.length.toLocaleString()+' مورد';$('#results').innerHTML=visible.slice(0,100).map(x=>'<button class="result" data-result="'+esc(x.key)+'">'+esc(x.name)+'<small>'+esc(kindName(x.kind))+' · '+esc(x.area)+'</small></button>').join('')||'<div class="sub" style="padding:12px">موردی پیدا نشد.</div>';document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{const x=visible.find(a=>a.key===b.dataset.result);if(x){map.setView([-x.y,x.x],Math.max(map.getZoom(),2));popup(x)}});renderCategories()}
 
 function save(){localStorage.setItem('vi-map-found',JSON.stringify([...found]));localStorage.setItem('vi-map-favs',JSON.stringify([...favs]));render()}
 let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,130)});$('#foundToggle').onclick=()=>{hideFound=!hideFound;$('#foundToggle').classList.toggle('active',hideFound);$('#foundToggle').textContent=hideFound?'نمایش پیدا‌شده‌ها':'مخفی‌کردن پیدا‌شده‌ها';render()};$('#favToggle').onclick=()=>{onlyFav=!onlyFav;$('#favToggle').classList.toggle('active',onlyFav);render()};$('#reset').onclick=()=>{activeKind='all';activeGroup='all';onlyFav=false;hideFound=false;$('#search').value='';document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('active',b.dataset.group==='all'));$('#favToggle').classList.remove('active');$('#foundToggle').classList.remove('active');$('#foundToggle').textContent='مخفی‌کردن پیدا‌شده‌ها';render()};document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;activeKind='all';document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('active',x===b));render()});
