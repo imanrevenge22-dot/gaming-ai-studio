@@ -172,7 +172,7 @@ header{position:relative;z-index:800;gap:14px}
  <div class="controls"><button id="foundToggle">مخفی‌کردن پیدا‌شده‌ها</button><button id="favToggle">★ علاقه‌مندی‌ها</button><button id="reset">پاک‌کردن فیلتر</button></div>
  <div class="category-list" id="categories"><div class="sub">در حال دریافت دسته‌ها…</div></div>
  
- <footer>اعتبار داده‌ها: Open GTA 6 Map و مشارکت‌کنندگان · مجوز CC BY 4.0 · نقشه و نشانگرها رسمی Rockstar نیستند.</footer>
+ <footer><strong style="color:#f7f5fa">ساخته شده توسط تیم EmiX Game</strong><br><a href="https://t.me/EmiroXG" target="_blank" rel="noopener">@EmiroXG</a><br><span style="font-size:8px">داده‌های نقشه: Open GTA 6 Map · مجوز CC BY 4.0 | تصاویر مرجع خودروها: GTA6 Journal</span></footer>
 </aside>
 <section class="map-area">
  <div class="map-canvas"><div id="map"></div>
@@ -192,6 +192,38 @@ header{position:relative;z-index:800;gap:14px}
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 const BASE='https://gta6.fbritoferreira.com';
+const VEHICLE_IMAGE_MATCHES=[
+ ['mamba gt','https://gta6journal.com/media/wiki/vehicles/mamba-gt.webp'],
+ ['sentinel classic','https://gta6journal.com/media/wiki/vehicles/sentinel-classic-cabriolet.webp'],
+ ['dominator buggy','https://gta6journal.com/media/wiki/vehicles/dominator-buggy.webp'],
+ ['pegassi sports car','https://gta6journal.com/media/wiki/vehicles/pegassi-sports-car.webp'],
+ ['ganado','https://gta6journal.com/media/wiki/vehicles/ganado.webp'],
+ ['pmp 700','https://gta6journal.com/media/wiki/vehicles/pmp-700.webp'],
+ ['schafter','https://gta6journal.com/media/wiki/vehicles/schafter-third-generation.webp'],
+ ['stanier','https://gta6journal.com/media/wiki/vehicles/stanier-1955.webp'],
+ ['bf saloon','https://gta6journal.com/media/wiki/vehicles/bf-saloon.webp'],
+ ['montagne','https://gta6journal.com/media/wiki/vehicles/montagne.webp'],
+ ['riata classic','https://gta6journal.com/media/wiki/vehicles/riata-classic.webp'],
+ ['bravado suv','https://gta6journal.com/media/wiki/vehicles/bravado-suv.webp'],
+ ['bison 900','https://gta6journal.com/media/wiki/vehicles/bison-900.webp'],
+ ['bison 1800','https://gta6journal.com/media/wiki/vehicles/bison-1800.webp'],
+ ['reclaimer','https://gta6journal.com/media/wiki/vehicles/reclaimer.webp'],
+ ['sandking','https://gta6journal.com/media/wiki/vehicles/sandking-dually-pickup-truck.webp'],
+ ['swamp buggy','https://gta6journal.com/media/wiki/vehicles/swamp-buggy.webp'],
+ ['carbon rs','https://gta6journal.com/media/wiki/vehicles/carbon-rs-stock-motorcycle.webp'],
+ ['nagasaki scooter','https://gta6journal.com/media/wiki/vehicles/nagasaki-scooter.webp'],
+ ['suzuki gsx-r1000','https://gta6journal.com/media/wiki/vehicles/suzuki-gsx-r1000-inspired-bike.webp'],
+ ['lombike','https://gta6journal.com/media/wiki/vehicles/lombike.webp'],
+ ['pomazoom','https://gta6journal.com/media/wiki/vehicles/pomazoom.webp'],
+ ['electric bike','https://gta6journal.com/media/wiki/vehicles/electric-bike.webp'],
+ ['electric scooter','https://gta6journal.com/media/wiki/vehicles/electric-scooter.webp']
+];
+function vehicleImageFor(x){
+ if(x.kind!=='vehicle')return '';
+ const n=String(x.name||'').toLowerCase();
+ const hit=VEHICLE_IMAGE_MATCHES.find(([key])=>n.includes(key));
+ return hit?hit[1]:'';
+}
 const REGIONS={vice:'وایس سیتی',keys:'لئونیدا کیز',hamlet:'هملت',ambrosia:'آمبروزیا',gellhorn:'پورت گل‌هورن',watson:'واتسون بی',lummox:'کانتی لاماکس',kelly:'کانتی کلی',leonard:'کانتی لئونارد',capri:'کاپری',mariana:'کانتی ماریانا',kalaga:'کالاگا',grassrivers:'گرس‌ریورز'};
 const REGION_EN={vice:'VICE CITY',keys:'LEONIDA KEYS',hamlet:'HAMLET',ambrosia:'AMBROSIA',gellhorn:'PORT GELLHORN',watson:'WATSON BAY',lummox:'LUMMOX COUNTY',kelly:'KELLY COUNTY',leonard:'LEONARD COUNTY',capri:'CAPRI',mariana:'MARIANA COUNTY',kalaga:'KALAGA',grassrivers:'GRASSRIVERS'};
 let regionLayer;
@@ -255,7 +287,7 @@ function iconFor(k){return ({card:'🃏',scoop:'🧰',waink:'📷',magazine:'�
 function initMap(){map=L.map('map',{renderer:L.canvas({padding:0.25}),crs:L.CRS.Simple,minZoom:-2,maxZoom:7,zoomControl:true,attributionControl:false,preferCanvas:true,fadeAnimation:false,zoomAnimation:false,markerZoomAnimation:false,updateWhenIdle:true,zoomSnap:0.5});L.tileLayer(BASE+'/tiles/day/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,keepBuffer:0,updateWhenIdle:true,updateWhenZooming:false,updateInterval:250,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map);markerLayer=L.layerGroup().addTo(map);map.fitBounds([[0,0],[-1024,1024]]);map.setMaxBounds([[100,-100],[-1124,1124]]);map.on('zoomend moveend',scheduleMarkerRender)}
 function filtered(){const q=$('#search').value.trim().toLowerCase();return all.filter(x=>(activeKind==='all'||x.kind===activeKind)&&(activeGroup==='all'||groupFor(x.kind)===activeGroup)&&(!hideFound||!found.has(x.key))&&(!onlyFav||favs.has(x.key))&&(!q||[x.name,x.type,x.area,x.desc].join(' ').toLowerCase().includes(q)))}
 function renderCategories(){const counts={};all.forEach(x=>counts[x.kind]=(counts[x.kind]||0)+1);const keys=Object.keys(counts).sort((a,b)=>kindName(a).localeCompare(kindName(b),'fa'));$('#categories').innerHTML='<button class="category '+(activeKind==='all'?'active':'')+'" data-kind="all"><span class="cat-left">🌐 همه دسته‌ها</span><span class="count">'+all.length.toLocaleString()+'</span></button>'+keys.map(k=>'<button class="category '+(activeKind===k?'active':'')+'" data-kind="'+k+'"><span class="cat-left"><i class="dot" style="background:'+COLORS[k]+'"></i>'+esc(kindName(k))+'</span><span class="count">'+counts[k].toLocaleString()+'</span></button>').join('');document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{activeKind=b.dataset.kind;activeGroup='all';document.querySelectorAll('[data-group]').forEach(t=>t.classList.toggle('active',t.dataset.group==='all'));render()})}
-function popup(x){selected=x;$('#detailType').textContent=kindName(x.kind)+' · '+(x.type||'مورد نقشه');$('#detailName').textContent=x.name||'آیتم بدون نام';$('#detailArea').textContent='محدوده: '+(x.area||'ثبت نشده')+' · منطقه: '+regionName(x.region)+' · مختصات: '+Number(x.x).toFixed(1)+', '+Number(x.y).toFixed(1);$('#detailDesc').textContent=x.desc||'برای این آیتم توضیحات بیشتری در دیتابیس ثبت نشده است.';$('#markFound').textContent=found.has(x.key)?'↶ لغو پیدا‌شده':'✓ پیدا کردم';$('#markFav').textContent=favs.has(x.key)?'★ حذف از علاقه‌مندی':'☆ علاقه‌مندی';const image=x.image_url||x.image||x.thumbnail||'';const img=$('#detailImage'),fallback=$('#detailImageFallback');if(/^https?:\/\//i.test(image)){img.src=image;img.hidden=false;fallback.style.display='none';img.onerror=()=>{img.hidden=true;fallback.style.display='flex'}}else{img.removeAttribute('src');img.hidden=true;fallback.style.display='flex';$('#detailFallbackGlyph').innerHTML='<svg viewBox="0 0 32 32" width="48" height="48" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+markerGlyph(x)+'</svg>'}$('#detail').classList.add('open');}
+function popup(x){selected=x;$('#detailType').textContent=kindName(x.kind)+' · '+(x.type||'مورد نقشه');$('#detailName').textContent=x.name||'آیتم بدون نام';$('#detailArea').textContent='محدوده: '+(x.area||'ثبت نشده')+' · منطقه: '+regionName(x.region)+' · مختصات: '+Number(x.x).toFixed(1)+', '+Number(x.y).toFixed(1);$('#detailDesc').textContent=x.desc||'برای این آیتم توضیحات بیشتری در دیتابیس ثبت نشده است.';$('#markFound').textContent=found.has(x.key)?'↶ لغو پیدا‌شده':'✓ پیدا کردم';$('#markFav').textContent=favs.has(x.key)?'★ حذف از علاقه‌مندی':'☆ علاقه‌مندی';const image=x.image_url||x.image||x.thumbnail||vehicleImageFor(x)||'';const img=$('#detailImage'),fallback=$('#detailImageFallback');if(/^https?:\/\//i.test(image)){img.src=image;img.hidden=false;fallback.style.display='none';img.onerror=()=>{img.hidden=true;fallback.style.display='flex'}}else{img.removeAttribute('src');img.hidden=true;fallback.style.display='flex';$('#detailFallbackGlyph').innerHTML='<svg viewBox="0 0 32 32" width="48" height="48" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+markerGlyph(x)+'</svg>'}$('#detail').classList.add('open');}
 function scheduleMarkerRender(){if(markerFrame)return;markerFrame=requestAnimationFrame(()=>{markerFrame=0;renderMarkers()})}
 function renderMarkers(){if(!map||!markerLayer)return;markerLayer.clearLayers();markers=[];const bounds=map.getBounds();const inView=visible.filter(x=>typeof x.x==='number'&&typeof x.y==='number'&&bounds.contains([-x.y,x.x]));const limit=window.innerWidth<760?60:150;const step=Math.max(1,Math.ceil(inView.length/limit));for(let i=0;i<inView.length;i+=step){const x=inView[i];const color=COLORS[x.kind]||'#e9edf7';const m=L.circleMarker([-x.y,x.x],{renderer:map.options.renderer||L.canvas({padding:0.25}),radius:window.innerWidth<760?5:6,color:'#fff',weight:1.2,opacity:.95,fillColor:color,fillOpacity:.95,interactive:true});m.addTo(markerLayer);m.on('click',e=>{L.DomEvent.stop(e);popup(x)});markers.push(m)}}
 function render(){visible=filtered();scheduleMarkerRender();$('#globalSearch').classList.toggle('show-results',$('#search').value.trim().length>0);$('#resultCount').textContent=visible.length.toLocaleString()+' مورد';$('#results').innerHTML=visible.slice(0,100).map(x=>'<button class="result" data-result="'+esc(x.key)+'">'+esc(x.name)+'<small>'+esc(kindName(x.kind))+' · '+esc(x.area)+'</small></button>').join('')||'<div class="sub" style="padding:12px">موردی پیدا نشد.</div>';document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{const x=visible.find(a=>a.key===b.dataset.result);if(x){map.setView([-x.y,x.x],Math.max(map.getZoom(),2));popup(x)}});renderCategories()}
