@@ -33,7 +33,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>
 let all=[],filtered=[],kind='all',page=1,selected=null;const perPage=24;
 function category(x){
  const s=[x.name,x.type,x.description].join(' ').toLowerCase();
- if(/motorcycle|motorbike|scooter|bike|manchez|avarus|daemon|carbon rs|bati|faggio|sanchez|nagasaki|dirt.?bike|chopper/.test(s))return 'moto';
+ if(/motorcycle|motorbike|scooter|bike|manchez|avarus|daemon|carbon rs|bati|faggio|sanchez|nagasaki|dirt.?bike|chopper|double t|enduro|fcr 1000|lectro|nightblade|zombie chopper|endurex|cruiser/.test(s))return 'moto';
  if(/boat|dinghy|jet ski|seashark|yacht|tug|marquis|watercraft|helicopter|plane|aircraft|volatus|mammatus|maverick|frogger|buzzard|hydra|hangar/.test(s))return 'other';
  return 'car';
 }
@@ -63,12 +63,26 @@ const VEHICLE_IMAGE_MATCHES=[
  ['lombike','https://gta6journal.com/media/wiki/vehicles/lombike.webp'],
  ['pomazoom','https://gta6journal.com/media/wiki/vehicles/pomazoom.webp'],
  ['electric bike','https://gta6journal.com/media/wiki/vehicles/electric-bike.webp'],
- ['electric scooter','https://gta6journal.com/media/wiki/vehicles/electric-scooter.webp']
+ ['electric scooter','https://gta6journal.com/media/wiki/vehicles/electric-scooter.webp'],
+ ['banshee','https://gta6journal.com/media/wiki/vehicles/banshee.webp'],
+ ['fr36','https://gta6journal.com/media/wiki/vehicles/fr36.webp'],
+ ['itali gto','https://gta6journal.com/media/wiki/vehicles/itali-gto.webp'],
+ ['deviant','https://gta6journal.com/media/wiki/vehicles/deviant.webp'],
+ ['gauntlet hellfire','https://gta6journal.com/media/wiki/vehicles/gauntlet-hellfire.webp'],
+ ['tulip m-100','https://gta6journal.com/media/wiki/vehicles/tulip-m-100.webp'],
+ ['asterope gz','https://gta6journal.com/media/wiki/vehicles/asterope-gz.webp'],
+ ['emperor','https://gta6journal.com/media/wiki/vehicles/emperor.webp'],
+ ['stanier','https://gta6journal.com/media/wiki/vehicles/stanier.webp'],
+ ['dubsta','https://gta6journal.com/media/wiki/vehicles/dubsta.webp'],
+ ['rebla gts','https://gta6journal.com/media/wiki/vehicles/rebla-gts.webp'],
+ ['sandking xl','https://gta6journal.com/media/wiki/vehicles/sandking-xl.webp'],
+ ['verus','https://gta6journal.com/media/wiki/vehicles/verus.webp'],
+ ['walton l35','https://gta6journal.com/media/wiki/vehicles/walton-l35-stock.webp'],
 ];
 function vehicleImageFor(x){const n=String(x.name||'').toLowerCase();return VEHICLE_IMAGE_MATCHES.find(([key])=>n.includes(key))?.[1]||''}
 function vehicleArt(x,k){
  const src=vehicleImageFor(x);
- return '<div class="art">'+(src?'<img class="vehicle-photo" src="'+src+'" alt="'+esc(x.name)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'vehicle-fallback\',innerHTML:\'<span>'+emoji(k)+'</span><small>تصویر مرجع در دسترس نیست</small>\'}))">':'<div class="vehicle-fallback"><span>'+emoji(k)+'</span><small>تصویر مرجع در دیتابیس موجود نیست</small></div>')+'<span class="tag">تصویر مرجع · جامعه طرفداران</span></div>';
+ return '<div class="art">'+(src?'<img class="vehicle-photo" src="'+src+'" alt="'+esc(x.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'vehicle-fallback\',innerHTML:\'<span>'+emoji(k)+'</span><small>تصویر مرجع در دسترس نیست</small>\'}))">':'<div class="vehicle-fallback"><span>'+emoji(k)+'</span><small>تصویر مرجع در دیتابیس موجود نیست</small></div>')+'<span class="tag">تصویر مرجع · جامعه طرفداران</span></div>';
 }
 function mapUrl(x){return './map.html?vehicle='+encodeURIComponent(x.id)}
 function render(){
