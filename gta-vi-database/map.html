@@ -321,7 +321,7 @@ const REGION_EN={vice:'VICE CITY',keys:'LEONIDA KEYS',hamlet:'HAMLET',ambrosia:'
 let regionLayer;
 const COLORS={card:'#ffd166',scoop:'#fb8500',waink:'#7ae582',magazine:'#c77dff',meditation:'#4cc9f0',underwater:'#2a9df4',kenton:'#f4a261',playlist:'#e76f51',hoop:'#fb8500',arcade:'#b8c0ff',loot:'#ffe066',doubloon:'#d4a373',watch:'#e0e1dd',clothing:'#f28482',easteregg:'#b5e48c',other:'#fff',package:'#ffb703',meteorite:'#b5179e',treasure:'#e0a100',bottle:'#48cae4',bookswap:'#9d4edd',mural:'#ff5d8f',streetart:'#06d6a0',vehicle:'#f72585',safehouse:'#ffd60a',shop:'#80ed99',food:'#ff9f1c',hotel:'#f15bb5',transport:'#00bbf9',civic:'#577590',leisure:'#9b5de5',nature:'#52b788',building:'#ced4da'};
 const LABELS={card:'کارت‌های کلکسیونی',scoop:'کانتینرهای SCOOP',waink:'نقاط WAiNK',magazine:'مجله، کتاب و کمیک',meditation:'مکان‌های مدیتیشن',underwater:'اکتشافات زیر آب',kenton:'مجموعه‌های کنتون',playlist:'پلی‌لیست‌های خاص',hoop:'زمین‌های بسکتبال',arcade:'بازی، بیلیارد و مینی‌گلف',loot:'جعبه‌های آیتم',doubloon:'سکه‌های دوبلون',watch:'ساعت‌های لوکس',clothing:'لباس‌های قابل جمع‌آوری',easteregg:'رازها و ایستر اگ‌ها',other:'سایر موارد',package:'بسته‌های مخفی',meteorite:'شهاب‌سنگ‌ها',treasure:'گنجینه‌ها',bottle:'پیام‌های داخل بطری',bookswap:'تعویض کتاب',mural:'نقاشی‌های دیواری',streetart:'هنر خیابانی',vehicle:'وسایل نقلیه خاص',safehouse:'خانه‌های امن',shop:'فروشگاه و خدمات',food:'غذا و کافه',hotel:'هتل‌ها',transport:'حمل‌ونقل',civic:'خدمات شهری و عمومی',leisure:'تفریح و ورزش',nature:'طبیعت و چشم‌انداز',building:'ساختمان‌ها و مکان‌های دیدنی'};
-let map,markerLayer,markerFrame=0,all=[],visible=[],markers=[],activeKind='all',activeGroup='all',hideFound=false,onlyFav=false,selected=null,english=false;
+let map,markerLayer,markerFrame=0,markerTimer=0,iconCache=new Map(),all=[],visible=[],markers=[],activeKind='all',activeGroup='all',hideFound=false,onlyFav=false,selected=null,english=false;
 const mapParams=new URLSearchParams(location.search);
 const pinnedVehicleId=mapParams.get('vehicle');
 const pinnedVehicleName=mapParams.get('vehicle_name');
@@ -374,7 +374,7 @@ function markerGlyph(x){
  };
  return g[x.kind]||'<circle cx="16" cy="16" r="10"/><path d="M16 10v12m-6-6h12"/>';
 }
-function markerIcon(x){const color=COLORS[x.kind]||'#e9edf7';const html='<div class="radar-pin" style="--pin-color:'+color+'"><svg viewBox="0 0 32 32" aria-hidden="true">'+markerGlyph(x)+'</svg></div>';return L.divIcon({className:'emix-marker',html,iconSize:[36,36],iconAnchor:[18,18],tooltipAnchor:[0,-17]})}
+function markerIcon(x){const key=x.kind||'other';if(iconCache.has(key))return iconCache.get(key);const color=COLORS[key]||'#e9edf7';const html='<div class="radar-pin" style="--pin-color:'+color+'"><svg viewBox="0 0 32 32" aria-hidden="true">'+markerGlyph(x)+'</svg></div>';const icon=L.divIcon({className:'emix-marker',html,iconSize:[36,36],iconAnchor:[18,18],tooltipAnchor:[0,-17]});iconCache.set(key,icon);return icon}
 function renderRegionLabels(){if(!regionLayer)regionLayer=L.layerGroup().addTo(map);regionLayer.clearLayers();const sums={};for(const x of all){if(!x.region||typeof x.x!=='number'||typeof x.y!=='number')continue;const s=sums[x.region]||(sums[x.region]={x:0,y:0,n:0});s.x+=x.x;s.y+=x.y;s.n++}for(const [k,s] of Object.entries(sums)){if(s.n<2)continue;const label=REGION_EN[k]||k.toUpperCase();L.marker([-s.y/s.n,s.x/s.n],{interactive:false,keyboard:false,zIndexOffset:-1000,icon:L.divIcon({className:'',html:'<div class="region-label">'+esc(label)+'</div>',iconSize:null})}).addTo(regionLayer)}}
 function safePlace(p){if(!SAFE_PLACE_KINDS.has(p.kind))return false;const text=(p.name+' '+p.service+' '+p.real_life).toLowerCase();return !/liquor|wine|beer|pub|nightclub|bar\b|casino|gambling|gun|weapon|ammo/.test(text)}
 function makeItem(x,place=false){
@@ -410,21 +410,24 @@ function popup(x){
  else{img.removeAttribute('src');img.hidden=true;fallback.style.display='flex';$('#detailFallbackGlyph').innerHTML='<svg viewBox="0 0 32 32" width="48" height="48" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+markerGlyph(x)+'</svg>'}
  $('#detail').classList.add('open');
 }
-function scheduleMarkerRender(){if(markerFrame)return;markerFrame=requestAnimationFrame(()=>{markerFrame=0;renderMarkers()})}
+function scheduleMarkerRender(){if(markerTimer)clearTimeout(markerTimer);markerTimer=setTimeout(()=>{markerTimer=0;if(markerFrame)return;markerFrame=requestAnimationFrame(()=>{markerFrame=0;renderMarkers()})},90)}
 function renderMarkers(){
  if(!map||!markerLayer)return;
  markerLayer.clearLayers();markers=[];
  const bounds=map.getBounds();
- const inView=visible.filter(x=>Number.isFinite(Number(x.x))&&Number.isFinite(Number(x.y))&&bounds.contains([-Number(x.y),Number(x.x)]));
+ const valid=visible.filter(x=>Number.isFinite(Number(x.x))&&Number.isFinite(Number(x.y)));
+ const inView=valid.filter(x=>bounds.contains([-Number(x.y),Number(x.x)]));
+ // If the iframe reports stale bounds during its first layout, don't leave the map blank.
+ const renderItems=inView.length?inView:valid;
  if(typeof L.markerClusterGroup==='function'){
-  const batch=inView.map(x=>{
+  const batch=renderItems.map(x=>{
    const m=L.marker([-Number(x.y),Number(x.x)],{icon:markerIcon(x),title:String(x.name||kindName(x.kind)),alt:String(x.name||kindName(x.kind)),keyboard:true});
    m.on('click',()=>popup(x));
    return m;
   });
   markerLayer.addLayers(batch);markers=batch;
  }else{
-  for(const x of inView){
+  for(const x of renderItems){
    const color=COLORS[x.kind]||'#e9edf7';
    const m=L.circleMarker([-Number(x.y),Number(x.x)],{renderer:map.options.renderer||L.canvas({padding:0.25}),radius:window.innerWidth<760?5:6,color:'#fff',weight:1.2,opacity:.95,fillColor:color,fillOpacity:.95,interactive:true});
    m.addTo(markerLayer);m.on('click',e=>{L.DomEvent.stop(e);popup(x)});markers.push(m);
@@ -476,6 +479,16 @@ if(vehicleId||vehicleName){
   $('#search').value='';render();
   requestAnimationFrame(()=>{map.invalidateSize({pan:false});map.setView([-Number(target.y),Number(target.x)],4);popup(target)});
  }else{render();$('#detailName').textContent='این خودرو در نقشه پیدا نشد';$('#detailDesc').textContent='ممکن است شناسه این مورد در دیتابیس تغییر کرده باشد.'}
-}else{render();requestAnimationFrame(()=>map.invalidateSize({pan:false}))}}catch(e){$('#loading').classList.remove('hide');$('#loading').innerHTML='<div><b>بارگذاری نقشه انجام نشد.</b><p class="sub">دریافت اطلاعات از فایل سایت و منبع پشتیبان ناموفق بود. اتصال اینترنت را بررسی کن و دوباره تلاش کن.</p><button class="btn" onclick="location.reload()">تلاش دوباره</button></div>';console.error(e)}}
+}else{
+ render();
+ const fitInitialView=()=>{
+  map.invalidateSize({pan:false});
+  const points=all.filter(x=>Number.isFinite(Number(x.x))&&Number.isFinite(Number(x.y))).map(x=>[-Number(x.y),Number(x.x)]);
+  if(points.length)map.fitBounds(L.latLngBounds(points).pad(0.04),{animate:false});
+  render();
+ };
+ requestAnimationFrame(()=>requestAnimationFrame(fitInitialView));
+ setTimeout(()=>{map.invalidateSize({pan:false});scheduleMarkerRender()},350);
+}}catch(e){$('#loading').classList.remove('hide');$('#loading').innerHTML='<div><b>بارگذاری نقشه انجام نشد.</b><p class="sub">دریافت اطلاعات از فایل سایت و منبع پشتیبان ناموفق بود. اتصال اینترنت را بررسی کن و دوباره تلاش کن.</p><button class="btn" onclick="location.reload()">تلاش دوباره</button></div>';console.error(e)}}
 load();
 </script></body></html>
