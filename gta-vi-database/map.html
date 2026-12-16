@@ -27,6 +27,66 @@ aside{background:#101522;border-left:1px solid var(--line);display:flex;flex-dir
 .loading{position:absolute;z-index:600;inset:0;display:grid;place-items:center;background:#090b14eF;color:white;text-align:center;padding:25px}.loading.hide{display:none}.spinner{width:28px;height:28px;border:3px solid #ffffff22;border-top-color:var(--pink);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 13px}@keyframes spin{to{transform:rotate(360deg)}}
 footer{padding:12px 15px;border-top:1px solid var(--line);font-size:9px;color:#7f8799;line-height:1.8}footer a{color:var(--cyan)}
 @media(max-width:760px){header{height:58px;padding:0 12px}main{height:calc(100dvh - 58px);grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) 42vh}aside{grid-row:2;border-left:0;border-top:1px solid var(--line)}.panel-head{padding:10px 13px 8px}.panel-head h1{font-size:18px;margin:3px 0}.panel-head .sub{display:none}.searchbox{margin-top:8px}.tabs{padding:7px 10px}.controls{padding:6px 10px}.category-list{display:flex;gap:6px;overflow:auto;padding:7px 10px;flex:none}.category{width:auto;min-width:max-content;border:1px solid var(--line);border-radius:20px;padding:6px 9px}.results-head{padding:6px 12px}.results{max-height:80px;display:flex;overflow-x:auto;overflow-y:hidden}.result{min-width:150px;padding:6px 10px}.map-area{grid-row:1}.map-tools{top:8px;left:8px}.map-tools button{padding:7px 9px;font-size:10px}.map-legend{bottom:8px;left:8px;max-width:210px;font-size:9px}.detail{top:8px;right:8px}.brand{font-size:12px}}
+ 
+/* Mobile-first detail panel and map performance */
+main{grid-template-columns:320px minmax(0,1fr)}
+.map-area{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.map-canvas{position:relative;flex:1;min-height:0}
+#map{height:100%;width:100%;contain:strict}
+.detail{position:relative;inset:auto;width:100%;height:174px;flex:0 0 174px;display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:12px 16px;border:0;border-top:1px solid var(--line);border-radius:0;background:#111827;backdrop-filter:none;overflow:hidden}
+.detail-photo{height:148px;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,#25243e,#563052 55%,#183b4a);display:grid;place-items:center}
+.detail-photo img{width:100%;height:100%;object-fit:cover}
+.detail-photo img[hidden]{display:none}
+#detailImageFallback{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff}
+#detailFallbackGlyph{font-size:48px;line-height:1}
+#detailImageFallback small{font:800 9px 'DM Sans';letter-spacing:2px;color:#ffffff9c}
+.detail-content{min-width:0;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden}
+.detail-top{display:flex;align-items:center;justify-content:space-between;width:100%}
+.detail .x{float:none;background:#ffffff0b;border:1px solid var(--line);border-radius:6px;color:white;font-size:17px;width:28px;height:28px;line-height:1;cursor:pointer}
+.detail h2{font-size:17px;margin:5px 0 2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.detail-meta{font-size:10px;color:var(--cyan);margin:2px 0}
+.detail p{font-size:10px;line-height:1.6;color:#b1b8c8;margin:3px 0;overflow:auto}
+.detail-actions{display:flex;gap:7px;margin-top:auto;padding-top:5px}
+.detail-actions button{background:var(--panel2);border:1px solid var(--line);color:white;border-radius:6px;padding:6px 12px;font:10px Vazirmatn;cursor:pointer}
+.radar-pin{width:30px;height:30px}
+.radar-pin svg{width:19px;height:19px}
+@media(min-width:761px){main{grid-template-columns:320px minmax(0,1fr)}.map-canvas{min-height:0}.detail{height:174px;flex-basis:174px}}
+@media(max-width:760px){
+ header{height:54px;padding:0 10px}
+ main{height:calc(100dvh - 54px);display:grid;grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(170px,29vh)}
+ .map-area{grid-row:1;min-height:0}
+ aside{grid-row:2;min-height:0;overflow:hidden}
+ .map-canvas{min-height:0;flex:1}
+ .detail{height:122px;flex-basis:122px;grid-template-columns:104px minmax(0,1fr);gap:9px;padding:7px 9px}
+ .detail-photo{height:106px}
+ #detailFallbackGlyph{font-size:35px}
+ .detail h2{font-size:13px;margin:2px 0}
+ .detail p{font-size:9px;line-height:1.45;max-height:30px}
+ .detail-meta{font-size:9px}
+ .detail-actions{padding-top:2px}
+ .detail-actions button{padding:5px 9px;font-size:9px}
+ .panel-head{padding:7px 10px 6px}
+ .panel-head h1{font-size:15px;margin:1px 0}
+ .searchbox{margin-top:5px}
+ .searchbox input{padding:8px;font-size:11px}
+ .tabs{padding:5px 8px;gap:4px}
+ .tab{padding:5px 8px;font-size:9px}
+ .controls{padding:5px 8px;gap:5px}
+ .controls button{padding:6px 3px;font-size:9px}
+ .category-list{padding:5px 8px;gap:5px}
+ .category{padding:5px 8px;font-size:9px}
+ .results-head{padding:4px 9px}
+ .results{max-height:48px}
+ .result{min-width:120px;padding:4px 8px;font-size:9px}
+ .result small{font-size:8px}
+ .map-tools{top:6px;left:6px;gap:4px}
+ .map-tools button{padding:6px 7px;font-size:9px}
+ .map-legend{bottom:6px;left:6px;max-width:170px;font-size:8px;padding:5px 7px}
+ .radar-pin{width:25px;height:25px}
+ .radar-pin svg{width:16px;height:16px}
+}
+@media(max-width:390px){main{grid-template-rows:minmax(0,1fr) minmax(160px,30vh)}.detail{grid-template-columns:88px minmax(0,1fr)}.detail-photo{height:106px}}
+
 </style></head>
 <body>
 <header><div class="brand"><b>VI</b> EMIX.VI</div><div class="head-actions"><button class="btn" id="home">نمای کلی</button></div></header>
@@ -39,11 +99,19 @@ footer{padding:12px 15px;border-top:1px solid var(--line);font-size:9px;color:#7
  <div class="results-head"><span>نتایج جست‌وجو</span><b id="resultCount">—</b></div><div class="results" id="results"></div>
  <footer>اعتبار داده‌ها: Open GTA 6 Map و مشارکت‌کنندگان · مجوز CC BY 4.0 · نقشه و نشانگرها رسمی Rockstar نیستند.</footer>
 </aside>
-<section class="map-area"><div id="map"></div>
- <div class="map-tools"><button id="style" class="active">نقشه رنگی</button><button id="fit">نمایش کل نقشه</button><button id="clearPins">پاک‌کردن نشانگر انتخابی</button></div>
- <div class="map-legend">برای دیدن جزئیات روی نشانگر بزن. وضعیت پیدا‌شده‌ها و علاقه‌مندی‌ها روی همین دستگاه ذخیره می‌شود.</div>
- <div class="detail" id="detail"><button class="x" id="closeDetail">×</button><div class="eyebrow" id="detailType"></div><h2 id="detailName"></h2><div class="detail-meta" id="detailArea"></div><p id="detailDesc"></p><div class="detail-actions"><button id="markFound">✓ پیدا کردم</button><button id="markFav">☆ علاقه‌مندی</button></div></div>
- <div class="loading" id="loading"><div><div class="spinner"></div><b>در حال بارگذاری نقشه و دیتابیس…</b><p class="sub">بار اول ممکن است چند لحظه طول بکشد.</p></div></div>
+<section class="map-area">
+ <div class="map-canvas"><div id="map"></div>
+  <div class="map-tools"><button id="style" class="active">نقشه رنگی</button><button id="fit">نمایش کل نقشه</button><button id="clearPins">پاک‌کردن نشانگر انتخابی</button></div>
+  <div class="map-legend">برای دیدن جزئیات روی نشانگر بزن. اطلاعات انتخاب‌شده پایین نقشه نمایش داده می‌شود.</div>
+  <div class="loading" id="loading"><div><div class="spinner"></div><b>در حال بارگذاری نقشه و دیتابیس…</b><p class="sub">بار اول ممکن است چند لحظه طول بکشد.</p></div></div>
+ </div>
+ <section class="detail" id="detail" aria-live="polite">
+  <div class="detail-photo"><img id="detailImage" alt="تصویر آیتم انتخاب‌شده" hidden><div id="detailImageFallback"><span id="detailFallbackGlyph">📍</span><small>EMIX.VI DATABASE</small></div></div>
+  <div class="detail-content"><div class="detail-top"><div class="eyebrow" id="detailType">جزئیات آیتم انتخاب‌شده</div><button class="x" id="closeDetail" aria-label="بستن">×</button></div>
+   <h2 id="detailName">روی یکی از نشانگرهای نقشه بزن</h2><div class="detail-meta" id="detailArea">نام مکان و اطلاعات آن اینجا نمایش داده می‌شود.</div><p id="detailDesc">برای هر مکان، جزئیات مربوط به همان نقطه در این بخش قرار می‌گیرد.</p>
+   <div class="detail-actions"><button id="markFound">✓ پیدا کردم</button><button id="markFav">☆ علاقه‌مندی</button></div>
+  </div>
+ </section>
 </section>
 </main>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -54,7 +122,7 @@ const REGION_EN={vice:'VICE CITY',keys:'LEONIDA KEYS',hamlet:'HAMLET',ambrosia:'
 let regionLayer;
 const COLORS={card:'#ffd166',scoop:'#fb8500',waink:'#7ae582',magazine:'#c77dff',meditation:'#4cc9f0',underwater:'#2a9df4',kenton:'#f4a261',playlist:'#e76f51',hoop:'#fb8500',arcade:'#b8c0ff',loot:'#ffe066',doubloon:'#d4a373',watch:'#e0e1dd',clothing:'#f28482',easteregg:'#b5e48c',other:'#fff',package:'#ffb703',meteorite:'#b5179e',treasure:'#e0a100',bottle:'#48cae4',bookswap:'#9d4edd',mural:'#ff5d8f',streetart:'#06d6a0',vehicle:'#f72585',safehouse:'#ffd60a',shop:'#80ed99',food:'#ff9f1c',hotel:'#f15bb5',transport:'#00bbf9',civic:'#577590',leisure:'#9b5de5',nature:'#52b788',building:'#ced4da'};
 const LABELS={card:'کارت‌های کلکسیونی',scoop:'کانتینرهای SCOOP',waink:'نقاط WAiNK',magazine:'مجله، کتاب و کمیک',meditation:'مکان‌های مدیتیشن',underwater:'اکتشافات زیر آب',kenton:'مجموعه‌های کنتون',playlist:'پلی‌لیست‌های خاص',hoop:'زمین‌های بسکتبال',arcade:'بازی، بیلیارد و مینی‌گلف',loot:'جعبه‌های آیتم',doubloon:'سکه‌های دوبلون',watch:'ساعت‌های لوکس',clothing:'لباس‌های قابل جمع‌آوری',easteregg:'رازها و ایستر اگ‌ها',other:'سایر موارد',package:'بسته‌های مخفی',meteorite:'شهاب‌سنگ‌ها',treasure:'گنجینه‌ها',bottle:'پیام‌های داخل بطری',bookswap:'تعویض کتاب',mural:'نقاشی‌های دیواری',streetart:'هنر خیابانی',vehicle:'وسایل نقلیه خاص',safehouse:'خانه‌های امن',shop:'فروشگاه و خدمات',food:'غذا و کافه',hotel:'هتل‌ها',transport:'حمل‌ونقل',civic:'خدمات شهری و عمومی',leisure:'تفریح و ورزش',nature:'طبیعت و چشم‌انداز',building:'ساختمان‌ها و مکان‌های دیدنی'};
-let map,all=[],visible=[],markers=[],activeKind='all',activeGroup='all',hideFound=false,onlyFav=false,selected=null,english=false;
+let map,markerLayer,markerFrame=0,all=[],visible=[],markers=[],activeKind='all',activeGroup='all',hideFound=false,onlyFav=false,selected=null,english=false;
 const found=new Set(JSON.parse(localStorage.getItem('vi-map-found')||'[]')),favs=new Set(JSON.parse(localStorage.getItem('vi-map-favs')||'[]'));
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function kindName(k){return LABELS[k]||k}
@@ -109,15 +177,17 @@ function safePlace(p){if(!SAFE_PLACE_KINDS.has(p.kind))return false;const text=(
 function makeItem(x,place=false){return {...x,place,kind:x.kind||'other',type:x.type||kindName(x.kind),desc:x.description||x.service||'',area:x.area||x.region||'',key:(place?'p:':'l:')+x.id}}
 function groupFor(k){if(k==='vehicle')return 'Vehicles';if(['safehouse','shop','food','hotel','transport','civic','leisure','nature','building'].includes(k))return 'Places';if(['card','scoop','waink','magazine','underwater','kenton','playlist','loot','doubloon','watch','clothing','easteregg','package','meteorite','treasure','bottle','bookswap','mural','streetart'].includes(k))return 'Collectibles';if(['meditation','hoop','arcade'].includes(k))return 'Activities';return 'Other'}
 function iconFor(k){return ({card:'🃏',scoop:'🧰',waink:'📷',magazine:'📚',meditation:'🧘',underwater:'🐚',kenton:'🎯',playlist:'🎵',hoop:'🏀',arcade:'🕹️',loot:'🎁',doubloon:'🪙',watch:'⌚',clothing:'👕',easteregg:'🥚',package:'📦',meteorite:'☄️',treasure:'💎',bottle:'🍾',bookswap:'📖',mural:'🎨',streetart:'🖌️',vehicle:'🚗',safehouse:'🏠',shop:'🛍️',food:'☕',hotel:'🛏️',transport:'🚉',civic:'🏛️',leisure:'🎡',nature:'🌴',building:'🏢'})[k]||'📍'}
-function initMap(){map=L.map('map',{crs:L.CRS.Simple,minZoom:-2,maxZoom:7,zoomControl:true,attributionControl:true,preferCanvas:true});L.tileLayer(BASE+'/tiles/day/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map);map.fitBounds([[0,0],[-1024,1024]]);map.setMaxBounds([[100,-100],[-1124,1124]]);map.on('click',()=>{$('#detail').classList.remove('open')})}
+function initMap(){map=L.map('map',{crs:L.CRS.Simple,minZoom:-2,maxZoom:7,zoomControl:true,attributionControl:true,preferCanvas:true,fadeAnimation:false,zoomAnimation:false,markerZoomAnimation:false,updateWhenIdle:true,preferCanvas:true});L.tileLayer(BASE+'/tiles/day/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,keepBuffer:1,updateWhenIdle:true,updateWhenZooming:false,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map);markerLayer=L.layerGroup().addTo(map);map.fitBounds([[0,0],[-1024,1024]]);map.setMaxBounds([[100,-100],[-1124,1124]]);map.on('moveend zoomend',scheduleMarkerRender)}
 function filtered(){const q=$('#search').value.trim().toLowerCase();return all.filter(x=>(activeKind==='all'||x.kind===activeKind)&&(activeGroup==='all'||groupFor(x.kind)===activeGroup)&&(!hideFound||!found.has(x.key))&&(!onlyFav||favs.has(x.key))&&(!q||[x.name,x.type,x.area,x.desc].join(' ').toLowerCase().includes(q)))}
 function renderCategories(){const counts={};all.forEach(x=>counts[x.kind]=(counts[x.kind]||0)+1);const keys=Object.keys(counts).sort((a,b)=>kindName(a).localeCompare(kindName(b),'fa'));$('#categories').innerHTML='<button class="category '+(activeKind==='all'?'active':'')+'" data-kind="all"><span class="cat-left">🌐 همه دسته‌ها</span><span class="count">'+all.length.toLocaleString()+'</span></button>'+keys.map(k=>'<button class="category '+(activeKind===k?'active':'')+'" data-kind="'+k+'"><span class="cat-left"><i class="dot" style="background:'+COLORS[k]+'"></i>'+esc(kindName(k))+'</span><span class="count">'+counts[k].toLocaleString()+'</span></button>').join('');document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{activeKind=b.dataset.kind;activeGroup='all';document.querySelectorAll('[data-group]').forEach(t=>t.classList.toggle('active',t.dataset.group==='all'));render()})}
-function popup(x){selected=x;$('#detailType').textContent=kindName(x.kind);$('#detailName').textContent=x.name;$('#detailArea').textContent=(x.area?x.area+' · ':'')+regionName(x.region);$('#detailDesc').textContent=x.desc||'اطلاعات تکمیلی برای این نشانگر هنوز ثبت نشده است.';$('#markFound').textContent=found.has(x.key)?'↶ لغو پیدا‌شده':'✓ پیدا کردم';$('#markFav').textContent=favs.has(x.key)?'★ حذف از علاقه‌مندی':'☆ علاقه‌مندی';$('#detail').classList.add('open');}
-function render(){visible=filtered();markers.forEach(m=>map.removeLayer(m));markers=[];const shown=visible.slice(0,10000);for(const x of shown){if(typeof x.x!=='number'||typeof x.y!=='number')continue;const color=COLORS[x.kind]||'#fff';const m=L.marker([-x.y,x.x],{icon:markerIcon(x),keyboard:true}).addTo(map);m.bindTooltip(esc(x.name),{direction:'top',offset:[0,-4]});m.on('click',()=>popup(x));markers.push(m)}renderRegionLabels();$('#resultCount').textContent=visible.length.toLocaleString()+' مورد';$('#results').innerHTML=visible.slice(0,120).map(x=>'<button class="result" data-result="'+esc(x.key)+'">'+esc(x.name)+'<small>'+esc(kindName(x.kind))+' · '+esc(x.area)+'</small></button>').join('')||'<div class="sub" style="padding:12px">موردی پیدا نشد.</div>';document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{const x=visible.find(a=>a.key===b.dataset.result);if(x){map.setView([-x.y,x.x],Math.max(map.getZoom(),2));popup(x)}});renderCategories()}
+function popup(x){selected=x;$('#detailType').textContent=kindName(x.kind)+' · '+(x.type||'مورد نقشه');$('#detailName').textContent=x.name;$('#detailArea').textContent=(x.area?x.area+' · ':'')+regionName(x.region);$('#detailDesc').textContent=x.desc||'اطلاعات تکمیلی برای این نشانگر هنوز ثبت نشده است.';$('#markFound').textContent=found.has(x.key)?'↶ لغو پیدا‌شده':'✓ پیدا کردم';$('#markFav').textContent=favs.has(x.key)?'★ حذف از علاقه‌مندی':'☆ علاقه‌مندی';const image=x.image_url||x.image||x.thumbnail||'';const img=$('#detailImage'),fallback=$('#detailImageFallback');if(/^https?:\/\//i.test(image)){img.src=image;img.hidden=false;fallback.style.display='none';img.onerror=()=>{img.hidden=true;fallback.style.display='flex'}}else{img.removeAttribute('src');img.hidden=true;fallback.style.display='flex';$('#detailFallbackGlyph').innerHTML=markerGlyph(x)}$('#detail').classList.add('open');}
+function scheduleMarkerRender(){if(markerFrame)return;markerFrame=requestAnimationFrame(()=>{markerFrame=0;renderMarkers()})}
+function renderMarkers(){if(!map||!markerLayer)return;markerLayer.clearLayers();markers=[];const bounds=map.getBounds();const inView=visible.filter(x=>typeof x.x==='number'&&typeof x.y==='number'&&bounds.contains([-x.y,x.x]));const limit=window.innerWidth<760?320:850;const step=Math.max(1,Math.ceil(inView.length/limit));for(let i=0;i<inView.length;i+=step){const x=inView[i];const m=L.marker([-x.y,x.x],{icon:markerIcon(x),keyboard:false,riseOnHover:false,interactive:true}).addTo(markerLayer);m.on('click',()=>popup(x));markers.push(m)}}
+function render(){visible=filtered();scheduleMarkerRender();$('#resultCount').textContent=visible.length.toLocaleString()+' مورد';$('#results').innerHTML=visible.slice(0,100).map(x=>'<button class="result" data-result="'+esc(x.key)+'">'+esc(x.name)+'<small>'+esc(kindName(x.kind))+' · '+esc(x.area)+'</small></button>').join('')||'<div class="sub" style="padding:12px">موردی پیدا نشد.</div>';document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{const x=visible.find(a=>a.key===b.dataset.result);if(x){map.setView([-x.y,x.x],Math.max(map.getZoom(),2));popup(x)}});renderCategories()}
 
 function save(){localStorage.setItem('vi-map-found',JSON.stringify([...found]));localStorage.setItem('vi-map-favs',JSON.stringify([...favs]));render()}
-$('#search').addEventListener('input',render);$('#foundToggle').onclick=()=>{hideFound=!hideFound;$('#foundToggle').classList.toggle('active',hideFound);$('#foundToggle').textContent=hideFound?'نمایش پیدا‌شده‌ها':'مخفی‌کردن پیدا‌شده‌ها';render()};$('#favToggle').onclick=()=>{onlyFav=!onlyFav;$('#favToggle').classList.toggle('active',onlyFav);render()};$('#reset').onclick=()=>{activeKind='all';activeGroup='all';onlyFav=false;hideFound=false;$('#search').value='';document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('active',b.dataset.group==='all'));$('#favToggle').classList.remove('active');$('#foundToggle').classList.remove('active');$('#foundToggle').textContent='مخفی‌کردن پیدا‌شده‌ها';render()};document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;activeKind='all';document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('active',x===b));render()});
-$('#markFound').onclick=()=>{if(!selected)return;found.has(selected.key)?found.delete(selected.key):found.add(selected.key);save();popup(selected)};$('#markFav').onclick=()=>{if(!selected)return;favs.has(selected.key)?favs.delete(selected.key):favs.add(selected.key);save();popup(selected)};$('#closeDetail').onclick=()=>$('#detail').classList.remove('open');$('#clearPins').onclick=()=>$('#detail').classList.remove('open');$('#fit').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#home').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#style').onclick=()=>{const b=$('#style');const night=b.classList.toggle('active');b.textContent=night?'نقشه رنگی':'نقشه شب';map.eachLayer(l=>{if(l instanceof L.TileLayer)map.removeLayer(l)});L.tileLayer(BASE+'/tiles/'+(night?'day':'night')+'/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map)};
-async function load(){try{initMap();const data=await fetch('./safe-map-data.json').then(r=>{if(!r.ok)throw Error('safe map data');return r.json()});const a=data.locations.map(x=>makeItem(x));const b=data.places.map(x=>makeItem(x,true));const blocked=/\b(weapon|weapons|gun|guns|ammo|ammunition|firearm|firearms|rifle|pistol|shotgun|grenade|bomb|explosive|fighter jets?|military aircraft)\b/i;const safe=[...a,...b].filter(x=>!blocked.test([x.name,x.type,x.desc].join(' ')));const seen=new Set();all=safe.filter(x=>{const k=x.key;if(seen.has(k))return false;seen.add(k);return true});$('#loading').classList.add('hide');render();}catch(e){$('#loading').innerHTML='<div><b>بارگذاری دیتابیس انجام نشد.</b><p class="sub">اتصال اینترنت یا فایل دیتابیس در دسترس نیست. صفحه را دوباره بارگذاری کن.</p><button class="btn" onclick="location.reload()">بارگذاری دوباره</button></div>';console.error(e)}}
+let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,130)});$('#foundToggle').onclick=()=>{hideFound=!hideFound;$('#foundToggle').classList.toggle('active',hideFound);$('#foundToggle').textContent=hideFound?'نمایش پیدا‌شده‌ها':'مخفی‌کردن پیدا‌شده‌ها';render()};$('#favToggle').onclick=()=>{onlyFav=!onlyFav;$('#favToggle').classList.toggle('active',onlyFav);render()};$('#reset').onclick=()=>{activeKind='all';activeGroup='all';onlyFav=false;hideFound=false;$('#search').value='';document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('active',b.dataset.group==='all'));$('#favToggle').classList.remove('active');$('#foundToggle').classList.remove('active');$('#foundToggle').textContent='مخفی‌کردن پیدا‌شده‌ها';render()};document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;activeKind='all';document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('#markFound').onclick=()=>{if(!selected)return;found.has(selected.key)?found.delete(selected.key):found.add(selected.key);save();popup(selected)};$('#markFav').onclick=()=>{if(!selected)return;favs.has(selected.key)?favs.delete(selected.key):favs.add(selected.key);save();popup(selected)};$('#closeDetail').onclick=()=>{selected=null;$('#detailName').textContent='روی یکی از نشانگرهای نقشه بزن';$('#detailType').textContent='جزئیات آیتم انتخاب‌شده';$('#detailArea').textContent='نام مکان و اطلاعات آن اینجا نمایش داده می‌شود.';$('#detailDesc').textContent='برای هر مکان، جزئیات مربوط به همان نقطه در این بخش قرار می‌گیرد.';$('#detailImage').hidden=true;$('#detailImageFallback').style.display='flex'};$('#clearPins').onclick=()=>$('#closeDetail').click();$('#fit').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#home').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#style').onclick=()=>{const b=$('#style');const night=b.classList.toggle('active');b.textContent=night?'نقشه رنگی':'نقشه شب';map.eachLayer(l=>{if(l instanceof L.TileLayer)map.removeLayer(l)});L.tileLayer(BASE+'/tiles/'+(night?'day':'night')+'/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map)};
+async function load(){try{initMap();const data=await fetch('./safe-map-data.json').then(r=>{if(!r.ok)throw Error('safe map data');return r.json()});const a=data.locations.map(x=>makeItem(x));const b=data.places.map(x=>makeItem(x,true));const blocked=/\b(weapon|weapons|gun|guns|ammo|ammunition|firearm|firearms|rifle|pistol|shotgun|grenade|bomb|explosive|fighter jets?|military aircraft)\b/i;const safe=[...a,...b].filter(x=>!blocked.test([x.name,x.type,x.desc].join(' ')));const seen=new Set();all=safe.filter(x=>{const k=x.key;if(seen.has(k))return false;seen.add(k);return true});$('#loading').classList.add('hide');renderRegionLabels();render();}catch(e){$('#loading').innerHTML='<div><b>بارگذاری دیتابیس انجام نشد.</b><p class="sub">اتصال اینترنت یا فایل دیتابیس در دسترس نیست. صفحه را دوباره بارگذاری کن.</p><button class="btn" onclick="location.reload()">بارگذاری دوباره</button></div>';console.error(e)}}
 load();
 </script></body></html>
