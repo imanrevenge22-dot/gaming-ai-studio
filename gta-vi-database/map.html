@@ -629,7 +629,13 @@ if(vehicleId||vehicleName){
  };
  requestAnimationFrame(()=>requestAnimationFrame(fitInitialView));
  setTimeout(()=>{map.invalidateSize({pan:false});scheduleMarkerRender()},350);
-}}catch(e){$('#loading').classList.remove('hide');$('#loading').innerHTML='<div><b>بارگذاری نقشه انجام نشد.</b><p class="sub">دریافت اطلاعات از فایل سایت و منبع پشتیبان ناموفق بود. اتصال اینترنت را بررسی کن و دوباره تلاش کن.</p><button class="btn" onclick="location.reload()">تلاش دوباره</button></div>';console.error(e)}}
+}}catch(e){
+ console.error('EmiX.VI map failed:',e);
+ const loading=$('#loading');
+ loading.classList.remove('hide');
+ loading.style.cssText='position:absolute;inset:0;z-index:600;display:block;padding:0;background:#090b14';
+ loading.innerHTML='<iframe title="نقشه اصلی GTA VI" src="https://gta6.fbritoferreira.com/" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#090b14" loading="eager" referrerpolicy="no-referrer"></iframe><div style="position:absolute;top:8px;right:8px;z-index:3;display:flex;gap:6px;align-items:center;background:#111827eF;border:1px solid #ffffff30;border-radius:8px;padding:7px 10px;color:#fff;font:11px Vazirmatn,sans-serif"><span>نمای جایگزین نقشه</span><a href="https://gta6.fbritoferreira.com/" target="_blank" rel="noopener" style="color:#ff9bd1">بازکردن کامل ↗</a><button onclick="location.reload()" style="border:0;background:#ffffff18;color:white;border-radius:5px;padding:4px 7px">تلاش مجدد</button></div>';
+}
 load();
 </script><script id="emix-image-loading-script">
 (()=>{if(window.__emixImageLoaderReady)return;window.__emixImageLoaderReady=true;
