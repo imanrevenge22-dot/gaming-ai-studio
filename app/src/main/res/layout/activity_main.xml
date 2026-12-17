@@ -18,6 +18,71 @@
         android:layout_gravity="top"
         android:indeterminate="false"
         android:max="100"
-        android:progressTint="@color/neon_red"
+        android:progressTint="@color/neon_pink"
         android:progressBackgroundTint="@color/app_bg" />
+
+    <LinearLayout
+        android:id="@+id/splashOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="28dp"
+        android:background="@drawable/splash_background">
+
+        <TextView
+            android:id="@+id/splashLogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-black"
+            android:text="EM"
+            android:textColor="#F7F4FF"
+            android:textSize="88sp"
+            android:letterSpacing="-0.06"
+            android:shadowColor="#FF24D6"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:shadowRadius="24" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-18dp"
+            android:fontFamily="sans-serif-black"
+            android:text="VI"
+            android:textColor="#FF42C8"
+            android:textSize="94sp"
+            android:letterSpacing="0.08"
+            android:shadowColor="#8C35FF"
+            android:shadowDx="0"
+            android:shadowDy="0"
+            android:shadowRadius="22" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="30dp"
+            android:text="خوش اومدی به EmiX.VI"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp"
+            android:fontFamily="sans-serif-medium" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="9dp"
+            android:text="GAME  •  NEWS  •  MORE"
+            android:textColor="#E7B5F8"
+            android:textSize="11sp"
+            android:letterSpacing="0.18" />
+
+        <ProgressBar
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="164dp"
+            android:layout_height="4dp"
+            android:layout_marginTop="34dp"
+            android:indeterminate="true"
+            android:indeterminateTint="#FF4AD1"
+            android:progressTint="#FF4AD1" />
+    </LinearLayout>
 </FrameLayout>
