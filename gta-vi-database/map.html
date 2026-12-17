@@ -553,18 +553,27 @@ html,body,main,.map-area,.map-canvas,#map{min-width:0!important;min-height:0!imp
  <div class="panel-head" id="panelHead"><div class="eyebrow">VI DATABASE / INTERACTIVE MAP</div><h1>نقشه EmiX.VI</h1><div class="sub">نقشه تعاملی جامعه طرفداران با نشانگرهای قابل جست‌وجو. اطلاعات ممکن است تقریبی یا تأییدنشده باشند.</div></div>
 
  
+
+ <div class="gtabase-search"><div class="global-search" id="globalSearch"><div class="searchbox"><input id="search" placeholder="جست‌وجوی مکان، خودرو یا آیتم..."></div></div></div>
+ <div class="map-progress">
+  <div class="progress-top"><b>پیشرفت نقشه</b><span id="progressCount">۰ از ۰</span></div>
+  <div class="progress-track"><i id="progressBar"></i></div>
+  <div class="progress-actions"><button id="nextUnfound">مورد بعدی پیدا‌نشده ←</button><button id="fullscreen">تمام‌صفحه ⛶</button></div>
+ </div>
+ <section class="map-filters" aria-label="فیلترهای نقشه">
+  <div class="tabs" id="groups"><button class="tab active" data-group="all">همه</button><button class="tab" data-group="Vehicles">وسایل نقلیه</button><button class="tab" data-group="Collectibles">کلکسیون‌ها</button><button class="tab" data-group="Activities">فعالیت‌های امن</button><button class="tab" data-group="Places">مکان‌ها</button><button class="tab" data-group="Other">سایر</button></div>
+  <div class="controls"><button id="foundToggle">مخفی‌کردن پیدا‌شده‌ها</button><button id="favToggle">★ علاقه‌مندی‌ها</button><button id="reset">پاک‌کردن فیلتر</button></div>
+  <div class="category-list" id="categories"><div class="sub">در حال دریافت دسته‌ها…</div></div>
+ </section>
+
 </aside>
 <section class="map-area">
  <div class="map-canvas"><div id="map"></div>
   <div class="map-legend">برای دیدن جزئیات روی نشانگر بزن. اطلاعات انتخاب‌شده پایین نقشه نمایش داده می‌شود.</div>
   <div class="loading" id="loading"><div><div class="spinner"></div><b>در حال بارگذاری نقشه و دیتابیس…</b><p class="sub">بار اول ممکن است چند لحظه طول بکشد.</p></div></div>
  </div>
- <div class="map-tools" dir="rtl"><div class="global-search" id="globalSearch"><div class="searchbox"><input id="search" placeholder="جست‌وجوی مکان، خودرو یا آیتم..."></div></div><a class="btn gallery-link" id="vehicleGalleryLink" href="./vehicles.html" target="_top">گالری خودروها</a><button class="btn" id="home">نمای کلی</button><button id="style" class="active">نقشه رنگی</button><button id="fit">نمایش کل نقشه</button><button id="clearPins">پاک‌کردن نشانگر انتخابی</button></div>
- <section class="map-filters" aria-label="فیلترهای نقشه">
-  <div class="tabs" id="groups"><button class="tab active" data-group="all">همه</button><button class="tab" data-group="Vehicles">وسایل نقلیه</button><button class="tab" data-group="Collectibles">کلکسیون‌ها</button><button class="tab" data-group="Activities">فعالیت‌های امن</button><button class="tab" data-group="Places">مکان‌ها</button><button class="tab" data-group="Other">سایر</button></div>
-  <div class="controls"><button id="foundToggle">مخفی‌کردن پیدا‌شده‌ها</button><button id="favToggle">★ علاقه‌مندی‌ها</button><button id="reset">پاک‌کردن فیلتر</button></div>
-  <div class="category-list" id="categories"><div class="sub">در حال دریافت دسته‌ها…</div></div>
- </section>
+ <div class="map-tools" dir="rtl"><a class="btn gallery-link" id="vehicleGalleryLink" href="./vehicles.html" target="_top">گالری خودروها</a><button class="btn" id="home">نمای کلی</button><button id="style" class="active">نقشه رنگی</button><button id="fit">نمایش کل نقشه</button><button id="clearPins">بستن جزئیات</button></div>
+
  <section class="detail" id="detail" aria-live="polite">
   <div class="detail-photo"><img id="detailImage" alt="تصویر آیتم انتخاب‌شده" hidden><div id="detailImageFallback"><span id="detailFallbackGlyph">📍</span><small>تصویر تأییدشده برای این مورد هنوز اضافه نشده</small></div></div>
   <div class="detail-content"><div class="detail-top"><div class="eyebrow" id="detailType">جزئیات آیتم انتخاب‌شده</div><button class="x" id="closeDetail" aria-label="بستن">×</button></div>
@@ -615,7 +624,7 @@ const REGION_EN={vice:'VICE CITY',keys:'LEONIDA KEYS',hamlet:'HAMLET',ambrosia:'
 let regionLayer;
 const COLORS={card:'#ffd166',scoop:'#fb8500',waink:'#7ae582',magazine:'#c77dff',meditation:'#4cc9f0',underwater:'#2a9df4',kenton:'#f4a261',playlist:'#e76f51',hoop:'#fb8500',arcade:'#b8c0ff',loot:'#ffe066',doubloon:'#d4a373',watch:'#e0e1dd',clothing:'#f28482',easteregg:'#b5e48c',other:'#fff',package:'#ffb703',meteorite:'#b5179e',treasure:'#e0a100',bottle:'#48cae4',bookswap:'#9d4edd',mural:'#ff5d8f',streetart:'#06d6a0',vehicle:'#f72585',safehouse:'#ffd60a',shop:'#80ed99',food:'#ff9f1c',hotel:'#f15bb5',transport:'#00bbf9',civic:'#577590',leisure:'#9b5de5',nature:'#52b788',building:'#ced4da'};
 const LABELS={card:'کارت‌های کلکسیونی',scoop:'کانتینرهای SCOOP',waink:'نقاط WAiNK',magazine:'مجله، کتاب و کمیک',meditation:'مکان‌های مدیتیشن',underwater:'اکتشافات زیر آب',kenton:'مجموعه‌های کنتون',playlist:'پلی‌لیست‌های خاص',hoop:'زمین‌های بسکتبال',arcade:'بازی، بیلیارد و مینی‌گلف',loot:'جعبه‌های آیتم',doubloon:'سکه‌های دوبلون',watch:'ساعت‌های لوکس',clothing:'لباس‌های قابل جمع‌آوری',easteregg:'رازها و ایستر اگ‌ها',other:'سایر موارد',package:'بسته‌های مخفی',meteorite:'شهاب‌سنگ‌ها',treasure:'گنجینه‌ها',bottle:'پیام‌های داخل بطری',bookswap:'تعویض کتاب',mural:'نقاشی‌های دیواری',streetart:'هنر خیابانی',vehicle:'وسایل نقلیه خاص',safehouse:'خانه‌های امن',shop:'فروشگاه و خدمات',food:'غذا و کافه',hotel:'هتل‌ها',transport:'حمل‌ونقل',civic:'خدمات شهری و عمومی',leisure:'تفریح و ورزش',nature:'طبیعت و چشم‌انداز',building:'ساختمان‌ها و مکان‌های دیدنی'};
-let map,markerLayer,markerFrame=0,markerTimer=0,lastMarkerSignature='',markerCache=new Map(),iconCache=new Map(),all=[],visible=[],markers=[],activeKind='all',activeGroup='all',hideFound=false,onlyFav=false,selected=null,english=false;
+let map,markerLayer,markerFrame=0,markerTimer=0,lastMarkerSignature='',markerCache=new Map(),iconCache=new Map(),all=[],visible=[],markers=[],activeKind='all',activeKinds=new Set(),activeGroup='all',hideFound=false,onlyFav=false,selected=null,english=false;
 const mapParams=new URLSearchParams(location.search);
 const pinnedVehicleId=mapParams.get('vehicle');
 const pinnedVehicleName=mapParams.get('vehicle_name');
@@ -753,7 +762,7 @@ function filtered(){
  return all.filter(x=>
   (!pinnedVehicleId||(x.kind==='vehicle'&&String(x.id)===pinnedVehicleId))&&
   (!pinnedVehicleName||(x.kind==='vehicle'&&normalizeSearchText(x.name)===normalizeSearchText(pinnedVehicleName)))&&
-  (activeKind==='all'||x.kind===activeKind)&&
+  (!activeKinds.size||activeKinds.has(x.kind))&&
   (activeGroup==='all'||groupFor(x.kind)===activeGroup)&&
   (!hideFound||!found.has(x.key))&&(!onlyFav||favs.has(x.key))
  ).map(x=>({item:x,score:searchScore(x,q)}))
@@ -761,7 +770,33 @@ function filtered(){
   .sort((a,b)=>b.score-a.score||String(a.item.name||'').localeCompare(String(b.item.name||''),'fa'))
   .map(entry=>entry.item);
 }
-function renderCategories(){const counts={};all.forEach(x=>counts[x.kind]=(counts[x.kind]||0)+1);const keys=Object.keys(counts).sort((a,b)=>kindName(a).localeCompare(kindName(b),'fa'));$('#categories').innerHTML='<button class="category '+(activeKind==='all'?'active':'')+'" data-kind="all"><span class="cat-left">🌐 همه دسته‌ها</span><span class="count">'+all.length.toLocaleString()+'</span></button>'+keys.map(k=>'<button class="category '+(activeKind===k?'active':'')+'" data-kind="'+k+'"><span class="cat-left"><i class="dot" style="background:'+COLORS[k]+'"></i>'+esc(kindName(k))+'</span><span class="count">'+counts[k].toLocaleString()+'</span></button>').join('');document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{activeKind=b.dataset.kind;activeGroup='all';document.querySelectorAll('[data-group]').forEach(t=>t.classList.toggle('active',t.dataset.group==='all'));render()})}
+function renderCategories(){
+ const groups=[['Vehicles','وسایل نقلیه'],['Collectibles','کلکسیون‌ها'],['Activities','فعالیت‌ها'],['Places','مکان‌ها و خدمات'],['Other','سایر']];
+ const counts={};all.forEach(x=>counts[x.kind]=(counts[x.kind]||0)+1);
+ const keys=Object.keys(counts).sort((a,b)=>kindName(a).localeCompare(kindName(b),'fa'));
+ const groupMarkup=groups.map(([group,label])=>{
+  const items=keys.filter(k=>groupFor(k)===group);
+  if(!items.length)return '';
+  const total=items.reduce((n,k)=>n+counts[k],0);
+  return '<details class="category-group" '+(activeGroup===group||activeGroup==='all'?'open':'')+'><summary><span>'+label+'</span><small>'+total.toLocaleString()+'</small></summary><div class="category-group-items">'+items.map(k=>'<div class="category-row"><button class="category '+(activeKinds.has(k)?'active':'')+'" data-kind="'+k+'"><span class="cat-left"><i class="dot" style="background:'+(COLORS[k]||'#9aa4b2')+'"></i>'+esc(kindName(k))+'</span><span class="count">'+all.filter(x=>x.kind===k&&found.has(x.key)).length.toLocaleString()+' / '+counts[k].toLocaleString()+'</span></button><button class="category-only" data-only="'+k+'" title="نمایش فقط این دسته">فقط</button></div>').join('')+'</div></details>';
+ }).join('');
+ $('#categories').innerHTML='<button class="category all-categories '+(!activeKinds.size?'active':'')+'" data-kind="all"><span class="cat-left">◉ همه دسته‌ها</span><span class="count">'+all.length.toLocaleString()+'</span></button>'+groupMarkup;
+ document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.kind;
+  if(k==='all'){activeKinds.clear();activeKind='all';activeGroup='all';}
+  else {activeKinds.has(k)?activeKinds.delete(k):activeKinds.add(k);activeKind=activeKinds.size===1?[...activeKinds][0]:'all';}
+  document.querySelectorAll('[data-group]').forEach(t=>t.classList.toggle('active',t.dataset.group===activeGroup));
+  render();
+ });
+ document.querySelectorAll('[data-only]').forEach(b=>b.onclick=()=>{
+  const k=b.dataset.only;activeKinds=new Set([k]);activeKind=k;activeGroup=groupFor(k);
+  document.querySelectorAll('[data-group]').forEach(t=>t.classList.toggle('active',t.dataset.group===activeGroup));
+  render();
+ });
+ const total=all.length,done=all.reduce((n,x)=>n+(found.has(x.key)?1:0),0);
+ $('#progressCount').textContent=done.toLocaleString()+' از '+total.toLocaleString();
+ $('#progressBar').style.width=(total?done/total*100:0)+'%';
+}
 function popup(x){
  selected=x;
  $('#detailType').textContent=kindName(x.kind)+' · '+(x.type||'مورد نقشه');
@@ -825,8 +860,22 @@ if(galleryLink)galleryLink.addEventListener('click',event=>{
 });
 const initialQuery=new URLSearchParams(location.search).get('q');
 if(initialQuery){$('#search').value=initialQuery;}
-let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,130)});$('#foundToggle').onclick=()=>{hideFound=!hideFound;$('#foundToggle').classList.toggle('active',hideFound);$('#foundToggle').textContent=hideFound?'نمایش پیدا‌شده‌ها':'مخفی‌کردن پیدا‌شده‌ها';render()};$('#favToggle').onclick=()=>{onlyFav=!onlyFav;$('#favToggle').classList.toggle('active',onlyFav);render()};$('#reset').onclick=()=>{activeKind='all';activeGroup='all';onlyFav=false;hideFound=false;$('#search').value='';document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('active',b.dataset.group==='all'));$('#favToggle').classList.remove('active');$('#foundToggle').classList.remove('active');$('#foundToggle').textContent='مخفی‌کردن پیدا‌شده‌ها';render()};document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;activeKind='all';document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('active',x===b));render()});
-$('#goToItem').onclick=()=>{if(!selected||!map)return;const p=[-Number(selected.y),Number(selected.x)];if(!Number.isFinite(p[0])||!Number.isFinite(p[1]))return;map.flyTo(p,Math.max(map.getZoom(),4),{animate:true,duration:.75});};$('#copyItemCoords').onclick=async()=>{if(!selected)return;const v=Number(selected.x).toFixed(1)+', '+Number(selected.y).toFixed(1);try{await navigator.clipboard.writeText(v);$('#copyItemCoords').textContent='✓ کپی شد';setTimeout(()=>$('#copyItemCoords').textContent='کپی مختصات',1500)}catch(e){$('#copyItemCoords').textContent=v}};$('#markFound').onclick=()=>{if(!selected)return;found.has(selected.key)?found.delete(selected.key):found.add(selected.key);save();popup(selected)};$('#markFav').onclick=()=>{if(!selected)return;favs.has(selected.key)?favs.delete(selected.key):favs.add(selected.key);save();popup(selected)};$('#closeDetail').onclick=()=>{$('#detail').classList.remove('open');selected=null;$('#detailName').textContent='روی یکی از نشانگرهای نقشه بزن';$('#detailType').textContent='جزئیات آیتم انتخاب‌شده';$('#detailArea').textContent='نام مکان و اطلاعات آن اینجا نمایش داده می‌شود.';$('#detailDesc').textContent='برای هر مکان، جزئیات مربوط به همان نقطه در این بخش قرار می‌گیرد.';const image=$('#detailImage');image.hidden=true;image.removeAttribute('src');$('#detailImageFallback').style.display='flex'};$('#clearPins').onclick=()=>$('#closeDetail').click();$('#fit').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#home').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#style').onclick=()=>{const b=$('#style');const day=b.classList.toggle('active');b.textContent=day?'نقشه رنگی':'نقشه شب';addBaseTiles(day?'day':'night');};
+let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,130)});$('#foundToggle').onclick=()=>{hideFound=!hideFound;$('#foundToggle').classList.toggle('active',hideFound);$('#foundToggle').textContent=hideFound?'نمایش پیدا‌شده‌ها':'مخفی‌کردن پیدا‌شده‌ها';render()};$('#favToggle').onclick=()=>{onlyFav=!onlyFav;$('#favToggle').classList.toggle('active',onlyFav);render()};$('#reset').onclick=()=>{activeKind='all';activeKinds.clear();activeGroup='all';onlyFav=false;hideFound=false;$('#search').value='';document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('active',b.dataset.group==='all'));$('#favToggle').classList.remove('active');$('#foundToggle').classList.remove('active');$('#foundToggle').textContent='مخفی‌کردن پیدا‌شده‌ها';render()};document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;activeKind='all';activeKinds.clear();document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('active',x===b));render()});
+$('#goToItem').onclick=()=>{if(!selected||!map)return;const p=[-Number(selected.y),Number(selected.x)];if(!Number.isFinite(p[0])||!Number.isFinite(p[1]))return;map.flyTo(p,Math.max(map.getZoom(),4),{animate:true,duration:.75});};$('#copyItemCoords').onclick=async()=>{if(!selected)return;const v=Number(selected.x).toFixed(1)+', '+Number(selected.y).toFixed(1);try{await navigator.clipboard.writeText(v);$('#copyItemCoords').textContent='✓ کپی شد';setTimeout(()=>$('#copyItemCoords').textContent='کپی مختصات',1500)}catch(e){$('#copyItemCoords').textContent=v}};$('#markFound').onclick=()=>{if(!selected)return;found.has(selected.key)?found.delete(selected.key):found.add(selected.key);save();popup(selected)};$('#markFav').onclick=()=>{if(!selected)return;favs.has(selected.key)?favs.delete(selected.key):favs.add(selected.key);save();popup(selected)};$('#closeDetail').onclick=()=>{$('#detail').classList.remove('open');selected=null;$('#detailName').textContent='روی یکی از نشانگرهای نقشه بزن';$('#detailType').textContent='جزئیات آیتم انتخاب‌شده';$('#detailArea').textContent='نام مکان و اطلاعات آن اینجا نمایش داده می‌شود.';$('#detailDesc').textContent='برای هر مکان، جزئیات مربوط به همان نقطه در این بخش قرار می‌گیرد.';const image=$('#detailImage');image.hidden=true;image.removeAttribute('src');$('#detailImageFallback').style.display='flex'};$('#clearPins').onclick=()=>$('#closeDetail').click();$('#fit').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);
+$('#nextUnfound').onclick=()=>{
+ const remaining=all.filter(x=>!found.has(x.key)&&Number.isFinite(Number(x.x))&&Number.isFinite(Number(x.y)));
+ if(!remaining.length){$('#nextUnfound').textContent='همه موارد پیدا شده‌اند';return;}
+ let target=remaining[0];
+ if(selected){const sx=Number(selected.x),sy=Number(selected.y);target=remaining.reduce((best,x)=>{const d=(Number(x.x)-sx)**2+(Number(x.y)-sy)**2;const bd=(Number(best.x)-sx)**2+(Number(best.y)-sy)**2;return d<bd?x:best},remaining[0]);}
+ activeKinds=new Set([target.kind]);activeKind=target.kind;activeGroup=groupFor(target.kind);render();
+ map.flyTo([-Number(target.y),Number(target.x)],Math.max(map.getZoom(),4),{animate:true,duration:.65});popup(target);
+};
+$('#fullscreen').onclick=async()=>{
+ const target=document.querySelector('.map-area');
+ try{if(!document.fullscreenElement){await target.requestFullscreen();$('#fullscreen').textContent='خروج از تمام‌صفحه'}else{await document.exitFullscreen();$('#fullscreen').textContent='تمام‌صفحه ⛶'}setTimeout(()=>map.invalidateSize({pan:false}),180)}catch(e){$('#fullscreen').textContent='تمام‌صفحه در دسترس نیست'}
+};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)$('#fullscreen').textContent='تمام‌صفحه ⛶';setTimeout(()=>map&&map.invalidateSize({pan:false}),120)});
+$('#home').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#style').onclick=()=>{const b=$('#style');const day=b.classList.toggle('active');b.textContent=day?'نقشه رنگی':'نقشه شب';addBaseTiles(day?'day':'night');};
 async function loadMapScript(url,timeoutMs=6500){
  return new Promise((resolve,reject)=>{
   const el=document.createElement('script');let settled=false;
@@ -892,7 +941,7 @@ if(vehicleId||vehicleName){
  const normalizeVehicleName=s=>String(s||'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
  const target=all.find(x=>x.kind==='vehicle'&&(vehicleId?String(x.id)===vehicleId:normalizeVehicleName(x.name)===normalizeVehicleName(vehicleName)));
  if(target){
-  activeKind='vehicle';activeGroup='Vehicles';hideFound=false;onlyFav=false;
+  activeKind='vehicle';activeKinds=new Set(['vehicle']);activeGroup='Vehicles';hideFound=false;onlyFav=false;
   $('#search').value='';render();
   requestAnimationFrame(()=>{map.invalidateSize({pan:false});map.setView([-Number(target.y),Number(target.x)],4);popup(target)});
  }else{render();$('#detailName').textContent='این خودرو در نقشه پیدا نشد';$('#detailDesc').textContent='ممکن است شناسه این مورد در دیتابیس تغییر کرده باشد.'}
@@ -1023,5 +1072,78 @@ new MutationObserver(records=>records.forEach(r=>{
  #map *, .map-tools *, .detail *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
 </style>
+
+<style id="emix-gtabase-inspired-layout">
+:root{--bg:#0d1016;--panel:#171b23;--panel2:#202631;--line:#ffffff1a;--pink:#f0b84c;--cyan:#83d6ce}
+body{background:#0b0e13}
+header{height:58px;background:#11151c;border-bottom:1px solid #ffffff20}
+main{height:calc(100dvh - 58px)!important;grid-template-columns:360px minmax(0,1fr)!important;direction:ltr}
+aside{grid-column:1;grid-row:1;background:#141922;border-right:1px solid #ffffff20;border-left:0;overflow:hidden}
+.panel-head{padding:16px 17px 9px}
+.panel-head h1{font-size:21px}
+.gtabase-search{padding:10px 14px 0}
+.gtabase-search .global-search{display:block;width:100%;max-width:none;min-width:0}
+.gtabase-search .searchbox{margin:0}
+.gtabase-search input{width:100%;background:#0c1119!important;border:1px solid #ffffff24!important;padding:12px!important}
+.map-progress{padding:12px 14px;border-bottom:1px solid var(--line)}
+.progress-top{display:flex;justify-content:space-between;font-size:11px;color:#e8ebf1}
+.progress-top span{color:var(--cyan);font:11px 'DM Sans'}
+.progress-track{height:5px;background:#ffffff16;border-radius:20px;overflow:hidden;margin:9px 0}
+.progress-track i{display:block;height:100%;width:0;background:linear-gradient(90deg,#65d6c6,#e9bf63);border-radius:20px;transition:width .2s}
+.progress-actions{display:flex;gap:7px}
+.progress-actions button{flex:1;background:#202733;border:1px solid #ffffff20;color:#e9edf4;border-radius:6px;padding:8px 5px;font:10px Vazirmatn;cursor:pointer}
+.map-filters{display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden;background:#141922}
+.map-filters .tabs{padding:9px 12px;gap:5px;flex-wrap:wrap}
+.map-filters .tab{font-size:10px;padding:6px 9px}
+.map-filters .controls{padding:8px 12px}
+.map-filters .controls button{font-size:10px}
+.category-list{flex:1;max-height:none;overflow:auto;padding:8px 12px 20px}
+.category{border:0;border-radius:6px;padding:9px 8px}
+.category-group{border-bottom:1px solid #ffffff12}
+.category-group summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:12px 8px;color:#e9edf4;font-size:12px;font-weight:700}
+.category-group summary::-webkit-details-marker{display:none}
+.category-group summary:after{content:'⌄';color:#9aa4b2;margin-right:8px}
+.category-group[open] summary:after{content:'⌃'}
+.category-group summary small{color:#8792a2;font:10px 'DM Sans'}
+.category-group-items{padding:0 0 7px}
+.category-row{display:flex;align-items:center;gap:5px}
+.category-row .category{flex:1;min-width:0}
+.category-row .category.active{background:#e8b84d18;color:#f2ca74}
+.category-row .count{font-size:9px}
+.category-only{border:1px solid #ffffff20;background:#202733;color:#cbd2dc;border-radius:5px;padding:5px 8px;font:9px Vazirmatn;cursor:pointer}
+.category-only:hover{border-color:var(--pink);color:#f2ca74}
+.all-categories{width:100%;margin-bottom:5px;background:#ffffff08}
+.map-area{grid-column:2;grid-row:1;min-width:0;min-height:0;background:#101a24}
+.map-tools{top:12px;left:12px;right:auto;z-index:500;max-width:calc(100% - 24px)}
+.map-tools button,.map-tools a{background:#151c26ed;border:1px solid #ffffff25;font-size:10px;padding:8px 10px}
+.map-legend{display:none}
+.detail{right:14px!important;bottom:14px!important;top:auto!important}
+@media(max-width:760px){
+ header{height:54px!important}
+ main{height:calc(100dvh - 54px)!important;min-height:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) minmax(210px,38vh)!important;overflow:hidden!important}
+ .map-area{grid-column:1!important;grid-row:1!important;min-height:0!important}
+ aside{grid-column:1!important;grid-row:2!important;min-height:0!important;max-height:38vh!important;border-top:1px solid #ffffff20;border-right:0;overflow:hidden}
+ .panel-head{padding:7px 10px 4px}
+ .panel-head h1{font-size:15px;margin:2px 0}
+ .panel-head .sub,.panel-head .eyebrow{display:none}
+ .gtabase-search{padding:6px 9px 0}
+ .gtabase-search input{padding:8px 10px!important;font-size:10px!important}
+ .map-progress{padding:6px 9px}
+ .progress-track{margin:5px 0}
+ .progress-actions button{padding:5px;font-size:9px}
+ .map-filters{min-height:0;overflow:hidden}
+ .map-filters .tabs{padding:5px 8px;flex-wrap:nowrap;overflow-x:auto}
+ .map-filters .controls{padding:4px 8px}
+ .map-filters .controls button{padding:5px 3px;font-size:9px}
+ .category-list{padding:3px 8px 10px;overflow:auto}
+ .category-group summary{padding:7px 6px;font-size:10px}
+ .category-row .category{padding:6px;font-size:9px}
+ .category-only{padding:4px 6px}
+ .map-tools{top:6px;left:6px;gap:4px;max-width:calc(100% - 12px)}
+ .map-tools button,.map-tools a{padding:6px 7px;font-size:9px}
+ .detail{inset:auto 7px 7px 7px!important;max-width:none!important}
+}
+</style>
+
 </body></html>
 
