@@ -4,11 +4,11 @@
  if(location.pathname.endsWith('/auth.html')) return;
  const root=document.documentElement;
  const style=document.createElement('style');
- style.textContent='html.emix-auth-pending body{visibility:hidden!important}#emix-auth-gate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#08090d;color:#fff;font:14px Vazirmatn, sans-serif;text-align:center;padding:24px}#emix-auth-gate .box{max-width:360px;padding:24px;border:1px solid #ffffff24;border-radius:16px;background:#14151b}#emix-auth-gate a{display:inline-block;margin-top:12px;color:#ff7378}';
+ style.textContent='html.emix-auth-pending body>*:not(#emix-auth-gate){visibility:hidden!important}#emix-auth-gate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#08090d;color:#fff;font:14px Vazirmatn, sans-serif;text-align:center;padding:24px}#emix-auth-gate .box{max-width:360px;padding:24px;border:1px solid #ffffff24;border-radius:16px;background:#14151b}#emix-auth-gate a{display:inline-block;margin-top:12px;color:#ff7378}';
  document.head.appendChild(style);root.classList.add('emix-auth-pending');
  const gate=document.createElement('div');gate.id='emix-auth-gate';gate.innerHTML='<div class="box"><b>در حال بررسی حساب کاربری…</b><p>لطفاً چند لحظه صبر کن.</p></div>';
  const showError=()=>{gate.innerHTML='<div class="box"><b>اتصال احراز هویت برقرار نشد</b><p>اتصال اینترنت را بررسی و دوباره تلاش کن.</p><a href="./auth.html">رفتن به ورود و ثبت‌نام</a><p><a href="#" id="emix-auth-retry">تلاش دوباره</a></p></div>';gate.querySelector('#emix-auth-retry')?.addEventListener('click',e=>{e.preventDefault();location.reload()})};
- document.addEventListener('DOMContentLoaded',()=>document.body.appendChild(gate),{once:true});
+ document.addEventListener('DOMContentLoaded',()=>{if(root.classList.contains('emix-auth-pending'))document.body.appendChild(gate)},{once:true});
  const loadScript=src=>new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.appendChild(s)});
  const redirect=()=>{const next=location.pathname+location.search+location.hash;location.replace('./auth.html?next='+encodeURIComponent(next))};
  (async()=>{
