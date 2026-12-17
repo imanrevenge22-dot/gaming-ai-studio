@@ -168,8 +168,10 @@ $('#loginForm').addEventListener('submit',async e=>{
  e.preventDefault();clearError($('#loginError'));
  try{
   if(!db){if(!cfg?.url||!cfg?.anonKey)throw new Error('تنظیمات Supabase پیدا نشد.');db=window.supabase.createClient(cfg.url,cfg.anonKey);}
-  const {error}=await db.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});
-  if(error)throw error;
+  const {data,error}=await db.functions.invoke('username-login',{body:{username:$('#username').value.trim(),password:$('#password').value}});
+  if(error||!data?.access_token)throw new Error(data?.error||explain(error)||'ورود انجام نشد. سرویس ورود نام کاربری را بررسی کن.');
+  const {error:setError}=await db.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+  if(setError)throw setError;
   const ok=await requireAdmin();if(ok){await loadStats();await loadSubmissions();await loadUsers();await loadReports();}
  }catch(err){showError($('#loginError'),explain(err));}
 });
