@@ -892,19 +892,62 @@ new MutationObserver(records=>records.forEach(r=>{
 
 
 <style id="emix-map-controls-size-fix">
-/* Keep the map canvas tall on phones and prevent inherited button sizing. */
+/* Final mobile layout: give the map the main share of the iframe and keep controls compact. */
 @media(max-width:760px){
-  main{height:calc(100dvh - 58px)!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(440px,68vh) minmax(0,1fr)!important;overflow:hidden!important}
-  .map-area{grid-row:1!important;position:relative!important;display:block!important;min-height:440px!important;height:100%!important;overflow:hidden!important}
-  .map-canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important}
+  main{
+    display:grid!important;
+    position:relative!important;
+    width:100%!important;
+    height:calc(100dvh - 58px)!important;
+    min-height:680px!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:minmax(500px,1fr) minmax(170px,26vh)!important;
+    overflow:hidden!important;
+  }
+  .map-area{
+    display:block!important;
+    grid-column:1!important;
+    grid-row:1!important;
+    position:relative!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:500px!important;
+    overflow:hidden!important;
+  }
+  .map-canvas{
+    display:block!important;
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    overflow:hidden!important;
+  }
   #map{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
-  .map-tools{position:absolute!important;top:7px!important;left:7px!important;right:7px!important;z-index:350!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px!important;width:auto!important;padding:0!important;background:transparent!important;border:0!important;overflow:visible!important}
-  .map-tools>button,.map-tools>.btn{display:inline-flex!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;max-width:max-content!important;height:36px!important;min-height:36px!important;max-height:36px!important;padding:5px 10px!important;margin:0!important;font-size:10px!important;line-height:1.2!important;white-space:nowrap!important;border-radius:9px!important}
-  .map-tools #home{width:auto!important;min-width:72px!important;height:36px!important;min-height:36px!important;max-height:36px!important;padding:5px 10px!important;font-size:10px!important;flex:0 0 auto!important}
-  .map-tools .global-search{flex:1 1 100%!important;width:100%!important;min-width:0!important;max-width:none!important}
+  .map-tools{
+    position:absolute!important;top:8px!important;left:8px!important;right:8px!important;
+    z-index:350!important;display:flex!important;flex-direction:row!important;
+    flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;
+    gap:6px!important;width:auto!important;padding:0!important;margin:0!important;
+    background:transparent!important;border:0!important;overflow:visible!important;
+  }
+  .map-tools>button,.map-tools>.btn{
+    display:inline-flex!important;position:static!important;flex:0 0 auto!important;
+    width:auto!important;min-width:0!important;max-width:max-content!important;
+    height:36px!important;min-height:36px!important;max-height:36px!important;
+    padding:5px 10px!important;margin:0!important;font-size:10px!important;
+    line-height:1.2!important;white-space:nowrap!important;border-radius:9px!important;
+  }
+  .map-tools>#home{
+    display:inline-flex!important;flex:0 0 auto!important;
+    width:84px!important;min-width:84px!important;max-width:84px!important;
+    height:36px!important;min-height:36px!important;max-height:36px!important;
+    padding:0 8px!important;font-size:10px!important;line-height:1!important;
+  }
+  .map-tools .global-search{display:block!important;flex:1 1 100%!important;width:100%!important;min-width:0!important;max-width:none!important}
   .map-tools .global-search .searchbox{width:100%!important;min-height:42px!important}
   .map-tools .global-search input{width:100%!important;min-width:0!important}
-  .map-filters{grid-row:2!important;min-height:0!important;max-height:100%!important;overflow:auto!important}
+  .map-filters{display:block!important;grid-column:1!important;grid-row:2!important;min-height:0!important;max-height:100%!important;overflow:auto!important}
 }
 </style>
 </body></html>
