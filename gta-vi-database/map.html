@@ -327,7 +327,7 @@ main{height:calc(100dvh - 58px)!important;min-height:0!important}
 
 <style id="emix-hide-below-map">
 /* Keep the selected-item card and old category sidebar hidden; show the search toolbar below the map. */
-#detail { display:none !important; }
+#detail:not(.open) { display:none !important; }
 .map-tools { display:flex !important; }
 .map-area { grid-template-rows:minmax(0,1fr) auto auto auto auto !important; }
 .map-tools { grid-row:2 !important; }
@@ -532,6 +532,19 @@ main>aside{display:none!important}
  #categories.category-list{max-height:78px!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important}
 }
 </style>
+
+<style id="emix-map-final-reliability">
+/* Keep Leaflet sized to the actual mobile/iframe viewport and let selected details open. */
+html,body,main,.map-area,.map-canvas,#map{min-width:0!important;min-height:0!important}
+.map-area{width:100%!important;height:100%!important}
+.map-canvas{width:100%!important;height:100%!important}
+#map{width:100%!important;height:100%!important}
+#detail:not(.open){display:none!important}
+#detail.open{display:grid!important;z-index:900!important}
+.leaflet-container{width:100%!important;height:100%!important;outline:0;background:#0b1521!important}
+.leaflet-tile{will-change:auto}
+@media(max-width:760px){.map-canvas{min-height:0!important}#map{min-height:0!important}}
+</style>
 </head>
 <body>
 <header><div class="brand"><b>VI</b> EMIX.VI</div><div class="header-caption">نقشه تعاملی GTA VI</div></header>
@@ -667,7 +680,7 @@ function groupFor(k){if(k==='vehicle')return 'Vehicles';if(['safehouse','shop','
 function iconFor(k){return ({card:'🃏',scoop:'🧰',waink:'📷',magazine:'📚',meditation:'🧘',underwater:'🐚',kenton:'🎯',playlist:'🎵',hoop:'🏀',arcade:'🕹️',loot:'🎁',doubloon:'🪙',watch:'⌚',clothing:'👕',easteregg:'🥚',package:'📦',meteorite:'☄️',treasure:'💎',bottle:'🍾',bookswap:'📖',mural:'🎨',streetart:'🖌️',vehicle:'🚗',safehouse:'🏠',shop:'🛍️',food:'☕',hotel:'🛏️',transport:'🚉',civic:'🏛️',leisure:'🎡',nature:'🌴',building:'🏢'})[k]||'📍'}
 function initMap(){
  map=L.map('map',{renderer:L.canvas({padding:0.25}),crs:L.CRS.Simple,minZoom:-2,maxZoom:7,zoomControl:true,attributionControl:false,preferCanvas:true,fadeAnimation:false,zoomAnimation:false,markerZoomAnimation:false,updateWhenIdle:true,zoomSnap:0.5});
- L.tileLayer(BASE+'/tiles/day/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,keepBuffer:4,updateWhenIdle:false,updateWhenZooming:true,updateInterval:80,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map);
+ L.tileLayer(BASE+'/tiles/day/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,keepBuffer:6,updateWhenIdle:true,updateWhenZooming:false,updateInterval:200,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map);
  markerLayer=typeof L.markerClusterGroup==='function'?L.markerClusterGroup({maxClusterRadius:42,chunkedLoading:true,chunkInterval:80,chunkDelay:20,spiderfyOnMaxZoom:true,showCoverageOnHover:false,disableClusteringAtZoom:5}):L.layerGroup();
  markerLayer.addTo(map);
  map.fitBounds([[0,0],[-1024,1024]]);
@@ -843,12 +856,11 @@ if(vehicleId||vehicleName){
  render();
  const fitInitialView=()=>{
   map.invalidateSize({pan:false});
-  const points=all.filter(x=>Number.isFinite(Number(x.x))&&Number.isFinite(Number(x.y))).map(x=>[-Number(x.y),Number(x.x)]);
-  if(points.length)map.fitBounds(L.latLngBounds(points).pad(0.04),{animate:false});
+  map.fitBounds([[0,0],[-1024,1024]],{animate:false});
   render();
  };
  requestAnimationFrame(()=>requestAnimationFrame(fitInitialView));
- setTimeout(()=>{map.invalidateSize({pan:false});scheduleMarkerRender()},350);
+ setTimeout(()=>{map.invalidateSize({pan:false});map.fitBounds([[0,0],[-1024,1024]],{animate:false});scheduleMarkerRender()},350);
 }}catch(e){
  console.error('EmiX.VI map failed:',e);
  const loading=$('#loading');
