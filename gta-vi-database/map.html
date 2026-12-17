@@ -592,14 +592,8 @@ async function load(){
    data=await response.json();
    if(!Array.isArray(data.locations)||!Array.isArray(data.places))throw Error('Local database format is invalid');
   }catch(error){
-   localError=error;
-   const [locations,places]=await Promise.all([
-    fetch(BASE+'/data/locations.json',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('Locations HTTP '+r.status);return r.json()}),
-    fetch(BASE+'/data/places.json',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('Places HTTP '+r.status);return r.json()})
-   ]);
-   if(!Array.isArray(locations)||!Array.isArray(places))throw Error('Remote database format is invalid');
-   data={locations,places};
-   console.warn('Using upstream map data because the local file could not be loaded:',localError);
+   console.error('Local map database could not be loaded:',error);
+   throw Error('دریافت دیتابیس محلی ناموفق بود: '+(error&&error.message?error.message:'خطای ناشناخته'));
   }
   const a=data.locations.map(x=>makeItem(x));
   const b=data.places.map(x=>makeItem(x,true));
