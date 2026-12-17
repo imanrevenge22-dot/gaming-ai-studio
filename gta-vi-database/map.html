@@ -326,10 +326,22 @@ main{height:calc(100dvh - 58px)!important;min-height:0!important}
 <script src="./auth-guard.js"></script>
 
 <style id="emix-hide-below-map">
-/* Hide the compact toolbar and selected-item panel beneath the map. Keep their DOM nodes so existing map scripts remain safe. */
-.map-tools, #detail { display: none !important; }
-/* Hide the category chips/counts shown in the panel beneath the map on mobile. */
-#categories, .category-list { display:none !important; }
+/* Keep the selected-item card and old category sidebar hidden; show the search toolbar below the map. */
+#detail, #categories, .category-list { display:none !important; }
+.map-tools { display:flex !important; }
+.map-area { grid-template-rows:minmax(0,1fr) auto auto auto !important; }
+.map-tools { grid-row:2 !important; }
+.map-color-guide { grid-row:3; display:flex; flex-wrap:wrap; align-items:center; gap:7px 12px; padding:10px 13px; max-height:118px; overflow:auto; background:#0d1320; border-top:1px solid #ffffff16; border-bottom:1px solid #ffffff16; direction:rtl; }
+.map-color-guide .guide-title { flex:0 0 100%; color:#e8edf7; font:700 11px Vazirmatn,sans-serif; }
+.map-color-guide .guide-item { display:inline-flex; align-items:center; gap:6px; color:#c3cada; font:10px Vazirmatn,sans-serif; white-space:nowrap; }
+.map-color-guide .guide-dot { width:10px; height:10px; border-radius:50%; box-shadow:0 0 9px currentColor; }
+.detail { grid-row:4 !important; }
+@media(max-width:760px) {
+ .map-area { grid-template-rows:minmax(150px,1fr) auto auto auto !important; }
+ .map-tools { display:flex !important; }
+ .map-color-guide { max-height:90px; padding:8px; gap:6px 10px; }
+ .map-color-guide .guide-item { font-size:9px; }
+}
 </style>
 </head>
 <body>
@@ -509,7 +521,7 @@ function filtered(){
   .sort((a,b)=>b.score-a.score||String(a.item.name||'').localeCompare(String(b.item.name||''),'fa'))
   .map(entry=>entry.item);
 }
-function renderCategories(){const counts={};all.forEach(x=>counts[x.kind]=(counts[x.kind]||0)+1);const keys=Object.keys(counts).sort((a,b)=>kindName(a).localeCompare(kindName(b),'fa'));$('#categories').innerHTML='<button class="category '+(activeKind==='all'?'active':'')+'" data-kind="all"><span class="cat-left">🌐 همه دسته‌ها</span><span class="count">'+all.length.toLocaleString()+'</span></button>'+keys.map(k=>'<button class="category '+(activeKind===k?'active':'')+'" data-kind="'+k+'"><span class="cat-left"><i class="dot" style="background:'+COLORS[k]+'"></i>'+esc(kindName(k))+'</span><span class="count">'+counts[k].toLocaleString()+'</span></button>').join('');document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{activeKind=b.dataset.kind;activeGroup='all';document.querySelectorAll('[data-group]').forEach(t=>t.classList.toggle('active',t.dataset.group==='all'));render()})}
+function renderCategories(){const counts={};all.forEach(x=>counts[x.kind]=(counts[x.kind]||0)+1);const keys=Object.keys(counts).sort((a,b)=>kindName(a).localeCompare(kindName(b),'fa'));$('#categories').innerHTML='<button class="category '+(activeKind==='all'?'active':'')+'" data-kind="all"><span class="cat-left">🌐 همه دسته‌ها</span><span class="count">'+all.length.toLocaleString()+'</span></button>'+keys.map(k=>'<button class="category '+(activeKind===k?'active':'')+'" data-kind="'+k+'"><span class="cat-left"><i class="dot" style="background:'+COLORS[k]+'"></i>'+esc(kindName(k))+'</span><span class="count">'+counts[k].toLocaleString()+'</span></button>').join('');const guide=$('#mapColorGuide');if(guide)guide.innerHTML='<div class="guide-title">راهنمای رنگ نشانگرها · هر رنگ نشان‌دهنده نوع آیتم است</div>'+keys.map(k=>'<span class="guide-item"><i class="guide-dot" style="background:'+ (COLORS[k]||'#e9edf7') +';color:'+(COLORS[k]||'#e9edf7')+'"></i>'+esc(kindName(k))+'</span>').join('');document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{activeKind=b.dataset.kind;activeGroup='all';document.querySelectorAll('[data-group]').forEach(t=>t.classList.toggle('active',t.dataset.group==='all'));render()})}
 function popup(x){
  selected=x;
  $('#detailType').textContent=kindName(x.kind)+' · '+(x.type||'مورد نقشه');
