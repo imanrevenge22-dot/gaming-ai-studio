@@ -331,7 +331,7 @@ const REGION_EN={vice:'VICE CITY',keys:'LEONIDA KEYS',hamlet:'HAMLET',ambrosia:'
 let regionLayer;
 const COLORS={card:'#ffd166',scoop:'#fb8500',waink:'#7ae582',magazine:'#c77dff',meditation:'#4cc9f0',underwater:'#2a9df4',kenton:'#f4a261',playlist:'#e76f51',hoop:'#fb8500',arcade:'#b8c0ff',loot:'#ffe066',doubloon:'#d4a373',watch:'#e0e1dd',clothing:'#f28482',easteregg:'#b5e48c',other:'#fff',package:'#ffb703',meteorite:'#b5179e',treasure:'#e0a100',bottle:'#48cae4',bookswap:'#9d4edd',mural:'#ff5d8f',streetart:'#06d6a0',vehicle:'#f72585',safehouse:'#ffd60a',shop:'#80ed99',food:'#ff9f1c',hotel:'#f15bb5',transport:'#00bbf9',civic:'#577590',leisure:'#9b5de5',nature:'#52b788',building:'#ced4da'};
 const LABELS={card:'کارت‌های کلکسیونی',scoop:'کانتینرهای SCOOP',waink:'نقاط WAiNK',magazine:'مجله، کتاب و کمیک',meditation:'مکان‌های مدیتیشن',underwater:'اکتشافات زیر آب',kenton:'مجموعه‌های کنتون',playlist:'پلی‌لیست‌های خاص',hoop:'زمین‌های بسکتبال',arcade:'بازی، بیلیارد و مینی‌گلف',loot:'جعبه‌های آیتم',doubloon:'سکه‌های دوبلون',watch:'ساعت‌های لوکس',clothing:'لباس‌های قابل جمع‌آوری',easteregg:'رازها و ایستر اگ‌ها',other:'سایر موارد',package:'بسته‌های مخفی',meteorite:'شهاب‌سنگ‌ها',treasure:'گنجینه‌ها',bottle:'پیام‌های داخل بطری',bookswap:'تعویض کتاب',mural:'نقاشی‌های دیواری',streetart:'هنر خیابانی',vehicle:'وسایل نقلیه خاص',safehouse:'خانه‌های امن',shop:'فروشگاه و خدمات',food:'غذا و کافه',hotel:'هتل‌ها',transport:'حمل‌ونقل',civic:'خدمات شهری و عمومی',leisure:'تفریح و ورزش',nature:'طبیعت و چشم‌انداز',building:'ساختمان‌ها و مکان‌های دیدنی'};
-let map,markerLayer,markerFrame=0,markerTimer=0,lastMarkerSignature='',renderVersion=0,iconCache=new Map(),all=[],visible=[],markers=[],activeKind='all',activeGroup='all',hideFound=false,onlyFav=false,selected=null,english=false;
+let map,markerLayer,markerFrame=0,markerTimer=0,lastMarkerSignature='',markerCache=new Map(),iconCache=new Map(),all=[],visible=[],markers=[],activeKind='all',activeGroup='all',hideFound=false,onlyFav=false,selected=null,english=false;
 const mapParams=new URLSearchParams(location.search);
 const pinnedVehicleId=mapParams.get('vehicle');
 const pinnedVehicleName=mapParams.get('vehicle_name');
@@ -424,33 +424,37 @@ function popup(x){
 function scheduleMarkerRender(){if(markerTimer)clearTimeout(markerTimer);markerTimer=setTimeout(()=>{markerTimer=0;if(markerFrame)return;markerFrame=requestAnimationFrame(()=>{markerFrame=0;renderMarkers()})},90)}
 function renderMarkers(){
  if(!map||!markerLayer)return;
- const bounds=map.getBounds();
- const valid=visible.filter(x=>Number.isFinite(Number(x.x))&&Number.isFinite(Number(x.y)));
- const inView=valid.filter(x=>bounds.contains([-Number(x.y),Number(x.x)]));
- // Use viewport filtering first, then cap work on small screens while keeping cluster groups.
- const candidates=inView.length?inView:valid;
+ // Keep a small padded viewport so markers do not pop in at the screen edge.
+ const bounds=map.getBounds().pad(0.12);
  const maxMarkers=window.innerWidth<760?420:900;
+ const candidates=visible.filter(x=>Number.isFinite(Number(x.x))&&Number.isFinite(Number(x.y))&&bounds.contains([-Number(x.y),Number(x.x)]));
  const renderItems=candidates.length>maxMarkers?Array.from({length:maxMarkers},(_,i)=>candidates[Math.floor(i*candidates.length/maxMarkers)]):candidates;
- const signature=[renderVersion,map.getZoom().toFixed(2),Math.round(bounds.getWest()),Math.round(bounds.getEast()),Math.round(bounds.getNorth()),Math.round(bounds.getSouth()),renderItems.length,renderItems[0]?.key||'',renderItems[renderItems.length-1]?.key||''].join('|');
+ const keys=renderItems.map(x=>x.key);
+ const signature=keys.join('|');
  if(signature===lastMarkerSignature)return;
  lastMarkerSignature=signature;
- markerLayer.clearLayers();markers=[];
- if(typeof L.markerClusterGroup==='function'){
-  const batch=renderItems.map(x=>{
-   const m=L.marker([-Number(x.y),Number(x.x)],{icon:markerIcon(x),title:String(x.name||kindName(x.kind)),alt:String(x.name||kindName(x.kind)),keyboard:true});
-   m.on('click',()=>popup(x));
-   return m;
-  });
-  markerLayer.addLayers(batch);markers=batch;
- }else{
-  for(const x of renderItems){
+ const wanted=new Set(keys);
+ const removed=[];
+ for(const [key,marker] of markerCache){if(!wanted.has(key)){removed.push(marker);markerCache.delete(key)}}
+ if(removed.length)markerLayer.removeLayers?markerLayer.removeLayers(removed):removed.forEach(marker=>markerLayer.removeLayer(marker));
+ const added=[];
+ for(const x of renderItems){
+  if(markerCache.has(x.key))continue;
+  let marker;
+  if(typeof L.markerClusterGroup==='function'&&markerLayer.addLayers){
+   marker=L.marker([-Number(x.y),Number(x.x)],{icon:markerIcon(x),title:String(x.name||kindName(x.kind)),alt:String(x.name||kindName(x.kind)),keyboard:true});
+   marker.on('click',()=>popup(x));
+  }else{
    const color=COLORS[x.kind]||'#e9edf7';
-   const m=L.circleMarker([-Number(x.y),Number(x.x)],{renderer:map.options.renderer||L.canvas({padding:0.25}),radius:window.innerWidth<760?5:6,color:'#fff',weight:1.2,opacity:.95,fillColor:color,fillOpacity:.95,interactive:true});
-   m.addTo(markerLayer);m.on('click',e=>{L.DomEvent.stop(e);popup(x)});markers.push(m);
+   marker=L.circleMarker([-Number(x.y),Number(x.x)],{renderer:map.options.renderer||L.canvas({padding:0.25}),radius:window.innerWidth<760?5:6,color:'#fff',weight:1.2,opacity:.95,fillColor:color,fillOpacity:.95,interactive:true});
+   marker.on('click',e=>{L.DomEvent.stop(e);popup(x)});
   }
+  markerCache.set(x.key,marker);added.push(marker);
  }
+ if(added.length){if(markerLayer.addLayers)markerLayer.addLayers(added);else added.forEach(marker=>marker.addTo(markerLayer))}
+ markers=renderItems.map(x=>markerCache.get(x.key)).filter(Boolean);
 }
-function render(){visible=filtered();renderVersion++;scheduleMarkerRender();$('#globalSearch').classList.toggle('show-results',$('#search').value.trim().length>0);$('#resultCount').textContent=visible.length.toLocaleString()+' مورد';$('#results').innerHTML=visible.slice(0,100).map(x=>'<button class="result" data-result="'+esc(x.key)+'">'+esc(x.name)+'<small>'+esc(kindName(x.kind))+' · '+esc(x.area)+'</small></button>').join('')||'<div class="sub" style="padding:12px">موردی پیدا نشد.</div>';document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{const x=visible.find(a=>a.key===b.dataset.result);if(x){map.setView([-x.y,x.x],Math.max(map.getZoom(),2));popup(x)}});renderCategories()}
+function render(){visible=filtered();scheduleMarkerRender();$('#globalSearch').classList.toggle('show-results',$('#search').value.trim().length>0);$('#resultCount').textContent=visible.length.toLocaleString()+' مورد';$('#results').innerHTML=visible.slice(0,100).map(x=>'<button class="result" data-result="'+esc(x.key)+'">'+esc(x.name)+'<small>'+esc(kindName(x.kind))+' · '+esc(x.area)+'</small></button>').join('')||'<div class="sub" style="padding:12px">موردی پیدا نشد.</div>';document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{const x=visible.find(a=>a.key===b.dataset.result);if(x){map.setView([-x.y,x.x],Math.max(map.getZoom(),2));popup(x)}});renderCategories()}
 
 function save(){localStorage.setItem('vi-map-found',JSON.stringify([...found]));localStorage.setItem('vi-map-favs',JSON.stringify([...favs]));render()}
 
