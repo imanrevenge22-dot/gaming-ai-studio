@@ -580,7 +580,7 @@ html,body,main,.map-area,.map-canvas,#map{min-width:0!important;min-height:0!imp
   <div class="detail-photo"><img id="detailImage" alt="تصویر آیتم انتخاب‌شده" hidden><div id="detailImageFallback"><span id="detailFallbackGlyph">📍</span><small>تصویر تأییدشده برای این مورد هنوز اضافه نشده</small></div></div>
   <div class="detail-content"><div class="detail-top"><div class="eyebrow" id="detailType">جزئیات آیتم انتخاب‌شده</div><button class="x" id="closeDetail" aria-label="بستن">×</button></div>
    <h2 id="detailName">روی یکی از نشانگرهای نقشه بزن</h2><div class="detail-meta" id="detailArea">نام مکان و اطلاعات آن اینجا نمایش داده می‌شود.</div><p id="detailDesc">برای هر مکان، جزئیات مربوط به همان نقطه در این بخش قرار می‌گیرد.</p>
-   <div class="detail-actions"><button id="goToItem" class="primary">⌖ رفتن به محل آیتم</button><button id="copyItemCoords">کپی مختصات</button><button id="markFound">✓ پیدا کردم</button><button id="markFav">☆ علاقه‌مندی</button></div>
+   <div class="detail-actions"><button id="goToItem" class="primary">⌖ رفتن به محل آیتم</button><a id="vehicleGalleryAction" class="vehicle-gallery-action" href="./vehicles.html" hidden>🚘 جزئیات در گالری</a><button id="copyItemCoords">کپی مختصات</button><button id="markFound">✓ پیدا کردم</button><button id="markFav">☆ علاقه‌مندی</button></div>
   </div>
  </section>
 </section>
@@ -806,6 +806,7 @@ function renderCategories(){
 }
 function popup(x){
  selected=x;
+ const galleryAction=$('#vehicleGalleryAction');if(galleryAction){const isVehicle=x.kind==='vehicle';galleryAction.hidden=!isVehicle;if(isVehicle)galleryAction.href='./vehicles.html?vehicle='+encodeURIComponent(x.id)}
  $('#detailType').textContent=kindName(x.kind)+' · '+(x.type||'مورد نقشه');
  $('#detailName').textContent=x.name||'آیتم بدون نام';
  const nearby=x.nearby||x.nearest||x.landmark||x.near||'';$('#detailArea').textContent='محدوده: '+(x.area||'ثبت نشده')+' · منطقه: '+regionName(x.region)+(nearby?' · نزدیک: '+nearby:'')+' · مختصات نقشه GTA VI: '+Number(x.x).toFixed(1)+', '+Number(x.y).toFixed(1);
@@ -1155,5 +1156,5 @@ aside{grid-column:1;grid-row:1;background:#141922;border-right:1px solid #ffffff
 }
 </style>
 
-</body></html>
+<style id="emix-vehicle-gallery-bridge">.detail-actions .vehicle-gallery-action{display:inline-flex;align-items:center;justify-content:center;flex:1;min-width:0;padding:8px 9px;border:1px solid #ff5eae66;border-radius:6px;background:linear-gradient(110deg,#ff4fb8,#8758ff);color:#fff;text-decoration:none;text-align:center;font:700 10px Vazirmatn,sans-serif}.detail-actions .vehicle-gallery-action[hidden]{display:none!important}@media(max-width:760px){.detail-actions .vehicle-gallery-action{min-height:34px}}</style></body></html>
 
