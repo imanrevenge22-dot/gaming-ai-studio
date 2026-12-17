@@ -16,7 +16,7 @@ import androidx.activity.ComponentActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 
-class MainActivity : ComponentActivity() {
+// EmiX.VI Android entry point with website-aware deep links.\nclass MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
     private lateinit var refresh: SwipeRefreshLayout
     private lateinit var progress: ProgressBar
