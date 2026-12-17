@@ -15,6 +15,26 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  const TILE_PREFIX = new URL("./map-tiles/", self.registration.scope).pathname;
+  if (url.pathname.startsWith(TILE_PREFIX)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cacheKey = new Request(url.origin + url.pathname);
+      const cached = await cache.match(cacheKey);
+      if (cached) return cached;
+      const tilePath = url.pathname.slice(TILE_PREFIX.length);
+      const remoteURL = new URL(tilePath, "https://gta6.fbritoferreira.com/");
+      const response = await fetch(remoteURL.toString(), { mode: "cors", credentials: "omit" });
+      if (response && response.ok) {
+        await cache.put(cacheKey, response.clone());
+        const keys = await cache.keys();
+        if (keys.length > 1400) await Promise.all(keys.slice(0, 100).map(key => cache.delete(key)));
+      }
+      return response;
+    })());
+    return;
+  }
+
   if (url.pathname === DATA_PATH) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
