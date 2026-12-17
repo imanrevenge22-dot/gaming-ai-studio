@@ -372,6 +372,61 @@ main>aside{display:none!important}
 }
 </style>
 
+<style id="emix-map-navigation-layout-fix">
+/* Gallery navigation: keep the gallery shortcut a real, high-priority link. */
+.map-tools .gallery-link{
+  position:relative!important;z-index:30!important;pointer-events:auto!important;
+  flex:0 0 auto!important;min-width:132px!important;min-height:40px!important;
+  white-space:normal!important;text-align:center!important;line-height:1.5!important;
+  cursor:pointer!important
+}
+/* Readable controls row: search gets its own full row; actions wrap naturally. */
+.map-tools{
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  justify-content:flex-start!important;gap:10px!important;min-width:0!important
+}
+.map-tools>.global-search{
+  order:-1!important;flex:1 1 100%!important;width:100%!important;
+  max-width:none!important;min-width:0!important
+}
+.map-tools>.global-search .searchbox,
+.map-tools>.global-search input{width:100%!important;min-width:0!important}
+.map-tools>button,.map-tools>.btn{
+  flex:0 1 auto!important;min-width:max-content!important;max-width:100%!important;
+  min-height:40px!important;padding:8px 13px!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;
+  line-height:1.55!important;text-align:center!important
+}
+/* Color key is a responsive grid, never a squeezed nowrap flex row. */
+.map-color-guide{
+  display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))!important;
+  align-items:center!important;justify-items:stretch!important;
+  gap:9px 14px!important;width:100%!important;max-height:none!important;
+  min-width:0!important;overflow:visible!important;padding:12px 14px!important
+}
+.map-color-guide .guide-title{grid-column:1/-1!important;min-width:0!important;white-space:normal!important;line-height:1.8!important}
+.map-color-guide .guide-item{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:8px!important;min-width:0!important;width:100%!important;min-height:32px!important;
+  padding:6px 9px!important;border:1px solid #ffffff12!important;border-radius:9px!important;
+  background:#ffffff06!important;white-space:normal!important;overflow-wrap:anywhere!important;
+  word-break:normal!important;line-height:1.6!important
+}
+.map-color-guide .guide-dot{flex:0 0 10px!important;width:10px!important;height:10px!important}
+.detail-meta{min-width:0!important;max-width:100%!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;word-break:normal!important;line-height:1.75!important}
+@media(max-width:600px){
+ .map-tools{gap:7px!important;padding:9px!important}
+ .map-tools>.gallery-link{flex:1 1 100%!important;min-width:0!important;min-height:42px!important}
+ .map-tools>button,.map-tools>.btn{flex:1 1 calc(50% - 7px)!important;min-width:0!important;min-height:38px!important;padding:7px 8px!important;font-size:10px!important}
+ .map-color-guide{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;padding:9px!important}
+ .map-color-guide .guide-title{font-size:10px!important}
+ .map-color-guide .guide-item{font-size:10px!important;padding:7px!important}
+}
+@media(max-width:350px){
+ .map-color-guide{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
 </head>
 <body>
 <header><div class="brand"><b>VI</b> EMIX.VI</div><div class="header-caption">نقشه تعاملی GTA VI</div></header>
@@ -719,6 +774,18 @@ new MutationObserver(records=>records.forEach(r=>{
   else if(r.attributeName==='src'||r.attributeName==='srcset'){const f=img.closest('.emix-image-frame');if(f){f.classList.remove('is-error');f.classList.add('is-loading');if(img.complete&&img.naturalWidth>0)f.classList.remove('is-loading')}}
  }
 })).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','srcset','hidden']});
+})();
+</script>
+<script id="emix-gallery-navigation-fix">
+(()=> {
+ const goToGallery=e=>{
+  const link=e.target instanceof Element?e.target.closest('a.gallery-link'):null;
+  if(!link)return;
+  e.preventDefault();
+  e.stopPropagation();
+  location.assign(new URL('./vehicles.html',location.href).href);
+ };
+ document.addEventListener('click',goToGallery,true);
 })();
 </script>
 </body></html>
