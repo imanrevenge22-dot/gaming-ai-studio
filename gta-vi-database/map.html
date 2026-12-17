@@ -588,9 +588,8 @@ html,body,main,.map-area,.map-canvas,#map{min-width:0!important;min-height:0!imp
 
 <script>
 const BASE='https://gta6.fbritoferreira.com';
-const TILE_BASE=(navigator.serviceWorker&&navigator.serviceWorker.controller)
- ? new URL('./map-tiles/',location.href).href.replace(/\/$/,'')
- : BASE;
+// Load map tiles directly from their image host; avoid an extra service-worker proxy hop.
+const TILE_BASE=BASE;
 const VEHICLE_IMAGE_MATCHES=[
  ['mamba gt','https://gta6journal.com/media/wiki/vehicles/mamba-gt.webp'],
  ['sentinel classic','https://gta6journal.com/media/wiki/vehicles/sentinel-classic-cabriolet.webp'],
@@ -894,22 +893,15 @@ async function loadMapScript(url,timeoutMs=4000){
  });
 }
 async function ensureMapLibraries(){
- if(!window.L){
-  const sources=[
-   'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
-   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'
-  ];
-  let lastError;
-  for(const src of sources){try{await loadMapScript(src);if(window.L)break}catch(e){lastError=e}}
-  if(!window.L)throw lastError||Error('Leaflet library unavailable');
- }
- if(typeof L.markerClusterGroup!=='function'){
-  const sources=[
-   'https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js',
-   'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js'
-  ];
-  for(const src of sources){try{await loadMapScript(src);if(typeof L.markerClusterGroup==='function')break}catch(e){console.warn(e)}}
- }
+ if(window.L)return;
+ // Race independent CDNs: use whichever responds first instead of waiting through fallbacks.
+ const sources=[
+  'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
+  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'
+ ];
+ await Promise.any(sources.map(src=>loadMapScript(src,6500)));
+ if(!window.L)throw Error('Leaflet library unavailable');
+ // Marker clustering is optional; the map can render immediately without this plugin.
 }
 async function load(){
  try{
@@ -925,12 +917,24 @@ async function load(){
   })();
   let data;
   try{
-   const [,loadedData]=await Promise.all([ensureMapLibraries(),dataPromise]);
+   // Show the actual map as soon as the lightweight map engine is ready.
+   await ensureMapLibraries();
    if(!window.L)throw Error('Leaflet library did not load');
    initMap();
-   data=loadedData;
+   $('#loading').classList.add('hide');
+   // The large location database continues loading in parallel, without blocking the map.
+   data=await dataPromise;
   }catch(error){
    console.error('Map startup failed:',error);
+   if(map){
+    // Keep the map visible if only the database request failed.
+    $('#loading').classList.add('hide');
+    const notice=document.createElement('div');
+    notice.textContent='اطلاعات مکان‌ها بارگذاری نشد؛ نقشه پایه همچنان در دسترس است.';
+    notice.style.cssText='position:absolute;z-index:650;top:12px;right:12px;background:#281d27;color:#fff;padding:9px 12px;border:1px solid #ff5eae;border-radius:8px;font:11px Vazirmatn,sans-serif';
+    document.querySelector('.map-area').appendChild(notice);
+    return;
+   }
    throw Error('راه‌اندازی نقشه ناموفق بود: '+(error&&error.message?error.message:'خطای ناشناخته'));
   }
   const a=data.locations.map(x=>makeItem(x));
