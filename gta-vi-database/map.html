@@ -683,7 +683,11 @@ function safePlace(p){if(!SAFE_PLACE_KINDS.has(p.kind))return false;const text=(
 function makeItem(x,place=false){
  const screenshot=typeof x.screenshot==='string'&&x.screenshot?(/^https?:\/\//i.test(x.screenshot)?x.screenshot:BASE+'/'+x.screenshot.replace(/^\/+/,'')):'';
  const rawImage=x.image_url||x.image||x.thumbnail||screenshot;let imageUrl='';try{imageUrl=rawImage?new URL(String(rawImage),/^https?:\/\//i.test(String(rawImage))?location.href:BASE+'/').href:''}catch{}
- return {...x,place,kind:x.kind||'other',type:x.type||kindName(x.kind),desc:x.description||x.service||'',area:x.area||x.region||'',image_url:imageUrl,key:(place?'p:':'l:')+x.id}
+ const item={...x,place,kind:x.kind||'other',type:x.type||kindName(x.kind),desc:x.description||x.service||'',area:x.area||x.region||'',image_url:imageUrl,key:(place?'p:':'l:')+x.id};
+ // Build the normalized search index once, not on every keystroke.
+ item._searchName=normalizeSearchText(item.name);
+ item._searchFields=[item._searchName,item.type,item.area,item.region,regionName(item.region),item.desc,item.service,item.real_life,kindName(item.kind)].map(normalizeSearchText).filter(Boolean);
+ return item;
 }
 function groupFor(k){if(k==='vehicle')return 'Vehicles';if(['safehouse','shop','food','hotel','transport','civic','leisure','nature','building'].includes(k))return 'Places';if(['card','scoop','waink','magazine','underwater','kenton','playlist','loot','doubloon','watch','clothing','easteregg','package','meteorite','treasure','bottle','bookswap','mural','streetart'].includes(k))return 'Collectibles';if(['meditation','hoop','arcade'].includes(k))return 'Activities';return 'Other'}
 function iconFor(k){return ({card:'🃏',scoop:'🧰',waink:'📷',magazine:'📚',meditation:'🧘',underwater:'🐚',kenton:'🎯',playlist:'🎵',hoop:'🏀',arcade:'🕹️',loot:'🎁',doubloon:'🪙',watch:'⌚',clothing:'👕',easteregg:'🥚',package:'📦',meteorite:'☄️',treasure:'💎',bottle:'🍾',bookswap:'📖',mural:'🎨',streetart:'🖌️',vehicle:'🚗',safehouse:'🏠',shop:'🛍️',food:'☕',hotel:'🛏️',transport:'🚉',civic:'🏛️',leisure:'🎡',nature:'🌴',building:'🏢'})[k]||'📍'}
@@ -741,13 +745,8 @@ function normalizeSearchText(value){
 }
 function searchScore(x,query){
  if(!query)return 1;
- const name=normalizeSearchText(x.name);
- const fields=[
-  name,normalizeSearchText(x.type),normalizeSearchText(x.area),
-  normalizeSearchText(x.region),normalizeSearchText(regionName(x.region)),
-  normalizeSearchText(x.desc),normalizeSearchText(x.service),
-  normalizeSearchText(x.real_life),normalizeSearchText(kindName(x.kind))
- ].filter(Boolean);
+ const name=x._searchName||normalizeSearchText(x.name);
+ const fields=x._searchFields||[name,normalizeSearchText(x.type),normalizeSearchText(x.area),normalizeSearchText(x.region),normalizeSearchText(regionName(x.region)),normalizeSearchText(x.desc),normalizeSearchText(x.service),normalizeSearchText(x.real_life),normalizeSearchText(kindName(x.kind))].filter(Boolean);
  if(name===query)return 1000;
  if(name.startsWith(query))return 850;
  if(name.includes(query))return 700;
@@ -848,7 +847,7 @@ function renderMarkers(){
  if(added.length){if(markerLayer.addLayers)markerLayer.addLayers(added);else added.forEach(marker=>marker.addTo(markerLayer))}
  markers=renderItems.map(x=>markerCache.get(x.key)).filter(Boolean);
 }
-function render(){visible=filtered();scheduleMarkerRender();renderCategories()}
+function render(options={}){visible=filtered();scheduleMarkerRender();if(options.categories!==false)renderCategories()}
 
 function save(){localStorage.setItem('vi-map-found',JSON.stringify([...found]));localStorage.setItem('vi-map-favs',JSON.stringify([...favs]));render()}
 
@@ -860,7 +859,7 @@ if(galleryLink)galleryLink.addEventListener('click',event=>{
 });
 const initialQuery=new URLSearchParams(location.search).get('q');
 if(initialQuery){$('#search').value=initialQuery;}
-let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,130)});$('#foundToggle').onclick=()=>{hideFound=!hideFound;$('#foundToggle').classList.toggle('active',hideFound);$('#foundToggle').textContent=hideFound?'نمایش پیدا‌شده‌ها':'مخفی‌کردن پیدا‌شده‌ها';render()};$('#favToggle').onclick=()=>{onlyFav=!onlyFav;$('#favToggle').classList.toggle('active',onlyFav);render()};$('#reset').onclick=()=>{activeKind='all';activeKinds.clear();activeGroup='all';onlyFav=false;hideFound=false;$('#search').value='';document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('active',b.dataset.group==='all'));$('#favToggle').classList.remove('active');$('#foundToggle').classList.remove('active');$('#foundToggle').textContent='مخفی‌کردن پیدا‌شده‌ها';render()};document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;activeKind='all';activeKinds.clear();document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('active',x===b));render()});
+let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>render({categories:false}),100)});$('#foundToggle').onclick=()=>{hideFound=!hideFound;$('#foundToggle').classList.toggle('active',hideFound);$('#foundToggle').textContent=hideFound?'نمایش پیدا‌شده‌ها':'مخفی‌کردن پیدا‌شده‌ها';render()};$('#favToggle').onclick=()=>{onlyFav=!onlyFav;$('#favToggle').classList.toggle('active',onlyFav);render()};$('#reset').onclick=()=>{activeKind='all';activeKinds.clear();activeGroup='all';onlyFav=false;hideFound=false;$('#search').value='';document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('active',b.dataset.group==='all'));$('#favToggle').classList.remove('active');$('#foundToggle').classList.remove('active');$('#foundToggle').textContent='مخفی‌کردن پیدا‌شده‌ها';render()};document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;activeKind='all';activeKinds.clear();document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('active',x===b));render()});
 $('#goToItem').onclick=()=>{if(!selected||!map)return;const p=[-Number(selected.y),Number(selected.x)];if(!Number.isFinite(p[0])||!Number.isFinite(p[1]))return;map.flyTo(p,Math.max(map.getZoom(),4),{animate:true,duration:.75});};$('#copyItemCoords').onclick=async()=>{if(!selected)return;const v=Number(selected.x).toFixed(1)+', '+Number(selected.y).toFixed(1);try{await navigator.clipboard.writeText(v);$('#copyItemCoords').textContent='✓ کپی شد';setTimeout(()=>$('#copyItemCoords').textContent='کپی مختصات',1500)}catch(e){$('#copyItemCoords').textContent=v}};$('#markFound').onclick=()=>{if(!selected)return;found.has(selected.key)?found.delete(selected.key):found.add(selected.key);save();popup(selected)};$('#markFav').onclick=()=>{if(!selected)return;favs.has(selected.key)?favs.delete(selected.key):favs.add(selected.key);save();popup(selected)};$('#closeDetail').onclick=()=>{$('#detail').classList.remove('open');selected=null;$('#detailName').textContent='روی یکی از نشانگرهای نقشه بزن';$('#detailType').textContent='جزئیات آیتم انتخاب‌شده';$('#detailArea').textContent='نام مکان و اطلاعات آن اینجا نمایش داده می‌شود.';$('#detailDesc').textContent='برای هر مکان، جزئیات مربوط به همان نقطه در این بخش قرار می‌گیرد.';const image=$('#detailImage');image.hidden=true;image.removeAttribute('src');$('#detailImageFallback').style.display='flex'};$('#clearPins').onclick=()=>$('#closeDetail').click();$('#fit').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);
 $('#nextUnfound').onclick=()=>{
  const remaining=all.filter(x=>!found.has(x.key)&&Number.isFinite(Number(x.x))&&Number.isFinite(Number(x.y)));
