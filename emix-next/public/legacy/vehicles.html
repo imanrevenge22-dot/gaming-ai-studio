@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090711"><title>گالری خودروها | EmiX.VI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090711;--panel:#141321;--panel2:#1d1a2c;--line:#ffffff20;--pink:#ff38bd;--violet:#8d55ff;--cyan:#62e8e4;--muted:#a9a4b9;--text:#fbf8ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#51217a55,transparent 55%),var(--bg);color:var(--text);font-family:Vazirmatn, sans-serif}
+a{color:inherit;text-decoration:none}.top{height:68px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#090711eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px)}
+.brand{font:900 15px 'DM Sans';letter-spacing:2px}.brand b{background:linear-gradient(100deg,#ff4bbd,#8c6bff,#4ce5df,#ff4bbd);background-size:260% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:viGlow 5s linear infinite}@keyframes viGlow{to{background-position:260% center}}.top-actions{display:flex;gap:8px}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:9px 13px;font:600 11px Vazirmatn;color:white;cursor:pointer}.btn.primary{background:linear-gradient(110deg,#ff36b7,#8751ff);border:0;box-shadow:0 5px 25px #c52ba955}
+.hero{padding:38px 20px 24px;text-align:center;max-width:980px;margin:auto}.eyebrow{font:800 10px 'DM Sans';letter-spacing:3px;color:var(--cyan)}h1{font-size:clamp(25px,5vw,42px);margin:9px 0 5px}.hero p{margin:0 auto;color:var(--muted);font-size:12px;line-height:2;max-width:650px}.hero strong{color:#ff7bd3}
+.wrap{max-width:1240px;margin:auto;padding:0 18px 48px}.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin:12px 0 14px}.search{width:100%;background:#11101d;border:1px solid var(--line);border-radius:12px;padding:13px 15px;color:white;font:12px Vazirmatn;outline:none}.search:focus{border-color:var(--pink)}.filters{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.filter{white-space:nowrap;border:1px solid var(--line);background:#151322;color:var(--muted);border-radius:22px;padding:8px 14px;font:11px Vazirmatn;cursor:pointer}.filter.active{color:#fff;border-color:var(--pink);background:#ff38bd20}.status{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px;padding:8px 2px 14px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{min-width:0;background:linear-gradient(160deg,#1c1930,#11101c 65%);border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:transform .18s,border-color .18s;cursor:pointer}.card:hover{transform:translateY(-3px);border-color:#ff38bd88}.art{height:154px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 90%,#ff36b755,transparent 58%),linear-gradient(135deg,#242047,#0c1020)}.art:before{content:'';position:absolute;inset:0;background:linear-gradient(150deg,transparent 35%,#9b54ff1c 36%,transparent 38%),repeating-linear-gradient(0deg,transparent 0 29px,#ffffff08 30px)}.vehicle-icon{font-size:67px;filter:drop-shadow(0 10px 12px #000b);z-index:1}.art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.art .tag{position:absolute;z-index:2;top:9px;right:9px;background:#090711d9;border:1px solid #ffffff35;border-radius:20px;padding:4px 8px;font-size:8px;color:#ffe1f5}.body{padding:12px}.type{font:800 8px 'DM Sans';letter-spacing:1.5px;color:var(--cyan);text-transform:uppercase}.name{font-size:13px;font-weight:800;margin:5px 0 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meta{display:flex;align-items:center;justify-content:space-between;gap:5px;color:var(--muted);font-size:9px}.confidence{color:#ffd27a}.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px}.card-actions a,.card-actions button{display:flex;align-items:center;justify-content:center;min-width:0;padding:8px 5px;border:1px solid #ffffff24;background:#ffffff08;color:#fff;border-radius:8px;font:10px Vazirmatn;cursor:pointer}.card-actions .map-link{background:linear-gradient(110deg,#ff36b7,#8751ff);border:0;font-weight:800}.vehicle-fallback{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:radial-gradient(circle at 50% 20%,#ff58b51f,transparent 58%),linear-gradient(145deg,#19172b,#2a2440)}.vehicle-fallback span{font-size:68px;filter:drop-shadow(0 10px 15px #0008)}.vehicle-fallback small{font-size:9px;color:#c5bfd5}.specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.spec{padding:10px;border:1px solid #ffffff18;border-radius:9px;background:#ffffff08}.spec small{display:block;color:var(--muted);font-size:9px}.spec b{display:block;margin-top:4px;font-size:11px}.dialog-actions a{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:9px;font:600 11px Vazirmatn}.dialog-actions .map-link{background:linear-gradient(110deg,#ff36b7,#8751ff);color:white}
+.empty{padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}.pagination{display:flex;justify-content:center;align-items:center;gap:12px;padding:24px}.pagination button{min-width:90px}footer{border-top:1px solid var(--line);text-align:center;padding:24px 12px;color:var(--muted);font-size:10px;line-height:2.2}footer b{color:white}footer .join{display:inline-flex;margin-top:8px}
+.modal{position:fixed;inset:0;z-index:20;background:#000c;display:none;place-items:center;padding:18px}.modal.show{display:grid}.dialog{width:min(520px,100%);background:#151322;border:1px solid #ffffff30;border-radius:18px;overflow:hidden;box-shadow:0 25px 80px #000}.dialog .art{height:220px}.dialog-content{padding:18px}.dialog h2{margin:0 0 8px;font-size:20px}.dialog p{font-size:12px;color:#c3bfd0;line-height:2}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.top{height:58px;padding:0 11px}.brand{font-size:12px}.top .btn{font-size:9px;padding:7px 9px}.hero{padding:25px 15px 16px}.hero p{font-size:10px}.wrap{padding:0 11px 32px}.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.art{height:120px}.vehicle-fallback span{font-size:52px}.vehicle-icon{font-size:52px}.body{padding:9px}.name{font-size:11px}.meta{font-size:8px}.open{font-size:9px;padding:7px}}
+body:before{content:"";position:fixed;inset:-35%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 18% 25%,#8d35ff24,transparent 35%),radial-gradient(ellipse at 78% 72%,#ff38bd1c,transparent 34%),radial-gradient(ellipse at 55% 8%,#42d9d51a,transparent 32%);filter:blur(22px);animation:emixAurora 22s ease-in-out infinite alternate}
+@keyframes emixAurora{0%{transform:translate3d(-2%,1%,0) rotate(0deg) scale(1)}50%{transform:translate3d(2%,-2%,0) rotate(5deg) scale(1.08)}100%{transform:translate3d(-1%,2%,0) rotate(-4deg) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none}}
+.vehicle-photo{width:100%;height:100%;object-fit:cover;display:block}.vehicle-fallback{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:radial-gradient(circle at 50% 20%,#ff58b51f,transparent 58%),linear-gradient(145deg,#19172b,#2a2440)}.vehicle-fallback span{font-size:68px;filter:drop-shadow(0 10px 15px #0008)}.vehicle-fallback small{font-size:9px;color:#c5bfd5}
+</style><style id="emix-modern-skin">
+:root{--bg:#080910;--panel:#11131f;--panel2:#171a29;--line:#ffffff18;--pink:#ff4fb8;--violet:#8d65ff;--cyan:#62e8dd;--muted:#a9aec0}
+body{background:#080910;color:#f8f8fc}body:before{opacity:.8;background:radial-gradient(ellipse at 15% 0%,#8d55ff27,transparent 38%),radial-gradient(ellipse at 88% 55%,#ff38bd1b,transparent 35%);filter:blur(32px)}
+.top{height:72px;padding:0 clamp(13px,5vw,70px);background:#090a12e8;border-color:#ffffff14;box-shadow:0 10px 40px #0004}
+.brand{font-size:17px;letter-spacing:1px}.top-actions{gap:7px}.btn{border-radius:11px;padding:10px 14px;background:#ffffff09;border-color:#ffffff1b;transition:.2s}.btn:hover{border-color:#ff4fb8aa;background:#ff4fb814;transform:translateY(-1px)}.btn.primary{background:linear-gradient(110deg,#ff4fb8,#8758ff);box-shadow:0 8px 25px #a13c9b40}
+.hero{max-width:1150px;padding:55px 20px 34px}.eyebrow{letter-spacing:2.5px;color:var(--cyan)}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-1.6px;margin:13px 0}.hero p{font-size:13px;line-height:2.1;color:#b8bdcc}
+.wrap{max-width:1360px;padding:0 clamp(12px,3vw,36px) 60px}.toolbar{gap:12px;margin:14px 0 18px}.search{border-radius:14px;background:#11131f;border-color:#ffffff1c;padding:14px 17px;font-size:13px}.search:focus{border-color:#ff4fb8;box-shadow:0 0 0 4px #ff4fb81a}
+.filters{gap:9px;padding-bottom:15px}.filter{border-radius:999px;background:#11131f;border-color:#ffffff17;padding:9px 16px;transition:.2s}.filter:hover{border-color:#ff4fb877;color:white}.filter.active{background:linear-gradient(110deg,#ff4fb8,#8758ff);border-color:transparent;color:#fff;box-shadow:0 7px 22px #a13c9b30}
+.status{padding:10px 3px 17px;font-size:11px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.card{border-radius:19px;background:linear-gradient(155deg,#1a1b2b,#10121d 72%);border-color:#ffffff16;box-shadow:0 12px 35px #0003;transition:transform .24s,border-color .24s,box-shadow .24s}.card:hover{transform:translateY(-6px);border-color:#ff4fb899;box-shadow:0 22px 48px #0007}
+.art{height:178px;background:radial-gradient(ellipse at 50% 90%,#ff36b744,transparent 58%),linear-gradient(135deg,#242047,#0c1020)}.art .tag{border-radius:999px;padding:5px 10px;font-size:8px;backdrop-filter:blur(10px)}
+.body{padding:14px}.name{font-size:14px;margin:7px 0 9px}.meta{font-size:10px}.card-actions{gap:8px;margin-top:13px}.card-actions a,.card-actions button{border-radius:10px;padding:9px 7px;font-size:10px;background:#ffffff0a;border-color:#ffffff1b;transition:.2s}.card-actions a:hover,.card-actions button:hover{border-color:#ff4fb899}.card-actions .map-link{background:linear-gradient(110deg,#ff4fb8,#8758ff);border:0}
+.pagination{gap:14px}.pagination button{min-width:100px}
+.dialog{border-radius:22px;background:#141624;border-color:#ffffff24}.dialog-content{padding:22px}.dialog h2{font-size:22px}.spec{border-radius:12px;background:#ffffff08;border-color:#ffffff14}.modal{backdrop-filter:blur(10px)}
+footer{border-color:#ffffff15;color:#a8adbd}footer .join{border-radius:12px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.top{height:auto;min-height:58px;gap:8px}.top-actions{overflow-x:auto;max-width:72vw;padding:4px 0}.top .btn{white-space:nowrap}.hero{padding:34px 14px 22px}.hero p{font-size:11px}.wrap{padding:0 11px 38px}.toolbar{gap:8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.art{height:130px}.body{padding:10px}.name{font-size:12px}.card{border-radius:15px}.filters{margin-inline:-2px}.filter{padding:8px 12px}.dialog .art{height:175px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
+</style>
+<style id="emix-vehicle-redesign">
+:root{--bg:#070809;--panel:#111214;--panel2:#191416;--line:#ffffff1b;--pink:#ff3038;--violet:#a90e18;--cyan:#ff777b;--muted:#a6a6aa;--text:#f6f4f4}
+body{background:radial-gradient(ellipse at 50% -20%,#64151b42,transparent 56%),#070809;color:#f6f4f4}
+body:before{opacity:.85;background:radial-gradient(ellipse at 18% 20%,#e51d2828,transparent 36%),radial-gradient(ellipse at 82% 72%,#8d11151c,transparent 38%);filter:blur(34px)}
+.top{background:#08090bf2;border-bottom:1px solid #ff30383b}
+.brand b{background:linear-gradient(110deg,#ff3038,#ff9999 60%,#fff);background-clip:text;-webkit-background-clip:text}
+.btn.primary,.card-actions .map-link,.dialog-actions .map-link{background:linear-gradient(110deg,#ff3038,#a90e18);box-shadow:0 7px 22px #e51d282d}
+.hero{padding:52px 20px 36px;max-width:1100px;position:relative}
+.hero:after{content:"VI";display:block;position:absolute;z-index:-1;top:0;left:8%;font:900 clamp(100px,20vw,220px)/1 'DM Sans';color:#ff30380b;letter-spacing:-12px}
+.eyebrow,.type{color:#ff777b}
+.hero strong{color:#ff777b}
+.search{background:#111214;border-color:#ffffff20}.search:focus{border-color:#ff3038;box-shadow:0 0 0 4px #ff30381a}
+.filter{background:#111214;border-color:#ffffff20}.filter:hover{border-color:#ff3038;color:white}
+.filter.active{background:linear-gradient(110deg,#ff3038,#a90e18);border-color:transparent;box-shadow:0 7px 22px #a90e1830}
+.card{background:linear-gradient(155deg,#1b1516,#101113 72%);border-color:#ffffff1b;border-radius:13px}
+.card:hover{border-color:#ff3038aa;box-shadow:0 22px 48px #0009}
+.art{background:radial-gradient(ellipse at 50% 90%,#ff303844,transparent 58%),linear-gradient(135deg,#291216,#0c0d0f)}
+.art:before{background:linear-gradient(150deg,transparent 35%,#ff30381c 36%,transparent 38%),repeating-linear-gradient(0deg,transparent 0 29px,#ffffff08 30px)}
+.art .tag{background:#09090bf0;border-color:#ff303855;color:#ffd9da}
+.vehicle-fallback{background:radial-gradient(circle at 50% 20%,#ff30381f,transparent 58%),linear-gradient(145deg,#211416,#111214)}
+.card-actions a,.card-actions button{background:#ffffff08;border-color:#ffffff20}
+.card-actions .map-link{border:0}
+.dialog{background:#141113;border-color:#ff30384d}
+.spec{background:#ffffff08;border-color:#ffffff1c}
+footer{border-color:#ff30382b}
+@media(max-width:620px){.hero{padding:34px 14px 22px}}
+</style><style id="emix-storefront-gallery">
+/* EmiX.VI gallery — storefront card system */
+:root{--bg:#090a0c;--panel:#131518;--panel2:#1b1e22;--line:#ffffff18;--pink:#f12b35;--violet:#a90e18;--cyan:#ff747a;--muted:#a9adb4;--text:#f5f6f7}
+body{background:#090a0c;color:#f5f6f7}
+body:before{opacity:.5;background:radial-gradient(ellipse at 80% 0%,#f12b3524,transparent 38%),radial-gradient(ellipse at 10% 55%,#f12b3514,transparent 38%);filter:blur(36px)}
+.top{height:auto;min-height:72px;padding:11px clamp(13px,5vw,70px);gap:18px;background:#0d0f11f5;border-bottom:1px solid #ffffff18}
+.brand{font-size:21px;letter-spacing:.5px}
+.top-actions{gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.btn{border-radius:9px;background:#1a1d20;border-color:#ffffff20;padding:10px 13px;color:#f4f4f4}
+.btn:hover{border-color:#f12b3588;background:#25282c}
+.btn.primary{background:#f12b35;border-color:#f12b35;box-shadow:0 7px 22px #f12b3530}
+.hero{max-width:1300px;text-align:right;padding:48px clamp(16px,5vw,68px) 34px}
+.hero:after{content:"VI";display:block;position:absolute;z-index:-1;top:0;left:7%;font:900 clamp(100px,19vw,210px)/1 'DM Sans';color:#f12b350b;letter-spacing:-12px}
+.hero h1{font-size:clamp(34px,5vw,58px);letter-spacing:-1.5px;margin:12px 0}
+.hero p{font-size:13px;line-height:2.1;color:#b9bdc3}
+.hero strong{color:#ff777d}
+.wrap{max-width:1400px;padding:0 clamp(12px,4vw,52px) 60px}
+.toolbar{gap:10px;margin:14px 0 16px}
+.search{background:#14171a;border:1px solid #ffffff20;border-radius:10px;padding:14px 16px;color:#fff}
+.search:focus{border-color:#f12b35;box-shadow:0 0 0 3px #f12b3518}
+.filters{gap:8px;padding:4px 0 14px}
+.filter{border-radius:9px;background:#171a1d;border-color:#ffffff1c;color:#c2c5ca;padding:9px 15px}
+.filter:hover{border-color:#f12b3588;color:#fff}
+.filter.active{background:#f12b35;border-color:#f12b35;color:#fff;box-shadow:0 6px 20px #f12b3530}
+.status{color:#aeb3ba;font-size:11px}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{border-radius:13px;background:linear-gradient(155deg,#1a1d20,#111315 75%);border:1px solid #ffffff1a;box-shadow:0 9px 28px #0005}
+.card:hover{transform:translateY(-5px);border-color:#f12b3599;box-shadow:0 20px 45px #0009}
+.art{height:180px;background:radial-gradient(ellipse at 50% 90%,#f12b3544,transparent 58%),linear-gradient(135deg,#282a2d,#101214)}
+.art:before{background:linear-gradient(150deg,transparent 35%,#f12b351c 36%,transparent 38%),repeating-linear-gradient(0deg,transparent 0 29px,#ffffff08 30px)}
+.art .tag{background:#0d0f11eF;border:1px solid #f12b3555;color:#ffd9da}
+.vehicle-fallback{background:radial-gradient(circle at 50% 20%,#f12b3524,transparent 58%),linear-gradient(145deg,#25282b,#111315)}
+.body{padding:14px}
+.type{color:#ff777d}
+.name{font-size:14px}
+.meta{color:#aeb3ba}
+.confidence{color:#ffc1c3}
+.card-actions a,.card-actions button{border-radius:9px;background:#ffffff09;border-color:#ffffff20}
+.card-actions a:hover,.card-actions button:hover{border-color:#f12b3588}
+.card-actions .map-link,.dialog-actions .map-link{background:#f12b35;border:0;color:white}
+.dialog{background:#15181b;border:1px solid #ffffff25;border-radius:16px}
+.spec{background:#ffffff08;border-color:#ffffff19;border-radius:10px}
+footer{border-color:#ffffff18;background:#0d0f11}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){
+ .top{align-items:flex-start;flex-direction:column;padding:10px 12px;gap:9px}
+ .top-actions{width:100%;max-width:100%;overflow-x:auto;flex-wrap:nowrap;justify-content:flex-start;padding-bottom:3px}
+ .top .btn{white-space:nowrap;font-size:10px}
+ .hero{padding:34px 14px 22px}.hero h1{font-size:34px}.hero p{font-size:11px}
+ .wrap{padding:0 11px 38px}.toolbar{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .art{height:130px}.body{padding:10px}.name{font-size:12px}.card{border-radius:12px}
+ .filters{margin-inline:-2px}.filter{padding:8px 11px;font-size:10px}
+}
+</style></head>
+<body>
+<header class="top" style="position:sticky"><a class="brand" href="./map.html">EMIRO<b>X</b>G <span style="color:#fff">· VI</span></a><div class="top-actions"><a class="btn" href="./map.html">بازگشت به نقشه</a><a class="btn" href="./news.html">اخبار GTA VI</a><a class="btn" href="./auth.html">ورود کاربران</a><a class="btn" href="./community.html">گالری جامعه</a><a class="btn primary" href="https://t.me/EmiroXG" target="_blank" rel="noopener noreferrer">عضویت در تلگرام ↗</a></div></header>
+<section class="hero"><div class="eyebrow">EMIROXG PRESENTS · VEHICLE DATABASE</div><h1>گالری خودروهای <span style="color:var(--pink)">GTA VI</span></h1><p>نمایشگاه خودروها، موتورها و وسایل نقلیه لئونیدا. اطلاعات این فهرست از دیتابیس جامعه طرفداران آمده و <strong>به معنی تأیید رسمی Rockstar نیست.</strong></p></section>
+<main class="wrap"><div class="toolbar"><input id="q" class="search" placeholder="جست‌وجوی نام خودرو، برند یا مدل..."><button class="btn" id="reset">پاک‌کردن فیلترها</button></div>
+<nav class="filters" id="filters"><button class="filter active" data-kind="all">🚘 همه وسایل</button><button class="filter" data-kind="car">🚗 ماشین‌ها</button><button class="filter" data-kind="moto">🏍️ موتورها</button><button class="filter" data-kind="other">🚤 سایر وسایل</button></nav>
+<div class="status"><span id="count">در حال بارگذاری...</span><span>COMMUNITY DATABASE · NOT OFFICIAL</span></div><section class="grid" id="grid"><div class="empty">در حال دریافت دیتابیس خودروها…</div></section><div class="pagination"><button class="btn" id="prev">قبلی</button><span id="page">۱ / ۱</span><button class="btn" id="next">بعدی</button></div></main>
+<footer><b>ساخته شده توسط تیم EmiX Game</b><br>منبع داده نقشه: Open GTA 6 Map · مجوز CC BY 4.0<br>اطلاعات خودروها ممکن است جامعه‌محور یا تأییدنشده باشند.<br><a class="btn primary join" href="https://t.me/EmiroXG" target="_blank" rel="noopener noreferrer">برای اخبار و آپدیت‌های GTA VI عضو کانال EmiroXG شو ↗</a></footer>
+<div class="modal" id="modal"><article class="dialog" id="dialog"></article></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let all=[],filtered=[],kind=new URLSearchParams(location.search).get('kind')||'all',page=1,selected=null;const perPage=24;if(!['all','car','moto','other'].includes(kind))kind='all';
+function category(x){
+ const s=[x.name,x.type,x.description].join(' ').toLowerCase();
+ if(/motorcycle|motorbike|motorcycle|scooter|manchez|avarus|daemon|carbon rs|bati|faggio|sanchez|nagasaki|dirt.?bike|chopper|double t|enduro|fcr 1000|lectro|nightblade|zombie bobber|zombie chopper|cruiser|sovereign|scorcher/.test(s))return 'moto';
+ if(/boat|dinghy|jet ski|yacht|tug|marquis|watercraft|helicopter|plane|aircraft|volatus|mammatus|maverick|frogger|buzzard|hydra|hangar|sea sparrow|seasparrow/.test(s))return 'other';
+ return 'car';
+}
+function emoji(k){return k==='moto'?'🏍️':k==='other'?'🚤':'🚘'}
+const VEHICLE_IMAGE_MATCHES=[
+ ['mamba gt','https://gta6journal.com/media/wiki/vehicles/mamba-gt.webp'],
+ ['sentinel classic','https://gta6journal.com/media/wiki/vehicles/sentinel-classic-cabriolet.webp'],
+ ['dominator buggy','https://gta6journal.com/media/wiki/vehicles/dominator-buggy.webp'],
+ ['pegassi sports car','https://gta6journal.com/media/wiki/vehicles/pegassi-sports-car.webp'],
+ ['ganado','https://gta6journal.com/media/wiki/vehicles/ganado.webp'],
+ ['pmp 700','https://gta6journal.com/media/wiki/vehicles/pmp-700.webp'],
+ ['schafter','https://gta6journal.com/media/wiki/vehicles/schafter-third-generation.webp'],
+ ['stainer','https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/GTA-6-50-Screenshots-3-q82-w2560-h.webp'],
+ ['stanier','https://www.notebookcheck.net/fileadmin/_processed_/webp/Notebooks/News/_nc5/GTA-6-50-Screenshots-3-q82-w2560-h.webp'],
+ ['bf saloon','https://gta6journal.com/media/wiki/vehicles/bf-saloon.webp'],
+ ['montagne','https://gta6journal.com/media/wiki/vehicles/montagne.webp'],
+ ['riata classic','https://gta6journal.com/media/wiki/vehicles/riata-classic.webp'],
+ ['bravado suv','https://gta6journal.com/media/wiki/vehicles/bravado-suv.webp'],
+ ['bison 900','https://gta6journal.com/media/wiki/vehicles/bison-900.webp'],
+ ['bison 1800','https://gta6journal.com/media/wiki/vehicles/bison-1800.webp'],
+ ['reclaimer','https://gta6journal.com/media/wiki/vehicles/reclaimer.webp'],
+ ['sandking','https://gta6journal.com/media/wiki/vehicles/sandking-dually-pickup-truck.webp'],
+ ['swamp buggy','https://gta6journal.com/media/wiki/vehicles/swamp-buggy.webp'],
+ ['carbon rs','https://gta6journal.com/media/wiki/vehicles/carbon-rs-stock-motorcycle.webp'],
+ ['nagasaki scooter','https://gta6journal.com/media/wiki/vehicles/nagasaki-scooter.webp'],
+ ['suzuki gsx-r1000','https://gta6journal.com/media/wiki/vehicles/suzuki-gsx-r1000-inspired-bike.webp'],
+ ['lombike','https://gta6journal.com/media/wiki/vehicles/lombike.webp'],
+ ['pomazoom','https://gta6journal.com/media/wiki/vehicles/pomazoom.webp'],
+ ['electric bike','https://gta6journal.com/media/wiki/vehicles/electric-bike.webp'],
+ ['electric scooter','https://gta6journal.com/media/wiki/vehicles/electric-scooter.webp'],
+];
+function vehicleImageFor(x){const n=String(x.name||'').toLowerCase();const known=VEHICLE_IMAGE_MATCHES.find(([key])=>n.includes(key))?.[1];return known||(x.id?'https://gta6.fbritoferreira.com/screenshots/'+encodeURIComponent(x.id)+'.webp':'')}
+function vehicleArt(x,k){
+ const src=vehicleImageFor(x);
+ return '<div class="art">'+(src?'<img class="vehicle-photo" src="'+src+'" alt="'+esc(x.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'vehicle-fallback\',innerHTML:\'<span>'+emoji(k)+'</span><small>تصویر مرجع در دسترس نیست</small>\'}))">':'<div class="vehicle-fallback"><span>'+emoji(k)+'</span><small>تصویر مرجع در دیتابیس موجود نیست</small></div>')+'<span class="tag">تصویر مرجع · جامعه طرفداران</span></div>';
+}
+function mapUrl(x){return './map.html?vehicle='+encodeURIComponent(x.id)}
+function render(){
+ const q=$('#q').value.trim().toLowerCase();
+ filtered=all.filter(x=>(kind==='all'||category(x)===kind)&&(!q||[x.name,x.type,x.description,x.region].join(' ').toLowerCase().includes(q)));
+ const pages=Math.max(1,Math.ceil(filtered.length/perPage));page=Math.min(page,pages);
+ const counts={car:all.filter(x=>category(x)==='car').length,moto:all.filter(x=>category(x)==='moto').length,other:all.filter(x=>category(x)==='other').length};$('#count').textContent=filtered.length.toLocaleString('fa-IR')+' نتیجه · '+all.length.toLocaleString('fa-IR')+' وسیله | 🚗 '+counts.car.toLocaleString('fa-IR')+' ماشین · 🏍️ '+counts.moto.toLocaleString('fa-IR')+' موتور · 🚤 '+counts.other.toLocaleString('fa-IR')+' سایر';
+ $('#page').textContent=page.toLocaleString('fa-IR')+' / '+pages.toLocaleString('fa-IR');
+ $('#prev').disabled=page===1;$('#next').disabled=page===pages;
+ const items=filtered.slice((page-1)*perPage,page*perPage);
+ $('#grid').innerHTML=items.map(x=>{
+  const k=category(x),label=k==='moto'?'موتور':k==='other'?'سایر وسیله‌ها':'ماشین';
+  return '<article class="card" data-id="'+esc(x.id)+'">'+vehicleArt(x,k)+'<div class="body"><div class="type">'+label+'</div><div class="name">'+esc(x.name||'وسیله نقلیه بدون نام')+'</div><div class="meta"><span>📍 '+esc(x.region||'لئونیدا')+'</span><span class="confidence">جامعه‌محور</span></div><div class="card-actions"><button type="button" class="details-btn" data-details="'+esc(x.id)+'">مشخصات</button><a class="map-link" href="'+mapUrl(x)+'">📍 روی نقشه</a></div></div></article>';
+ }).join('')||'<div class="empty">موردی با این جست‌وجو پیدا نشد.</div>';
+ document.querySelectorAll('[data-details]').forEach(b=>b.onclick=e=>{e.stopPropagation();openItem(all.find(x=>String(x.id)===b.dataset.details))});
+}
+function openItem(x){
+ if(!x)return;selected=x;const k=category(x),label=k==='moto'?'موتور':k==='other'?'سایر وسیله نقلیه':'ماشین';
+ $('#dialog').innerHTML=vehicleArt(x,k)+'<div class="dialog-content"><div class="type">'+label+'</div><h2>'+esc(x.name)+'</h2><p>'+esc(x.description||'توضیحات بیشتری برای این وسیله در دیتابیس ثبت نشده است.')+'</p><div class="specs"><div class="spec"><small>دسته‌بندی</small><b>'+label+'</b></div><div class="spec"><small>نوع ثبت</small><b>'+esc(x.type||'وسیله نقلیه')+'</b></div><div class="spec"><small>منطقه</small><b>'+esc(x.region||'ثبت نشده')+'</b></div><div class="spec"><small>وضعیت اطلاعات</small><b>جامعه‌محور / تأییدنشده</b></div><div class="spec"><small>مختصات نقشه</small><b>'+esc(x.x)+' ، '+esc(x.y)+'</b></div><div class="spec"><small>شناسه</small><b>'+esc(x.id)+'</b></div></div><div class="dialog-actions"><button class="btn" id="close">بستن</button><a class="map-link" href="'+mapUrl(x)+'">📍 نمایش همین وسیله روی نقشه</a></div></div>';
+ $('#modal').classList.add('show');$('#close').onclick=()=>$('#modal').classList.remove('show');
+}
+$('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')};
+$('#q').oninput=()=>{page=1;render()};
+document.querySelectorAll('[data-kind]').forEach(b=>{b.classList.toggle('active',b.dataset.kind===kind);b.onclick=()=>{kind=b.dataset.kind;page=1;const u=new URL(location.href);if(kind==='all')u.searchParams.delete('kind');else u.searchParams.set('kind',kind);history.replaceState({},'',u);document.querySelectorAll('[data-kind]').forEach(t=>t.classList.toggle('active',t===b));render()}});
+$('#reset').onclick=()=>{$('#q').value='';kind='all';page=1;document.querySelectorAll('[data-kind]').forEach(t=>t.classList.toggle('active',t.dataset.kind==='all'));render()};
+$('#prev').onclick=()=>{page--;render();window.scrollTo({top:250,behavior:'smooth'})};
+$('#next').onclick=()=>{page++;render();window.scrollTo({top:250,behavior:'smooth'})};
+async function load(){
+ try{
+  const r=await fetch('./safe-map-data.json?v=2',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
+  const data=await r.json();
+  const blocked=/\b(weapon|weapons|gun|guns|ammo|ammunition|firearm|firearms|rifle|pistol|shotgun|grenade|bomb|explosive|fighter jets?|military aircraft)\b/i;
+  all=[...(data.locations||[]),...(data.places||[])].filter(x=>x.kind==='vehicle'&&!blocked.test([x.name,x.type,x.description].join(' '))).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  render();
+ }catch(e){$('#grid').innerHTML='<div class="empty">دریافت دیتابیس ممکن نشد. اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کن.</div>';$('#count').textContent='خطا در بارگذاری';console.error(e)}
+}
+load();</script></body></html>
