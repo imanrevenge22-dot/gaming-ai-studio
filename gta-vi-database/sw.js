@@ -39,13 +39,13 @@ self.addEventListener("fetch", event => {
       const network = fetch(request).then(response => {
         if (response && response.ok) cache.put(request, response.clone());
         return response;
-      });
-      if (!cached) {
-        try { return await network; }
-        catch (_) { return new Response("Map page unavailable. Check your connection and retry.", { status: 503 }); }
+      }).catch(() => null);
+      if (cached) {
+        event.waitUntil(network);
+        return cached;
       }
-      const fastNetwork = await Promise.race([network, new Promise(resolve => setTimeout(() => resolve(null), 1200))]);
-      return fastNetwork || cached;
+      const fresh = await network;
+      return fresh || new Response("Map page unavailable. Check your connection and retry.", { status: 503 });
     })());
   }
 });
