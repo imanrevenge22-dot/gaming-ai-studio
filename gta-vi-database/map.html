@@ -601,8 +601,8 @@ async function load(){
   }
   const a=data.locations.map(x=>makeItem(x));
   const b=data.places.map(x=>makeItem(x,true));
-  const blocked=/\b(weapon|weapons|gun|guns|ammo|ammunition|firearm|firearms|rifle|pistol|shotgun|grenade|bomb|explosive|fighter jets?|military aircraft)\b/i;
-  const safe=[...a,...b].filter(x=>!blocked.test([x.name,x.type,x.desc].join(' ')));
+  const blocked=/\b(weapon|weapons|gun|guns|ammo|ammunition|firearm|firearms|rifle|pistol|shotgun|grenade|bomb|explosive|fighter jets?|fighter aircraft|military|army|armored vehicle|tank|combat aircraft)\b/i;
+  const safe=[...a,...b].filter(x=>!blocked.test([x.name,x.type,x.desc,x.category,x.class].join(' ')));
   const seen=new Set();
   all=safe.filter(x=>{const k=x.key;if(seen.has(k))return false;seen.add(k);return true});
   if(!all.length)throw Error('The map database is empty');
