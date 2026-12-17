@@ -2,8 +2,8 @@
    Runs before page interaction and redirects guests to the dedicated auth page. */
 (()=> {
  const path=location.pathname;
- // The public landing page remains available without signing in.
- if(path.endsWith('/auth.html')||path.endsWith('/index.html')||path.endsWith('/gta-vi-database/')) return;
+ // Public pages must never be covered by the account gate. The interactive map is always public.
+ if(path.endsWith('/auth.html')||path.endsWith('/index.html')||path.endsWith('/gta-vi-database/')||path.endsWith('/map.html')) return;
  let publicBrowsing=false;try{publicBrowsing=sessionStorage.getItem('emix-public-access')==='1'}catch(e){}
  if(publicBrowsing&&['/map.html','/vehicles.html','/news.html','/community.html'].some(s=>path.endsWith(s)))return;
  const root=document.documentElement;
