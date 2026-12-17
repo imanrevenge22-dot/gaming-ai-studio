@@ -13,12 +13,10 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 
 // EmiX.VI Android entry point with website-aware deep links. Build revision 3.
 class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
-    private lateinit var refresh: SwipeRefreshLayout
     private lateinit var progress: ProgressBar
     private var uploadCallback: ValueCallback<Array<Uri>>? = null
 
@@ -43,12 +41,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        refresh = findViewById(R.id.refreshLayout)
         webView = findViewById(R.id.webView)
         progress = findViewById(R.id.progressBar)
-
-        refresh.setColorSchemeResources(R.color.neon_red, R.color.neon_orange)
-        refresh.setOnRefreshListener { webView.reload() }
 
         webView.settings.apply {
             javaScriptEnabled = true
@@ -71,13 +65,11 @@ class MainActivity : ComponentActivity() {
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 progress.visibility = View.GONE
-                refresh.isRefreshing = false
                 super.onPageFinished(view, url)
             }
 
             override fun onReceivedError(view: WebView?, request: WebResourceRequest?, error: WebResourceError?) {
                 if (request?.isForMainFrame == true) {
-                    refresh.isRefreshing = false
                     view?.loadDataWithBaseURL(null, offlineHtml(), "text/html", "UTF-8", null)
                 }
                 super.onReceivedError(view, request, error)
