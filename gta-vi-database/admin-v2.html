@@ -81,7 +81,16 @@ body{background:radial-gradient(ellipse at 82% -10%,#77304b35,transparent 36%),r
 
 .announcement-image-preview{display:block;width:min(100%,360px);max-height:220px;object-fit:cover;border-radius:12px;border:1px solid #ffffff20;margin-top:10px}.announcement-image{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:11px;margin:0 0 12px}.announcement-admin-item .thumb{width:96px;height:76px;object-fit:cover;flex:none}
 @media(max-width:600px){.announcement-image-preview{width:100%}.announcement-admin-item{display:flex;flex-direction:column}.announcement-admin-item .thumb{width:100%;height:auto;max-height:180px}}
-</style></head>
+</style><style id="emix-image-loading-style">
+.emix-image-frame{position:relative!important;display:grid!important;grid-template:1fr/1fr;width:100%;min-width:0;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#171923,#25202b)}
+.emix-image-frame>img{grid-area:1/1;min-width:0}
+.emix-image-frame.is-loading:after{content:"";grid-area:1/1;z-index:3;place-self:center;width:34px;height:34px;border:3px solid #ffffff24;border-top-color:#ff4b55;border-right-color:#ff9b72;border-radius:50%;box-shadow:0 0 22px #ff394755;animation:emixImageSpin .8s linear infinite;pointer-events:none}
+.emix-image-frame.is-loading:before{content:"";grid-area:1/1;z-index:2;background:radial-gradient(circle,#ff46501a,transparent 68%);pointer-events:none}
+.emix-image-frame.is-error:after{content:"تصویر بارگذاری نشد";grid-area:1/1;place-self:center;z-index:3;padding:6px 10px;border-radius:8px;background:#090a0dcc;color:#c5c7d0;font:10px Vazirmatn,sans-serif}
+@keyframes emixImageSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.emix-image-frame.is-loading:after{animation-duration:1.8s}}
+</style>
+</head>
 <body>
 <div id="loginView" class="login hidden">
 <div class="eyebrow">EMIX.VI · SECURE ACCESS</div><h1>ورود به مرکز مدیریت</h1><p class="muted">با همان حساب کاربری EmiX.VI وارد شو. فقط حساب دارای نقش admin اجازه ورود دارد.</p>
@@ -450,6 +459,37 @@ $('#statusFilter').addEventListener('change',loadSubmissions);
  try{const ok=await requireAdmin();if(ok){await loadStats();await loadSubmissions();await loadUsers();await loadReports();await loadAnnouncements();}}
  catch(e){app.classList.add('hidden');loginView.classList.remove('hidden');showError($('#loginError'),explain(e));}
 })();
+})();
+</script>
+<script id="emix-image-loading-script">
+(()=>{if(window.__emixImageLoaderReady)return;window.__emixImageLoaderReady=true;
+const setup=img=>{
+ if(!(img instanceof HTMLImageElement)||img.dataset.emixLoaderReady==='1'||img.closest('.emix-image-frame'))return;
+ if(img.hasAttribute('hidden')||!img.getAttribute('src')&&!img.getAttribute('srcset'))return;
+ img.dataset.emixLoaderReady='1';
+ const frame=document.createElement('span');frame.className='emix-image-frame';
+ const cs=getComputedStyle(img);
+ if(cs.width&&cs.width!=='auto')frame.style.width=cs.width;
+ if(cs.height&&cs.height!=='auto')frame.style.height=cs.height;
+ if(cs.aspectRatio&&cs.aspectRatio!=='auto')frame.style.aspectRatio=cs.aspectRatio;
+ img.parentNode.insertBefore(frame,img);frame.appendChild(img);
+ const done=()=>{frame.classList.remove('is-loading','is-error')};
+ const fail=()=>{frame.classList.remove('is-loading');frame.classList.add('is-error')};
+ img.addEventListener('load',done,{once:true});img.addEventListener('error',fail,{once:true});
+ if(img.complete){if(img.naturalWidth>0)done();else if(img.currentSrc||img.src)fail()}
+ else frame.classList.add('is-loading');
+};
+const scan=root=>{if(root.nodeType!==1)return;if(root.matches?.('img'))setup(root);root.querySelectorAll?.('img').forEach(setup)};
+scan(document.documentElement);
+new MutationObserver(records=>records.forEach(r=>{
+ if(r.type==='childList')r.addedNodes.forEach(scan);
+ else if(r.target instanceof HTMLImageElement){
+  const img=r.target;
+  if(img.hasAttribute('hidden')){const f=img.closest('.emix-image-frame');if(f)f.classList.remove('is-loading')}
+  else if(img.dataset.emixLoaderReady!=='1')setup(img);
+  else if(r.attributeName==='src'||r.attributeName==='srcset'){const f=img.closest('.emix-image-frame');if(f){f.classList.remove('is-error');f.classList.add('is-loading');if(img.complete&&img.naturalWidth>0)f.classList.remove('is-loading')}}
+ }
+})).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','srcset','hidden']});
 })();
 </script>
 </body></html>
