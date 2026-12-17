@@ -678,22 +678,16 @@ function makeItem(x,place=false){
 }
 function groupFor(k){if(k==='vehicle')return 'Vehicles';if(['safehouse','shop','food','hotel','transport','civic','leisure','nature','building'].includes(k))return 'Places';if(['card','scoop','waink','magazine','underwater','kenton','playlist','loot','doubloon','watch','clothing','easteregg','package','meteorite','treasure','bottle','bookswap','mural','streetart'].includes(k))return 'Collectibles';if(['meditation','hoop','arcade'].includes(k))return 'Activities';return 'Other'}
 function iconFor(k){return ({card:'🃏',scoop:'🧰',waink:'📷',magazine:'📚',meditation:'🧘',underwater:'🐚',kenton:'🎯',playlist:'🎵',hoop:'🏀',arcade:'🕹️',loot:'🎁',doubloon:'🪙',watch:'⌚',clothing:'👕',easteregg:'🥚',package:'📦',meteorite:'☄️',treasure:'💎',bottle:'🍾',bookswap:'📖',mural:'🎨',streetart:'🖌️',vehicle:'🚗',safehouse:'🏠',shop:'🛍️',food:'☕',hotel:'🛏️',transport:'🚉',civic:'🏛️',leisure:'🎡',nature:'🌴',building:'🏢'})[k]||'📍'}
-let baseTileLayers=[],baseImageLayer=null;
+let baseTileLayers=[];
 function addBaseTiles(style){
  baseTileLayers.forEach(layer=>{if(map&&map.hasLayer(layer))map.removeLayer(layer)});
  baseTileLayers=[];
- // Keep one complete overview image underneath the detailed tiles.
- // If a high-resolution tile is still downloading, the map remains visible
- // instead of showing black/empty squares. The original tile pyramid stays
- // enabled above it, so zoomed-in detail is not reduced.
- if(baseImageLayer&&map.hasLayer(baseImageLayer))map.removeLayer(baseImageLayer);
- baseImageLayer=L.imageOverlay(BASE+'/tiles/'+style+'/0/0,0,0.webp',[[0,0],[-1024,1024]],{pane:'tilePane',opacity:1,interactive:false});
- baseImageLayer.addTo(map);
- const common={tileSize:256,noWrap:true,keepBuffer:8,updateWhenIdle:false,updateWhenZooming:true,updateInterval:80,attribution:'Open GTA 6 Map · CC BY 4.0',crossOrigin:true};
- // Detailed low-zoom and regular tiles render above the complete overview image.
+ // Never stretch one 256px tile across the full map. Render the real tile pyramid.
+ const common={tileSize:256,noWrap:true,keepBuffer:4,updateWhenIdle:true,updateWhenZooming:false,updateInterval:180,attribution:'Open GTA 6 Map · CC BY 4.0',crossOrigin:true};
  const low=L.tileLayer(BASE+'/tiles-low/'+style+'/{z}/{z},{y},{x}.webp',{...common,minZoom:-2,maxZoom:-0.01,minNativeZoom:-2,maxNativeZoom:-1});
  const regular=L.tileLayer(BASE+'/tiles/'+style+'/{z}/{z},{y},{x}.webp',{...common,minZoom:0,minNativeZoom:0,maxNativeZoom:5});
  low.addTo(map);regular.addTo(map);baseTileLayers=[low,regular];
+ map.invalidateSize({pan:false});
 }
 function initMap(){
  map=L.map('map',{renderer:L.canvas({padding:0.25}),crs:L.CRS.Simple,minZoom:-2,maxZoom:7,zoomControl:true,attributionControl:false,preferCanvas:true,fadeAnimation:false,zoomAnimation:false,markerZoomAnimation:false,updateWhenIdle:true,zoomSnap:0.5});
