@@ -3,7 +3,7 @@
 </style></head><body><main class="panel"><div class="logo">EMIRO<b>X</b>G · VI</div><h1>ورود به گاراژ شخصی</h1><p class="muted">برای ارسال خودرو و ساخت پروفایل اختصاصی وارد حساب شو.</p><div class="tabs"><button id="loginTab" class="active">ورود</button><button id="signupTab">ساخت حساب</button></div>
 <form id="loginForm"><label class="field">نام کاربری<input id="loginName" autocomplete="username" minlength="3" maxlength="24" required></label><label class="field">رمز عبور<input id="loginPass" type="password" autocomplete="current-password" minlength="8" required></label><button class="submit">ورود به حساب</button></form>
 <form id="signupForm" class="hidden"><label class="field">نام کاربری<input id="username" autocomplete="username" pattern="[A-Za-z0-9_]{3,24}" minlength="3" maxlength="24" required placeholder="مثلاً EmiX_Player"></label><label class="field">جیمیل یا ایمیل<input id="email" type="email" autocomplete="email" required></label><label class="field">رمز عبور<input id="password" type="password" autocomplete="new-password" minlength="8" required></label><button class="submit">ارسال کد تأیید به ایمیل</button></form>
-<form id="verifyForm" class="hidden"><label class="field">کد ۶ رقمی ارسال‌شده به ایمیل<input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><button class="submit">تأیید ایمیل و ورود</button></form><a class="skip" href="./index.html">فعلاً نه، ورود بعداً</a><div id="msg" class="msg" role="status" aria-live="polite"></div><div class="links"><a href="./index.html">بازگشت به سایت</a><a href="./community.html">گالری کاربران</a></div><p class="small">رمز عبور در دیتابیس سایت ذخیره نمی‌شود؛ سرویس احراز هویت آن را امن مدیریت می‌کند.</p></main>
+<form id="verifyForm" class="hidden"><label class="field">کد ۶ رقمی ارسال‌شده به ایمیل<input id="otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label><button class="submit">تأیید ایمیل و ورود</button></form><a class="skip" href="./index.html?welcome=skip" id="skipLogin">فعلاً نه، ورود بعداً</a><div id="msg" class="msg" role="status" aria-live="polite"></div><div class="links"><a href="./index.html">بازگشت به سایت</a><a href="./community.html">گالری کاربران</a></div><p class="small">رمز عبور در دیتابیس سایت ذخیره نمی‌شود؛ سرویس احراز هویت آن را امن مدیریت می‌کند.</p></main>
 <script src="./supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
 (()=>{
  const $=s=>document.querySelector(s);
@@ -59,6 +59,7 @@
  });
  async function goByRole(){
   if(!client)return;
+  try{sessionStorage.setItem('emix-public-access','1')}catch(e){}
   const {data,error}=await client.auth.getUser();if(error)throw error;
   const user=data?.user;if(!user)return;
   const {data:profile}=await client.from('profiles').select('role').eq('id',user.id).maybeSingle();
