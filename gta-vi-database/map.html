@@ -324,6 +324,11 @@ main{height:calc(100dvh - 58px)!important;min-height:0!important}
 </style>
 
 <script src="./auth-guard.js"></script>
+
+<style id="emix-hide-below-map">
+/* Hide the compact toolbar and selected-item panel beneath the map. Keep their DOM nodes so existing map scripts remain safe. */
+.map-tools, #detail { display: none !important; }
+</style>
 </head>
 <body>
 <header><div class="brand"><b>VI</b> EMIX.VI</div><div class="header-caption">نقشه تعاملی GTA VI</div></header>
