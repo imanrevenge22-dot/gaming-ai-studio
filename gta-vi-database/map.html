@@ -321,6 +321,61 @@ main{height:calc(100dvh - 58px)!important;min-height:0!important}
  .detail-photo{width:76px!important;height:104px!important}
  .detail h2{font-size:12px!important}
 }
+
+/* Final detail-card behavior: static, fully visible, never internally scrollable. */
+#emix-map-layout-final .map-area{
+  grid-template-rows:minmax(260px,1fr) auto auto!important;
+}
+#emix-map-layout-final .detail,
+.detail#detail{
+  position:relative!important;
+  inset:auto!important;
+  grid-row:3!important;
+  height:auto!important;
+  min-height:164px!important;
+  max-height:none!important;
+  overflow:visible!important;
+  align-items:start!important;
+}
+#emix-map-layout-final .detail-content,
+#emix-map-layout-final .detail p{
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overflow-y:visible!important;
+  overflow-x:visible!important;
+  white-space:normal!important;
+}
+#emix-map-layout-final .detail p{
+  flex:0 0 auto!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:760px){
+  #emix-map-layout-final .map-area{
+    grid-template-rows:minmax(220px,1fr) auto auto!important;
+  }
+  #emix-map-layout-final .detail{
+    height:auto!important;
+    min-height:0!important;
+    max-height:none!important;
+    overflow:visible!important;
+    grid-template-columns:76px minmax(0,1fr)!important;
+    padding:10px!important;
+  }
+  #emix-map-layout-final .detail-photo{
+    position:static!important;
+    height:100px!important;
+  }
+  #emix-map-layout-final .detail-content{overflow:visible!important}
+  #emix-map-layout-final .detail p{
+    max-height:none!important;
+    overflow:visible!important;
+    font-size:10px!important;
+    line-height:1.75!important;
+  }
+}
+
 </style>
 
 <script src="./auth-guard.js"></script>
