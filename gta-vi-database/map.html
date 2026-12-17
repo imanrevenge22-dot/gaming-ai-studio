@@ -703,7 +703,8 @@ function addBaseTiles(style){
  const common={tileSize:256,noWrap:true,keepBuffer:3,updateWhenIdle:false,updateWhenZooming:true,updateInterval:80,attribution:'Open GTA 6 Map · CC BY 4.0',crossOrigin:true,errorTileUrl:'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22256%22 height=%22256%22%3E%3Crect width=%22256%22 height=%22256%22 fill=%22%23253645%22/%3E%3Cpath d=%22M0 64H256M0 128H256M0 192H256M64 0V256M128 0V256M192 0V256%22 stroke=%22%23394d60%22 stroke-opacity=%22.45%22 stroke-width=%222%22/%3E%3C/svg%3E'}
  const low=L.tileLayer(BASE+'/tiles-low/'+style+'/{z}/{z},{y},{x}.webp',{...common,minZoom:-2,maxZoom:-0.01,minNativeZoom:-2,maxNativeZoom:-1});
  const regular=L.tileLayer(BASE+'/tiles/'+style+'/{z}/{z},{y},{x}.webp',{...common,minZoom:0,minNativeZoom:0,maxNativeZoom:5});
- attachTileRecovery(low);attachTileRecovery(regular);\n low.addTo(map);regular.addTo(map);baseTileLayers=[low,regular];
+ attachTileRecovery(low);attachTileRecovery(regular);
+ low.addTo(map);regular.addTo(map);baseTileLayers=[low,regular];
  map.invalidateSize({pan:false});
 }
 function initMap(){
