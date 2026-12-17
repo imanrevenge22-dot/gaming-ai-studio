@@ -826,7 +826,7 @@ if(galleryLink)galleryLink.addEventListener('click',event=>{
 const initialQuery=new URLSearchParams(location.search).get('q');
 if(initialQuery){$('#search').value=initialQuery;}
 let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,130)});$('#foundToggle').onclick=()=>{hideFound=!hideFound;$('#foundToggle').classList.toggle('active',hideFound);$('#foundToggle').textContent=hideFound?'نمایش پیدا‌شده‌ها':'مخفی‌کردن پیدا‌شده‌ها';render()};$('#favToggle').onclick=()=>{onlyFav=!onlyFav;$('#favToggle').classList.toggle('active',onlyFav);render()};$('#reset').onclick=()=>{activeKind='all';activeGroup='all';onlyFav=false;hideFound=false;$('#search').value='';document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('active',b.dataset.group==='all'));$('#favToggle').classList.remove('active');$('#foundToggle').classList.remove('active');$('#foundToggle').textContent='مخفی‌کردن پیدا‌شده‌ها';render()};document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;activeKind='all';document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('active',x===b));render()});
-$('#goToItem').onclick=()=>{if(!selected||!map)return;const p=[-Number(selected.y),Number(selected.x)];if(!Number.isFinite(p[0])||!Number.isFinite(p[1]))return;map.flyTo(p,Math.max(map.getZoom(),4),{animate:true,duration:.75});};$('#copyItemCoords').onclick=async()=>{if(!selected)return;const v=Number(selected.x).toFixed(1)+', '+Number(selected.y).toFixed(1);try{await navigator.clipboard.writeText(v);$('#copyItemCoords').textContent='✓ کپی شد';setTimeout(()=>$('#copyItemCoords').textContent='کپی مختصات',1500)}catch(e){$('#copyItemCoords').textContent=v}};$('#markFound').onclick=()=>{if(!selected)return;found.has(selected.key)?found.delete(selected.key):found.add(selected.key);save();popup(selected)};$('#markFav').onclick=()=>{if(!selected)return;favs.has(selected.key)?favs.delete(selected.key):favs.add(selected.key);save();popup(selected)};$('#closeDetail').onclick=()=>{selected=null;$('#detailName').textContent='روی یکی از نشانگرهای نقشه بزن';$('#detailType').textContent='جزئیات آیتم انتخاب‌شده';$('#detailArea').textContent='نام مکان و اطلاعات آن اینجا نمایش داده می‌شود.';$('#detailDesc').textContent='برای هر مکان، جزئیات مربوط به همان نقطه در این بخش قرار می‌گیرد.';$('#detailImage').hidden=true;$('#detailImageFallback').style.display='flex'};$('#clearPins').onclick=()=>$('#closeDetail').click();$('#fit').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#home').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#style').onclick=()=>{const b=$('#style');const day=b.classList.toggle('active');b.textContent=day?'نقشه رنگی':'نقشه شب';addBaseTiles(day?'day':'night');};
+$('#goToItem').onclick=()=>{if(!selected||!map)return;const p=[-Number(selected.y),Number(selected.x)];if(!Number.isFinite(p[0])||!Number.isFinite(p[1]))return;map.flyTo(p,Math.max(map.getZoom(),4),{animate:true,duration:.75});};$('#copyItemCoords').onclick=async()=>{if(!selected)return;const v=Number(selected.x).toFixed(1)+', '+Number(selected.y).toFixed(1);try{await navigator.clipboard.writeText(v);$('#copyItemCoords').textContent='✓ کپی شد';setTimeout(()=>$('#copyItemCoords').textContent='کپی مختصات',1500)}catch(e){$('#copyItemCoords').textContent=v}};$('#markFound').onclick=()=>{if(!selected)return;found.has(selected.key)?found.delete(selected.key):found.add(selected.key);save();popup(selected)};$('#markFav').onclick=()=>{if(!selected)return;favs.has(selected.key)?favs.delete(selected.key):favs.add(selected.key);save();popup(selected)};$('#closeDetail').onclick=()=>{$('#detail').classList.remove('open');selected=null;$('#detailName').textContent='روی یکی از نشانگرهای نقشه بزن';$('#detailType').textContent='جزئیات آیتم انتخاب‌شده';$('#detailArea').textContent='نام مکان و اطلاعات آن اینجا نمایش داده می‌شود.';$('#detailDesc').textContent='برای هر مکان، جزئیات مربوط به همان نقطه در این بخش قرار می‌گیرد.';const image=$('#detailImage');image.hidden=true;image.removeAttribute('src');$('#detailImageFallback').style.display='flex'};$('#clearPins').onclick=()=>$('#closeDetail').click();$('#fit').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#home').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#style').onclick=()=>{const b=$('#style');const day=b.classList.toggle('active');b.textContent=day?'نقشه رنگی':'نقشه شب';addBaseTiles(day?'day':'night');};
 async function loadMapScript(url,timeoutMs=6500){
  return new Promise((resolve,reject)=>{
   const el=document.createElement('script');let settled=false;
@@ -858,20 +858,25 @@ async function ensureMapLibraries(){
 }
 async function load(){
  try{
-  await ensureMapLibraries();
-  if(!window.L)throw Error('Leaflet library did not load');
-  initMap();
-  let data,localError;
-  try{
+  // Start downloading the map database while Leaflet and its marker plugin load.
+  const dataPromise=(async()=>{
    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),18000);
    let response;
-   try{response=await fetch('./safe-map-data.json?v=1',{cache:'force-cache',signal:controller.signal})}finally{clearTimeout(timeout)}
+   try{response=await fetch('./safe-map-data.json?v=2',{cache:'force-cache',signal:controller.signal})}finally{clearTimeout(timeout)}
    if(!response.ok)throw Error('Local database HTTP '+response.status);
-   data=await response.json();
+   const data=await response.json();
    if(!Array.isArray(data.locations)||!Array.isArray(data.places))throw Error('Local database format is invalid');
+   return data;
+  })();
+  let data;
+  try{
+   await ensureMapLibraries();
+   if(!window.L)throw Error('Leaflet library did not load');
+   initMap();
+   data=await dataPromise;
   }catch(error){
-   console.error('Local map database could not be loaded:',error);
-   throw Error('دریافت دیتابیس محلی ناموفق بود: '+(error&&error.message?error.message:'خطای ناشناخته'));
+   console.error('Map startup failed:',error);
+   throw Error('راه‌اندازی نقشه ناموفق بود: '+(error&&error.message?error.message:'خطای ناشناخته'));
   }
   const a=data.locations.map(x=>makeItem(x));
   const b=data.places.map(x=>makeItem(x,true));
