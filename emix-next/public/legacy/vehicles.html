@@ -191,7 +191,7 @@ function openItem(x){
 $('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')};
 $('#q').value=initialQuery;$('#q').oninput=()=>{page=1;render()};
 document.querySelectorAll('[data-kind]').forEach(b=>{b.classList.toggle('active',b.dataset.kind===kind);b.onclick=()=>{kind=b.dataset.kind;page=1;const u=new URL(location.href);if(kind==='all')u.searchParams.delete('kind');else u.searchParams.set('kind',kind);history.replaceState({},'',u);document.querySelectorAll('[data-kind]').forEach(t=>t.classList.toggle('active',t===b));render()}});
-$('#reset').onclick=()=>{$('#q').value='';kind='all';page=1;document.querySelectorAll('[data-kind]').forEach(t=>t.classList.toggle('active',t.dataset.kind==='all'));render()};
+$('#reset').onclick=()=>{$('#q').value='';kind='all';page=1;const u=new URL(location.href);u.searchParams.delete('q');u.searchParams.delete('kind');history.replaceState({},'',u);document.querySelectorAll('[data-kind]').forEach(t=>t.classList.toggle('active',t.dataset.kind==='all'));render()};
 $('#prev').onclick=()=>{page--;render();window.scrollTo({top:250,behavior:'smooth'})};
 $('#next').onclick=()=>{page++;render();window.scrollTo({top:250,behavior:'smooth'})};
 async function load(){
