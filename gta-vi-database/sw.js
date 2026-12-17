@@ -28,7 +28,8 @@ self.addEventListener("fetch", event => {
       if (response && response.ok) {
         await cache.put(cacheKey, response.clone());
         const keys = await cache.keys();
-        if (keys.length > 1400) await Promise.all(keys.slice(0, 100).map(key => cache.delete(key)));
+        const tileKeys = keys.filter(key => new URL(key.url).pathname.startsWith(TILE_PREFIX));
+        if (tileKeys.length > 1200) await Promise.all(tileKeys.slice(0, 100).map(key => cache.delete(key)));
       }
       return response;
     })());
