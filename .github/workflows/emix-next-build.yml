@@ -34,5 +34,7 @@ jobs:
           node-version: 20
       - name: Install dependencies
         run: npm install --no-audit --no-fund
+      - name: Verify legacy pages
+        run: test -f public/legacy/auth.html && test -f public/legacy/community.html && test -f public/legacy/vehicles.html && test -f public/legacy/map.html
       - name: Build Next.js
         run: npm run build
