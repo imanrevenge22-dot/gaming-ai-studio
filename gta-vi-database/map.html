@@ -870,10 +870,10 @@ async function load(){
   })();
   let data;
   try{
-   await ensureMapLibraries();
+   const [,loadedData]=await Promise.all([ensureMapLibraries(),dataPromise]);
    if(!window.L)throw Error('Leaflet library did not load');
    initMap();
-   data=await dataPromise;
+   data=loadedData;
   }catch(error){
    console.error('Map startup failed:',error);
    throw Error('راه‌اندازی نقشه ناموفق بود: '+(error&&error.message?error.message:'خطای ناشناخته'));
