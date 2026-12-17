@@ -515,6 +515,23 @@ main>aside{display:none!important}
   .map-tools>.gallery-link{flex:0 0 auto!important;width:100%!important;min-width:0!important;min-height:40px!important}
 }
 </style>
+
+<style id="emix-map-mobile-control-fix">
+/* Final mobile balance: more map, compact controls, no oversized overview actions. */
+@media(max-width:760px){
+ .map-area{grid-template-rows:minmax(340px,1fr) auto auto auto!important}
+ .map-canvas{min-height:340px!important}
+ #map{min-height:340px!important}
+ .map-tools>#home,.map-tools>#style,.map-tools>#fit,.map-tools>#clearPins{display:none!important}
+ .map-tools{gap:7px!important;padding:8px 10px!important}
+ .map-tools>.global-search{flex:1 1 100%!important;width:100%!important}
+ .map-tools>.gallery-link{flex:0 0 auto!important;width:auto!important;min-width:132px!important;min-height:38px!important}
+ .map-filters{gap:5px!important;padding:6px 8px!important}
+ .map-filters .tabs,.map-filters .controls{gap:5px!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;white-space:nowrap!important}
+ .map-filters .tabs .tab,.map-filters .controls button{flex:0 0 auto!important;min-height:31px!important;padding:5px 9px!important;font-size:9px!important}
+ #categories.category-list{max-height:78px!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important}
+}
+</style>
 </head>
 <body>
 <header><div class="brand"><b>VI</b> EMIX.VI</div><div class="header-caption">نقشه تعاملی GTA VI</div></header>
