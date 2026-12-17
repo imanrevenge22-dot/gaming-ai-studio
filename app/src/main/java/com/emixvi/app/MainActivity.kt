@@ -9,14 +9,14 @@ import android.os.Bundle
 import android.view.View
 import android.webkit.*
 import android.widget.ProgressBar
-import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 
-// EmiX.VI Android entry point with website-aware deep links. Build revision 2.\nclass MainActivity : ComponentActivity() {
+// EmiX.VI Android entry point with website-aware deep links. Build revision 3.
+class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
     private lateinit var refresh: SwipeRefreshLayout
     private lateinit var progress: ProgressBar
@@ -24,7 +24,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 
     private val filePicker = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val data = result.data
-        val uris = if (result.resultCode == RESULT_OK) {
+        val uris: Array<Uri>? = if (result.resultCode == RESULT_OK) {
             when {
                 data?.clipData != null -> Array(data.clipData!!.itemCount) { i -> data.clipData!!.getItemAt(i).uri }
                 data?.data != null -> arrayOf(data.data!!)
@@ -164,7 +164,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
     override fun onDestroy() {
         uploadCallback?.onReceiveValue(null)
         uploadCallback = null
-        webView.destroy()
+        if (::webView.isInitialized) webView.destroy()
         super.onDestroy()
     }
 }
