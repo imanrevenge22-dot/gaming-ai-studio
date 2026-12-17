@@ -1,7 +1,9 @@
 /* EmiX.VI protected-area session gate.
    Runs before page interaction and redirects guests to the dedicated auth page. */
 (()=> {
- if(location.pathname.endsWith('/auth.html')) return;
+ const path=location.pathname;
+ // The public landing page remains available without signing in.
+ if(path.endsWith('/auth.html')||path.endsWith('/index.html')||path.endsWith('/gta-vi-database/')) return;
  const root=document.documentElement;
  const style=document.createElement('style');
  style.textContent='html.emix-auth-pending body>*:not(#emix-auth-gate){visibility:hidden!important}#emix-auth-gate{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;background:#08090d;color:#fff;font:14px Vazirmatn, sans-serif;text-align:center;padding:24px}#emix-auth-gate .box{max-width:360px;padding:24px;border:1px solid #ffffff24;border-radius:16px;background:#14151b}#emix-auth-gate a{display:inline-block;margin-top:12px;color:#ff7378}';
