@@ -68,7 +68,17 @@ body{background:radial-gradient(ellipse at 82% -10%,#77304b35,transparent 36%),r
 @media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:last-child{grid-column:auto}.kpi-grid{grid-template-columns:1fr}.comment-row{grid-template-columns:1fr}.top h1{font-size:22px}}
 
 </style>
-</head>
+<style id="emix-announcements-admin-style">
+.announcement-form{display:grid;gap:12px}
+.announcement-form .field{width:100%;min-width:0}
+.announcement-form textarea.field{min-height:145px;resize:vertical;line-height:2}
+.announcement-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.announcement-check{display:flex;align-items:center;gap:9px;color:#d9d9e3;font-size:11px}
+.announcement-check input{accent-color:#ff405c;width:17px;height:17px}
+.announcement-admin-item{display:flex;justify-content:space-between;gap:14px;align-items:start}
+.announcement-admin-item .item-main{min-width:0;flex:1}
+@media(max-width:600px){.announcement-form .form-row{grid-template-columns:1fr}.announcement-admin-item{display:block}}
+</style></head>
 <body>
 <div id="loginView" class="login hidden">
 <div class="eyebrow">EMIX.VI · SECURE ACCESS</div><h1>ورود به مرکز مدیریت</h1><p class="muted">با همان حساب کاربری EmiX.VI وارد شو. فقط حساب دارای نقش admin اجازه ورود دارد.</p>
@@ -82,6 +92,7 @@ body{background:radial-gradient(ellipse at 82% -10%,#77304b35,transparent 36%),r
 <button data-page="submissions"><span class="ico">🚘</span> بررسی خودروها</button>
 <button data-page="analytics"><span class="ico">▥</span> آمار و تحلیل</button>
 <button data-page="submissions"><span class="ico">🚘</span> بررسی خودروها</button>
+<button data-page="announcements"><span class="ico">📢</span> اطلاعیه‌ها و آپدیت‌ها</button>
 <button data-page="users"><span class="ico">♙</span> کاربران و دسترسی</button>
 <button data-page="reports"><span class="ico">⚑</span> گزارش‌های کاربران</button>
 <button data-page="comments"><span class="ico">▤</span> مدیریت دیدگاه‌ها</button>
@@ -140,6 +151,18 @@ body{background:radial-gradient(ellipse at 82% -10%,#77304b35,transparent 36%),r
 <div class="section-head"><div><h2>امنیت و وضعیت سامانه</h2><div class="muted">اطلاعات نشست مدیر و بررسی دسترسی دیتابیس</div></div><button class="btn" id="runHealthCheck">اجرای بررسی</button></div>
 <div class="panel"><div id="securityDetails" class="kpi-grid"></div><div class="footnote">کلید محرمانه سمت سرور در پنل مرورگر قرار نمی‌گیرد. عملیات مدیریتی با نقش admin و سیاست‌های دسترسی دیتابیس کنترل می‌شوند.</div></div>
 </section>
+<section class="section" id="announcements">
+<div class="section-head"><div><h2>مدیریت اطلاعیه‌ها و آپدیت‌ها</h2><div class="muted">خبر بنویس، پیش‌نویس ذخیره کن یا همان لحظه در بالای صفحه اصلی منتشرش کن.</div></div><button class="btn" id="reloadAnnouncements">↻ تازه‌سازی</button></div>
+<div class="panel" style="margin-bottom:15px"><form id="announcementForm" class="announcement-form">
+<div><label class="muted" for="announcementTitle">عنوان اطلاعیه</label><input class="field" id="announcementTitle" maxlength="120" minlength="3" placeholder="مثلاً انتشار نسخه جدید EmiX.VI" required></div>
+<div class="form-row"><div><label class="muted" for="announcementCategory">دسته‌بندی</label><select class="field" id="announcementCategory"><option value="update">آپدیت برنامه / سایت</option><option value="news">خبر</option><option value="maintenance">تعمیر و نگهداری</option><option value="event">رویداد</option></select></div><div class="announcement-check" style="align-self:end;padding:10px"><input type="checkbox" id="announcementPinned"><label for="announcementPinned">نمایش به‌عنوان اطلاعیه مهم</label></div></div>
+<div><label class="muted" for="announcementBody">متن خبر</label><textarea class="field" id="announcementBody" maxlength="3000" minlength="3" placeholder="متن اطلاعیه را اینجا بنویس…" required></textarea></div>
+<div class="form-row"><label class="announcement-check"><input type="checkbox" id="announcementPublish" checked><span>همین الان منتشر شود</span></label><div class="toolbar"><button class="btn primary" id="saveAnnouncement" type="submit">انتشار اطلاعیه</button><button class="btn" id="cancelAnnouncementEdit" type="button">پاک‌کردن فرم</button></div></div>
+<div class="muted" id="announcementEditHint">اطلاعیه‌های منتشرشده بالای صفحه اصلی نمایش داده می‌شوند.</div>
+</form></div>
+<div class="section-head"><h2>اطلاعیه‌های ثبت‌شده</h2><span class="muted">ویرایش، انتشار یا حذف</span></div>
+<div class="list" id="announcementAdminList"><div class="empty">در حال بارگذاری…</div></div>
+</section>
 </main></div>
 <script src="./supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
@@ -154,7 +177,7 @@ const date=v=>v?new Date(v).toLocaleString('fa-IR'):'—';
 const showError=(el,msg)=>{el.textContent=msg;el.classList.remove('hidden')};
 const clearError=el=>{el.textContent='';el.classList.add('hidden')};
 const explain=e=>e?.message||e?.details||'خطای نامشخص';
-function setPage(name){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name));$('#pageTitle').textContent=({overview:'نمای کلی',analytics:'آمار و تحلیل',submissions:'بررسی خودروها',users:'کاربران و دسترسی',reports:'گزارش‌های کاربران',comments:'مدیریت دیدگاه‌ها',activity:'رویدادهای اخیر',security:'امنیت و وضعیت'})[name]||'مدیریت';}
+function setPage(name){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name));$('#pageTitle').textContent=({overview:'نمای کلی',analytics:'آمار و تحلیل',submissions:'بررسی خودروها',users:'کاربران و دسترسی',reports:'گزارش‌های کاربران',comments:'مدیریت دیدگاه‌ها',activity:'رویدادهای اخیر',security:'امنیت و وضعیت',announcements:'اطلاعیه‌ها و آپدیت‌ها'})[name]||'مدیریت';}
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
 async function requireAdmin(){
  if(!cfg?.url||!cfg?.anonKey)throw new Error('تنظیمات عمومی Supabase در supabase-config.js کامل نیست.');
@@ -256,6 +279,31 @@ async function loadReports(){
  }));
 }
 
+async function loadAnnouncements(){
+ const root=$('#announcementAdminList');root.innerHTML='<div class="empty">در حال دریافت اطلاعیه‌ها…</div>';
+ const {data,error}=await db.from('site_announcements').select('id,title,body,category,is_published,is_pinned,published_at,created_at,updated_at').order('created_at',{ascending:false}).limit(100);
+ if(error){root.innerHTML='<div class="empty">دریافت اطلاعیه‌ها ناموفق بود.<br>'+esc(explain(error))+'</div>';return;}
+ lastAnnouncements=data||[];
+ if(!lastAnnouncements.length){root.innerHTML='<div class="empty">هنوز اطلاعیه‌ای ثبت نشده.</div>';return;}
+ const cats={update:'آپدیت',news:'خبر',maintenance:'تعمیر و نگهداری',event:'رویداد'};
+ root.innerHTML=lastAnnouncements.map(x=>'<article class="item announcement-admin-item" data-announcement="'+esc(x.id)+'"><div class="thumb" style="display:grid;place-items:center;font-size:24px">📢</div><div class="item-main"><div class="meta">'+esc(cats[x.category]||x.category)+' · '+esc(date(x.created_at))+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p><span class="tag '+(x.is_published?'green':'orange')+'">'+(x.is_published?'منتشرشده':'پیش‌نویس')+'</span>'+(x.is_pinned?' <span class="tag red">مهم</span>':'')+'<div class="actions"><button class="btn" data-edit-announcement>ویرایش</button><button class="btn '+(x.is_published?'':'good')+'" data-toggle-announcement>'+(x.is_published?'برداشتن از انتشار':'انتشار')+'</button><button class="btn danger" data-delete-announcement>حذف</button></div></div></article>').join('');
+ root.querySelectorAll('[data-edit-announcement]').forEach(btn=>btn.addEventListener('click',()=>{
+  const x=lastAnnouncements.find(v=>v.id===btn.closest('[data-announcement]').dataset.announcement);if(!x)return;
+  editingAnnouncement=x.id;$('#announcementTitle').value=x.title;$('#announcementBody').value=x.body;$('#announcementCategory').value=x.category;$('#announcementPinned').checked=x.is_pinned;$('#announcementPublish').checked=x.is_published;$('#saveAnnouncement').textContent='ذخیره تغییرات';$('#announcementEditHint').textContent='در حال ویرایش: '+x.title;$('#announcementTitle').focus();window.scrollTo({top:0,behavior:'smooth'});
+ }));
+ root.querySelectorAll('[data-toggle-announcement]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const x=lastAnnouncements.find(v=>v.id===btn.closest('[data-announcement]').dataset.announcement);if(!x)return;btn.disabled=true;
+  const next=!x.is_published,{error}=await db.from('site_announcements').update({is_published:next,published_at:next?(x.published_at||new Date().toISOString()):null,updated_at:new Date().toISOString()}).eq('id',x.id);
+  if(error){alert('تغییر وضعیت انجام نشد: '+explain(error));btn.disabled=false;return;}await loadAnnouncements();
+ }));
+ root.querySelectorAll('[data-delete-announcement]').forEach(btn=>btn.addEventListener('click',async()=>{
+  const id=btn.closest('[data-announcement]').dataset.announcement;if(!confirm('این اطلاعیه برای همیشه حذف شود؟'))return;btn.disabled=true;
+  const {error}=await db.from('site_announcements').delete().eq('id',id);if(error){alert('حذف انجام نشد: '+explain(error));btn.disabled=false;return;}if(editingAnnouncement===id)resetAnnouncementForm();await loadAnnouncements();
+ }));
+}
+let editingAnnouncement=null,lastAnnouncements=[];
+function resetAnnouncementForm(){editingAnnouncement=null;$('#announcementForm').reset();$('#announcementPublish').checked=true;$('#saveAnnouncement').textContent='انتشار اطلاعیه';$('#announcementEditHint').textContent='اطلاعیه‌های منتشرشده بالای صفحه اصلی نمایش داده می‌شوند.';}
+
 function csvExport(rows,filename){
  if(!rows?.length){alert('داده‌ای برای خروجی وجود ندارد.');return;}
  const keys=Object.keys(rows[0]),quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
@@ -324,17 +372,32 @@ async function loadSecurity(){
  ].map(x=>'<div class="kpi"><span class="muted">'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('');
 }
 
+$('#announcementForm').addEventListener('submit',async e=>{
+ e.preventDefault();const title=$('#announcementTitle').value.trim(),body=$('#announcementBody').value.trim(),category=$('#announcementCategory').value,publish=$('#announcementPublish').checked;
+ if(title.length<3||body.length<3){alert('عنوان و متن باید حداقل ۳ کاراکتر باشند.');return;}
+ const btn=$('#saveAnnouncement');btn.disabled=true;
+ const payload={title,body,category,is_published:publish,is_pinned:$('#announcementPinned').checked,published_at:publish?new Date().toISOString():null,updated_at:new Date().toISOString()};
+ let result;
+ if(editingAnnouncement){const {error}=await db.from('site_announcements').update(payload).eq('id',editingAnnouncement);result={error};}
+ else{const {error}=await db.from('site_announcements').insert(payload);result={error};}
+ btn.disabled=false;
+ if(result.error){alert('ذخیره اطلاعیه ناموفق بود: '+explain(result.error));return;}
+ resetAnnouncementForm();await loadAnnouncements();alert(publish?'اطلاعیه منتشر شد و در صفحه اصلی نمایش داده می‌شود.':'پیش‌نویس ذخیره شد.');
+});
+$('#cancelAnnouncementEdit').addEventListener('click',resetAnnouncementForm);
+$('#reloadAnnouncements').addEventListener('click',loadAnnouncements);
+
 $('#loginForm').addEventListener('submit',async e=>{
  e.preventDefault();clearError($('#loginError'));
  try{
   if(!db){if(!cfg?.url||!cfg?.anonKey)throw new Error('تنظیمات Supabase پیدا نشد.');db=window.supabase.createClient(cfg.url,cfg.anonKey);}
   const {error}=await db.auth.signInWithPassword({email:$('#email').value.trim(),password:$('#password').value});
   if(error)throw error;
-  const ok=await requireAdmin();if(ok){await loadStats();await loadSubmissions();await loadUsers();await loadReports();await loadComments();await loadAnalytics();await loadActivity();await loadSecurity();}
+  const ok=await requireAdmin();if(ok){await loadStats();await loadSubmissions();await loadUsers();await loadReports();await loadComments();await loadAnalytics();await loadActivity();await loadSecurity();await loadAnnouncements();}
  }catch(err){showError($('#loginError'),explain(err));}
 });
 $('#logoutBtn').addEventListener('click',async()=>{if(db)await db.auth.signOut();location.reload();});
-$('#refreshBtn').addEventListener('click',async()=>{clearError($('#globalError'));try{await Promise.all([loadStats(),loadSubmissions(),loadUsers(),loadReports(),loadComments(),loadAnalytics(),loadActivity(),loadSecurity()]);}catch(e){showError($('#globalError'),explain(e));}});
+$('#refreshBtn').addEventListener('click',async()=>{clearError($('#globalError'));try{await Promise.all([loadStats(),loadSubmissions(),loadUsers(),loadReports(),loadComments(),loadAnalytics(),loadActivity(),loadSecurity(),loadAnnouncements()]);}catch(e){showError($('#globalError'),explain(e));}});
 $('#loadSubmissions').addEventListener('click',loadSubmissions);
 $('#statusFilter').addEventListener('change',loadSubmissions);
 $('#loadUsers').addEventListener('click',loadUsers);
@@ -354,7 +417,7 @@ $('#runHealthCheck').addEventListener('click',loadSecurity);
 $('#reportFilter').addEventListener('change',loadReports);
 $('#statusFilter').addEventListener('change',loadSubmissions);
 (async()=>{
- try{const ok=await requireAdmin();if(ok){await loadStats();await loadSubmissions();await loadUsers();await loadReports();}}
+ try{const ok=await requireAdmin();if(ok){await loadStats();await loadSubmissions();await loadUsers();await loadReports();await loadAnnouncements();}}
  catch(e){app.classList.add('hidden');loginView.classList.remove('hidden');showError($('#loginError'),explain(e));}
 })();
 })();
