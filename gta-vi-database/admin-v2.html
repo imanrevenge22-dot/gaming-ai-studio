@@ -106,16 +106,16 @@ body{background:radial-gradient(ellipse at 82% -10%,#77304b35,transparent 36%),r
 </section>
 <section class="section" id="submissions">
 <div class="section-head"><div><h2>مدیریت ارسال‌های خودرو</h2><div class="muted">بررسی، تأیید یا رد عکس‌های ارسالی کاربران</div></div>
-<div class="toolbar"><select class="field" id="statusFilter"><option value="pending">در انتظار بررسی</option><option value="approved">تأییدشده</option><option value="rejected">ردشده</option><option value="all">همه موارد</option></select><button class="btn" id="loadSubmissions">بارگذاری</button></div></div>
+<div class="toolbar"><button class="btn" id="exportSubmissions">خروجی CSV</button><select class="field" id="statusFilter"><option value="pending">در انتظار بررسی</option><option value="approved">تأییدشده</option><option value="rejected">ردشده</option><option value="all">همه موارد</option></select><button class="btn" id="loadSubmissions">بارگذاری</button></div></div>
 <div class="list" id="submissionList"><div class="empty">در حال بارگذاری…</div></div>
 </section>
 <section class="section" id="users">
-<div class="section-head"><div><h2>کاربران و مدیریت حساب</h2><div class="muted">جست‌وجو، مشاهده وضعیت و مسدودسازی امن از طریق توابع مدیریتی دیتابیس</div></div><div class="toolbar"><input class="field" id="userSearch" placeholder="نام کاربری یا نام نمایشی…"><button class="btn" id="loadUsers">جست‌وجو</button></div></div>
+<div class="section-head"><div><h2>کاربران و مدیریت حساب</h2><div class="muted">جست‌وجو، مشاهده وضعیت و مسدودسازی امن از طریق توابع مدیریتی دیتابیس</div></div><div class="toolbar"><button class="btn" id="exportUsers">خروجی CSV</button><input class="field" id="userSearch" placeholder="نام کاربری یا نام نمایشی…"><button class="btn" id="loadUsers">جست‌وجو</button></div></div>
 <div class="list" id="userList"><div class="empty">برای مشاهده کاربران، جست‌وجو را بزن.</div></div>
 <div class="footnote">مدت صفر یعنی مسدودسازی دائمی. مدیر نمی‌تواند حساب خودش را مسدود کند. همه عملیات از توابع دارای کنترل دسترسی مدیر انجام می‌شوند.</div>
 </section>
 <section class="section" id="reports">
-<div class="section-head"><div><h2>گزارش‌های کاربران</h2><div class="muted">رسیدگی به گزارش‌های ثبت‌شده و ثبت یادداشت مدیریتی</div></div><div class="toolbar"><select class="field" id="reportFilter"><option value="open">باز</option><option value="reviewing">در حال بررسی</option><option value="resolved">رسیدگی‌شده</option><option value="dismissed">ردشده</option><option value="all">همه گزارش‌ها</option></select><button class="btn" id="loadReports">بارگذاری گزارش‌ها</button></div></div>
+<div class="section-head"><div><h2>گزارش‌های کاربران</h2><div class="muted">رسیدگی به گزارش‌های ثبت‌شده و ثبت یادداشت مدیریتی</div></div><div class="toolbar"><button class="btn" id="exportReports">خروجی CSV</button><select class="field" id="reportFilter"><option value="open">باز</option><option value="reviewing">در حال بررسی</option><option value="resolved">رسیدگی‌شده</option><option value="dismissed">ردشده</option><option value="all">همه گزارش‌ها</option></select><button class="btn" id="loadReports">بارگذاری گزارش‌ها</button></div></div>
 <div class="list" id="reportList"><div class="empty">در حال بارگذاری…</div></div>
 </section>
 <section class="section" id="analytics">
@@ -339,6 +339,9 @@ $('#loadUsers').addEventListener('click',loadUsers);
 $('#userSearch').addEventListener('keydown',e=>{if(e.key==='Enter')loadUsers();});
 $('#loadReports').addEventListener('click',loadReports);
 
+$('#exportSubmissions').addEventListener('click',()=>csvExport(lastSubmissions,'emix-submissions.csv'));
+$('#exportUsers').addEventListener('click',()=>csvExport(lastUsers,'emix-users.csv'));
+$('#exportReports').addEventListener('click',()=>csvExport(lastReports,'emix-reports.csv'));
 $('#loadComments').addEventListener('click',loadComments);
 $('#commentSearch').addEventListener('input',()=>{const q=$('#commentSearch').value.toLowerCase();document.querySelectorAll('#commentList [data-comment]').forEach(el=>el.classList.toggle('hidden',!el.innerText.toLowerCase().includes(q)));});
 $('#exportComments').addEventListener('click',()=>csvExport(lastComments,'emix-comments.csv'));
