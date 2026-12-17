@@ -680,7 +680,7 @@ function groupFor(k){if(k==='vehicle')return 'Vehicles';if(['safehouse','shop','
 function iconFor(k){return ({card:'🃏',scoop:'🧰',waink:'📷',magazine:'📚',meditation:'🧘',underwater:'🐚',kenton:'🎯',playlist:'🎵',hoop:'🏀',arcade:'🕹️',loot:'🎁',doubloon:'🪙',watch:'⌚',clothing:'👕',easteregg:'🥚',package:'📦',meteorite:'☄️',treasure:'💎',bottle:'🍾',bookswap:'📖',mural:'🎨',streetart:'🖌️',vehicle:'🚗',safehouse:'🏠',shop:'🛍️',food:'☕',hotel:'🛏️',transport:'🚉',civic:'🏛️',leisure:'🎡',nature:'🌴',building:'🏢'})[k]||'📍'}
 function initMap(){
  map=L.map('map',{renderer:L.canvas({padding:0.25}),crs:L.CRS.Simple,minZoom:-2,maxZoom:7,zoomControl:true,attributionControl:false,preferCanvas:true,fadeAnimation:false,zoomAnimation:false,markerZoomAnimation:false,updateWhenIdle:true,zoomSnap:0.5});
- L.tileLayer(BASE+'/tiles/day/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,keepBuffer:6,updateWhenIdle:true,updateWhenZooming:false,updateInterval:200,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map);
+ L.tileLayer(BASE+'/tiles/day/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,keepBuffer:4,updateWhenIdle:false,updateWhenZooming:true,updateInterval:80,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map);
  markerLayer=typeof L.markerClusterGroup==='function'?L.markerClusterGroup({maxClusterRadius:42,chunkedLoading:true,chunkInterval:80,chunkDelay:20,spiderfyOnMaxZoom:true,showCoverageOnHover:false,disableClusteringAtZoom:5}):L.layerGroup();
  markerLayer.addTo(map);
  map.fitBounds([[0,0],[-1024,1024]]);
@@ -769,12 +769,15 @@ function renderMarkers(){
   if(markerCache.has(x.key))continue;
   let marker;
   if(typeof L.markerClusterGroup==='function'&&markerLayer.addLayers){
-   marker=L.marker([-Number(x.y),Number(x.x)],{icon:markerIcon(x),title:String(x.name||kindName(x.kind)),alt:String(x.name||kindName(x.kind)),keyboard:true});
-   marker.on('click',()=>{popup(x);requestAnimationFrame(()=>{$('#detail').classList.add('open');$('#detail').style.setProperty('display','grid','important')})});
+   marker=L.marker([-Number(x.y),Number(x.x)],{icon:markerIcon(x),title:String(x.name||kindName(x.kind)),alt:String(x.name||kindName(x.kind)),keyboard:true,interactive:true,bubblingMouseEvents:false});
+   const selectThisItem=()=>{try{popup(x);$('#detail').classList.add('open');}catch(error){console.error('Map marker selection failed:',error);$('#detailType').textContent=kindName(x.kind)+' · '+(x.type||'مورد نقشه');$('#detailName').textContent=x.name||'آیتم بدون نام';$('#detailArea').textContent='محدوده: '+(x.area||'ثبت نشده');$('#detailDesc').textContent=x.desc||x.description||'توضیحی برای این مورد ثبت نشده است.';$('#detail').classList.add('open');}};
+   marker.on('click',selectThisItem);
+   marker.on('add',()=>{const el=marker.getElement();if(el&&!el.dataset.emixSelectBound){el.dataset.emixSelectBound='1';el.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();selectThisItem()},true);el.addEventListener('touchend',event=>{event.preventDefault();event.stopPropagation();selectThisItem()},{passive:false,capture:true});}});
   }else{
    const color=COLORS[x.kind]||'#e9edf7';
    marker=L.circleMarker([-Number(x.y),Number(x.x)],{renderer:map.options.renderer||L.canvas({padding:0.25}),radius:window.innerWidth<760?5:6,color:'#fff',weight:1.2,opacity:.95,fillColor:color,fillOpacity:.95,interactive:true});
-   marker.on('click',e=>{L.DomEvent.stop(e);popup(x);requestAnimationFrame(()=>{$('#detail').classList.add('open');$('#detail').style.setProperty('display','grid','important')})});
+   const selectThisItem=()=>{try{popup(x);$('#detail').classList.add('open');}catch(error){console.error('Map marker selection failed:',error);$('#detailType').textContent=kindName(x.kind)+' · '+(x.type||'مورد نقشه');$('#detailName').textContent=x.name||'آیتم بدون نام';$('#detailArea').textContent='محدوده: '+(x.area||'ثبت نشده');$('#detailDesc').textContent=x.desc||x.description||'توضیحی برای این مورد ثبت نشده است.';$('#detail').classList.add('open');}};
+   marker.on('click',e=>{L.DomEvent.stop(e);selectThisItem()});
   }
   markerCache.set(x.key,marker);added.push(marker);
  }
