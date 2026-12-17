@@ -348,20 +348,49 @@ html,body{width:100%;max-width:100%;min-width:0;overflow-x:clip}body{min-width:0
 
 </div>
 <script src="./supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-(()=>{const cfg=window.EMIX_SUPABASE_CONFIG,link=document.getElementById('accountLink'),logout=document.getElementById('homeLogout'),params=new URLSearchParams(location.search);
-const authLinks=[...document.querySelectorAll('[data-auth-only]')],adminLinks=[...document.querySelectorAll('[data-admin-only]')];
-const applySession=async session=>{const logged=!!session?.user;authLinks.forEach(el=>el.hidden=!logged);adminLinks.forEach(el=>el.hidden=true);logout.style.display=logged?'inline-flex':'none';
-if(!logged){link.textContent='👤 ورود / ثبت‌نام';link.href='./auth.html';return;}
-link.textContent='👤 پنل کاربری';link.href='./profile.html';
-try{const {data,error}=await db.from('profiles').select('role').eq('id',session.user.id).maybeSingle();if(!error&&data?.role==='admin')adminLinks.forEach(el=>el.hidden=false);}catch{}
-
-};
-if(!cfg?.url||!cfg?.anonKey||!window.supabase?.createClient){link.textContent='👤 ورود / ثبت‌نام';link.href='./auth.html';return;}
-const db=window.supabase.createClient(cfg.url,cfg.anonKey);
-db.auth.getSession().then(({data,error})=>{if(error)throw error;return applySession(data?.session||null)}).catch(()=>{authLinks.forEach(el=>el.hidden=true);adminLinks.forEach(el=>el.hidden=true);logout.style.display='none';link.textContent='👤 ورود / ثبت‌نام';link.href='./auth.html';});
-db.auth.onAuthStateChange((_event,session)=>{void applySession(session);});
-logout.addEventListener('click',async()=>{await db.auth.signOut();location.reload()});
-})();</script>
+(()=>{
+ const cfg=window.EMIX_SUPABASE_CONFIG;
+ const link=document.getElementById('accountLink');
+ const logout=document.getElementById('homeLogout');
+ const authLinks=[...document.querySelectorAll('[data-auth-only]')];
+ const adminLinks=[...document.querySelectorAll('[data-admin-only]')];
+ let db=null;
+ const setLink=(text,href)=>{if(link){link.textContent=text;link.href=href}};
+ const applySession=async session=>{
+  const logged=!!session?.user;
+  authLinks.forEach(el=>{if(el)el.hidden=!logged});
+  adminLinks.forEach(el=>{if(el)el.hidden=true});
+  if(logout)logout.style.display=logged?'inline-flex':'none';
+  if(!logged){setLink('👤 ورود / ثبت‌نام','./auth.html');return}
+  setLink('👤 پنل کاربری','./profile.html');
+  if(!db)return;
+  try{
+   const {data,error}=await db.from('profiles').select('role').eq('id',session.user.id).maybeSingle();
+   if(!error&&data?.role==='admin')adminLinks.forEach(el=>{if(el)el.hidden=false});
+  }catch(error){console.warn('EmiX.VI profile role lookup:',error)}
+ };
+ if(!cfg?.url||!cfg?.anonKey||!window.supabase?.createClient){
+  setLink('👤 ورود / ثبت‌نام','./auth.html');
+  if(logout)logout.style.display='none';
+  return;
+ }
+ db=window.supabase.createClient(cfg.url,cfg.anonKey);
+ db.auth.getSession()
+  .then(({data,error})=>{if(error)throw error;return applySession(data?.session||null)})
+  .catch(error=>{
+   console.warn('EmiX.VI session check:',error);
+   authLinks.forEach(el=>{if(el)el.hidden=true});
+   adminLinks.forEach(el=>{if(el)el.hidden=true});
+   if(logout)logout.style.display='none';
+   setLink('👤 ورود / ثبت‌نام','./auth.html');
+  });
+ db.auth.onAuthStateChange((_event,session)=>{void applySession(session)});
+ if(logout)logout.addEventListener('click',async()=>{
+  try{await db.auth.signOut();location.reload()}
+  catch(error){console.error('EmiX.VI sign out:',error)}
+ });
+})();
+</script>
 <script id="emix-announcements-loader">
 (()=>{const root=document.getElementById('announcementsList');if(!root)return;
 const fallback='اطلاعیه‌ها فعلاً بارگذاری نشدند. اتصال اینترنت را بررسی کنید و صفحه را دوباره بارگذاری کنید.';
@@ -386,7 +415,8 @@ void load();
  const menu=document.querySelector('.emix-topbar .menu');
  if(!menu)return;
  const panel=menu.querySelector('.menu-pop');
- if(!panel)return;
+ const summary=menu.querySelector('summary');
+ if(!panel||!summary)return;
  const backdrop=document.createElement('div');
  backdrop.className='emix-menu-backdrop';backdrop.hidden=true;
  menu.insertBefore(backdrop,panel);
@@ -397,9 +427,7 @@ void load();
  const shut=()=>{menu.removeAttribute('open');backdrop.hidden=true};
  close.addEventListener('click',shut);
  backdrop.addEventListener('click',shut);
- menu.querySelector('summary').addEventListener('click',()=>{
-   requestAnimationFrame(()=>{backdrop.hidden=!menu.open});
- });
+ summary.addEventListener('click',()=>{requestAnimationFrame(()=>{backdrop.hidden=!menu.open})});
  panel.querySelectorAll('a').forEach(a=>a.addEventListener('click',shut));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open)shut()});
 })();
