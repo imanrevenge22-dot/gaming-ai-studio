@@ -687,6 +687,8 @@ function initMap(){
  map.setMaxBounds([[100,-100],[-1124,1124]]);
  map.on('zoomend moveend',scheduleMarkerRender);
  window.addEventListener('resize',()=>{map.invalidateSize({pan:false});scheduleMarkerRender()},{passive:true});
+ const mapBox=document.querySelector('.map-canvas');
+ if(window.ResizeObserver&&mapBox){const mapResizeObserver=new ResizeObserver(()=>{map.invalidateSize({pan:false});scheduleMarkerRender()});mapResizeObserver.observe(mapBox);}
 }
 function normalizeSearchText(value){
  return String(value??'').normalize('NFKC').toLocaleLowerCase('fa')
@@ -860,7 +862,7 @@ if(vehicleId||vehicleName){
   render();
  };
  requestAnimationFrame(()=>requestAnimationFrame(fitInitialView));
- setTimeout(()=>{map.invalidateSize({pan:false});map.fitBounds([[0,0],[-1024,1024]],{animate:false});scheduleMarkerRender()},350);
+ setTimeout(()=>{map.invalidateSize({pan:false});scheduleMarkerRender()},350);
 }}catch(e){
  console.error('EmiX.VI map failed:',e);
  const loading=$('#loading');
