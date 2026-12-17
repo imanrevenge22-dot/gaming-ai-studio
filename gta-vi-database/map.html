@@ -414,7 +414,7 @@ function popup(x){
  $('#detailDesc').textContent=x.desc||'برای این آیتم توضیحات بیشتری در دیتابیس ثبت نشده است.';
  $('#markFound').textContent=found.has(x.key)?'↶ لغو پیدا‌شده':'✓ پیدا کردم';
  $('#markFav').textContent=favs.has(x.key)?'★ حذف از علاقه‌مندی':'☆ علاقه‌مندی';
- const image=x.image_url||x.image||x.thumbnail||vehicleImageFor(x)||(x.id?BASE+'/screenshots/'+encodeURIComponent(x.id)+'.webp':'');
+ const image=x.image_url||x.image||x.thumbnail||vehicleImageFor(x)||'';
  const img=$('#detailImage'),fallback=$('#detailImageFallback');
  const showFallback=()=>{img.hidden=true;img.removeAttribute('src');fallback.style.display='flex';$('#detailFallbackGlyph').innerHTML='<svg viewBox="0 0 32 32" width="48" height="48" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+markerGlyph(x)+'</svg>'};
  img.onerror=showFallback;img.onload=()=>{if(img.naturalWidth>0){img.hidden=false;fallback.style.display='none'}else showFallback()};
