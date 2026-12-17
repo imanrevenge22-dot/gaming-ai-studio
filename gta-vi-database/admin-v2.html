@@ -78,6 +78,9 @@ body{background:radial-gradient(ellipse at 82% -10%,#77304b35,transparent 36%),r
 .announcement-admin-item{display:flex;justify-content:space-between;gap:14px;align-items:start}
 .announcement-admin-item .item-main{min-width:0;flex:1}
 @media(max-width:600px){.announcement-form .form-row{grid-template-columns:1fr}.announcement-admin-item{display:block}}
+
+.announcement-image-preview{display:block;width:min(100%,360px);max-height:220px;object-fit:cover;border-radius:12px;border:1px solid #ffffff20;margin-top:10px}.announcement-image{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:11px;margin:0 0 12px}.announcement-admin-item .thumb{width:96px;height:76px;object-fit:cover;flex:none}
+@media(max-width:600px){.announcement-image-preview{width:100%}.announcement-admin-item{display:flex;flex-direction:column}.announcement-admin-item .thumb{width:100%;height:auto;max-height:180px}}
 </style></head>
 <body>
 <div id="loginView" class="login hidden">
@@ -157,7 +160,9 @@ body{background:radial-gradient(ellipse at 82% -10%,#77304b35,transparent 36%),r
 <div><label class="muted" for="announcementTitle">عنوان اطلاعیه</label><input class="field" id="announcementTitle" maxlength="120" minlength="3" placeholder="مثلاً انتشار نسخه جدید EmiX.VI" required></div>
 <div class="form-row"><div><label class="muted" for="announcementCategory">دسته‌بندی</label><select class="field" id="announcementCategory"><option value="update">آپدیت برنامه / سایت</option><option value="news">خبر</option><option value="maintenance">تعمیر و نگهداری</option><option value="event">رویداد</option></select></div><div class="announcement-check" style="align-self:end;padding:10px"><input type="checkbox" id="announcementPinned"><label for="announcementPinned">نمایش به‌عنوان اطلاعیه مهم</label></div></div>
 <div><label class="muted" for="announcementBody">متن خبر</label><textarea class="field" id="announcementBody" maxlength="3000" minlength="3" placeholder="متن اطلاعیه را اینجا بنویس…" required></textarea></div>
-<div class="form-row"><label class="announcement-check"><input type="checkbox" id="announcementPublish" checked><span>همین الان منتشر شود</span></label><div class="toolbar"><button class="btn primary" id="saveAnnouncement" type="submit">انتشار اطلاعیه</button><button class="btn" id="cancelAnnouncementEdit" type="button">پاک‌کردن فرم</button></div></div>
+<div><label class="muted" for="announcementImage">عکس اطلاعیه (JPG / PNG / WebP / GIF · حداکثر ۵ مگابایت)</label><input class="field" id="announcementImage" type="file" accept="image/jpeg,image/png,image/webp,image/gif"><img id="announcementImagePreview" class="announcement-image-preview hidden" alt="پیش‌نمایش عکس اطلاعیه"></div>
+<div class="form-row"><div><label class="muted" for="announcementSchedule">زمان شروع انتشار (اختیاری)</label><input class="field" id="announcementSchedule" type="datetime-local"></div><div><label class="muted" for="announcementExpiry">زمان پایان نمایش (اختیاری)</label><input class="field" id="announcementExpiry" type="datetime-local"></div></div>
+<div class="form-row"><label class="announcement-check"><input type="checkbox" id="announcementPublish" checked><span>فعال باشد (انتشار طبق زمان‌بندی)</span></label><div class="toolbar"><button class="btn primary" id="saveAnnouncement" type="submit">ذخیره و انتشار</button><button class="btn" id="cancelAnnouncementEdit" type="button">پاک‌کردن فرم</button></div></div>
 <div class="muted" id="announcementEditHint">اطلاعیه‌های منتشرشده بالای صفحه اصلی نمایش داده می‌شوند.</div>
 </form></div>
 <div class="section-head"><h2>اطلاعیه‌های ثبت‌شده</h2><span class="muted">ویرایش، انتشار یا حذف</span></div>
@@ -174,6 +179,7 @@ const loginView=$('#loginView'),app=$('#app');
 let db=null,adminUser=null,lastUsers=[],lastReports=[],lastSubmissions=[],lastComments=[];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const date=v=>v?new Date(v).toLocaleString('fa-IR'):'—';
+const toLocalDateTime=v=>{if(!v)return '';const d=new Date(v);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)};
 const showError=(el,msg)=>{el.textContent=msg;el.classList.remove('hidden')};
 const clearError=el=>{el.textContent='';el.classList.add('hidden')};
 const explain=e=>e?.message||e?.details||'خطای نامشخص';
@@ -281,19 +287,22 @@ async function loadReports(){
 
 async function loadAnnouncements(){
  const root=$('#announcementAdminList');root.innerHTML='<div class="empty">در حال دریافت اطلاعیه‌ها…</div>';
- const {data,error}=await db.from('site_announcements').select('id,title,body,category,is_published,is_pinned,published_at,created_at,updated_at').order('created_at',{ascending:false}).limit(100);
+ const {data,error}=await db.from('site_announcements').select('id,title,body,category,is_published,is_pinned,published_at,created_at,updated_at,image_url,scheduled_at,expires_at').order('created_at',{ascending:false}).limit(100);
  if(error){root.innerHTML='<div class="empty">دریافت اطلاعیه‌ها ناموفق بود.<br>'+esc(explain(error))+'</div>';return;}
  lastAnnouncements=data||[];
  if(!lastAnnouncements.length){root.innerHTML='<div class="empty">هنوز اطلاعیه‌ای ثبت نشده.</div>';return;}
  const cats={update:'آپدیت',news:'خبر',maintenance:'تعمیر و نگهداری',event:'رویداد'};
- root.innerHTML=lastAnnouncements.map(x=>'<article class="item announcement-admin-item" data-announcement="'+esc(x.id)+'"><div class="thumb" style="display:grid;place-items:center;font-size:24px">📢</div><div class="item-main"><div class="meta">'+esc(cats[x.category]||x.category)+' · '+esc(date(x.created_at))+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p><span class="tag '+(x.is_published?'green':'orange')+'">'+(x.is_published?'منتشرشده':'پیش‌نویس')+'</span>'+(x.is_pinned?' <span class="tag red">مهم</span>':'')+'<div class="actions"><button class="btn" data-edit-announcement>ویرایش</button><button class="btn '+(x.is_published?'':'good')+'" data-toggle-announcement>'+(x.is_published?'برداشتن از انتشار':'انتشار')+'</button><button class="btn danger" data-delete-announcement>حذف</button></div></div></article>').join('');
+ const now=Date.now();
+ root.innerHTML=lastAnnouncements.map(x=>{const scheduled=x.scheduled_at&&new Date(x.scheduled_at).getTime()>now,expired=x.expires_at&&new Date(x.expires_at).getTime()<=now;const state=!x.is_published?'پیش‌نویس':expired?'پایان‌یافته':scheduled?'زمان‌بندی‌شده':'منتشرشده';const cls=!x.is_published||expired?'orange':'green';return '<article class="item announcement-admin-item" data-announcement="'+esc(x.id)+'">'+(x.image_url?'<img class="thumb" src="'+esc(x.image_url)+'" alt="">':'<div class="thumb" style="display:grid;place-items:center;font-size:24px">📢</div>')+'<div class="item-main"><div class="meta">'+esc(cats[x.category]||x.category)+' · '+esc(date(x.created_at))+'</div><h3>'+esc(x.title)+'</h3><p>'+esc(x.body)+'</p><span class="tag '+cls+'">'+state+'</span>'+(x.is_pinned?' <span class="tag red">مهم</span>':'')+(x.scheduled_at?'<p class="meta">شروع: '+esc(date(x.scheduled_at))+'</p>':'')+(x.expires_at?'<p class="meta">پایان: '+esc(date(x.expires_at))+'</p>':'')+'<div class="actions"><button class="btn" data-edit-announcement>ویرایش</button><button class="btn '+(x.is_published?'':'good')+'" data-toggle-announcement>'+(x.is_published?'برداشتن از انتشار':'فعال‌سازی')+'</button><button class="btn danger" data-delete-announcement>حذف</button></div></div></article>';}).join('');
  root.querySelectorAll('[data-edit-announcement]').forEach(btn=>btn.addEventListener('click',()=>{
   const x=lastAnnouncements.find(v=>v.id===btn.closest('[data-announcement]').dataset.announcement);if(!x)return;
-  editingAnnouncement=x.id;$('#announcementTitle').value=x.title;$('#announcementBody').value=x.body;$('#announcementCategory').value=x.category;$('#announcementPinned').checked=x.is_pinned;$('#announcementPublish').checked=x.is_published;$('#saveAnnouncement').textContent='ذخیره تغییرات';$('#announcementEditHint').textContent='در حال ویرایش: '+x.title;$('#announcementTitle').focus();window.scrollTo({top:0,behavior:'smooth'});
+  editingAnnouncement=x.id;$('#announcementTitle').value=x.title;$('#announcementBody').value=x.body;$('#announcementCategory').value=x.category;$('#announcementPinned').checked=x.is_pinned;$('#announcementPublish').checked=x.is_published;$('#announcementSchedule').value=toLocalDateTime(x.scheduled_at);$('#announcementExpiry').value=toLocalDateTime(x.expires_at);
+  $('#announcementImage').value='';const preview=$('#announcementImagePreview');if(x.image_url){preview.src=x.image_url;preview.classList.remove('hidden')}else{preview.removeAttribute('src');preview.classList.add('hidden')}
+  $('#saveAnnouncement').textContent='ذخیره تغییرات';$('#announcementEditHint').textContent='در حال ویرایش: '+x.title;$('#announcementTitle').focus();window.scrollTo({top:0,behavior:'smooth'});
  }));
  root.querySelectorAll('[data-toggle-announcement]').forEach(btn=>btn.addEventListener('click',async()=>{
   const x=lastAnnouncements.find(v=>v.id===btn.closest('[data-announcement]').dataset.announcement);if(!x)return;btn.disabled=true;
-  const next=!x.is_published,{error}=await db.from('site_announcements').update({is_published:next,published_at:next?(x.published_at||new Date().toISOString()):null,updated_at:new Date().toISOString()}).eq('id',x.id);
+  const next=!x.is_published,{error}=await db.from('site_announcements').update({is_published:next,published_at:next?(x.published_at||x.scheduled_at||new Date().toISOString()):null,updated_at:new Date().toISOString()}).eq('id',x.id);
   if(error){alert('تغییر وضعیت انجام نشد: '+explain(error));btn.disabled=false;return;}await loadAnnouncements();
  }));
  root.querySelectorAll('[data-delete-announcement]').forEach(btn=>btn.addEventListener('click',async()=>{
@@ -302,7 +311,7 @@ async function loadAnnouncements(){
  }));
 }
 let editingAnnouncement=null,lastAnnouncements=[];
-function resetAnnouncementForm(){editingAnnouncement=null;$('#announcementForm').reset();$('#announcementPublish').checked=true;$('#saveAnnouncement').textContent='انتشار اطلاعیه';$('#announcementEditHint').textContent='اطلاعیه‌های منتشرشده بالای صفحه اصلی نمایش داده می‌شوند.';}
+function resetAnnouncementForm(){editingAnnouncement=null;$('#announcementForm').reset();$('#announcementPublish').checked=true;$('#announcementImagePreview').removeAttribute('src');$('#announcementImagePreview').classList.add('hidden');$('#saveAnnouncement').textContent='ذخیره و انتشار';$('#announcementEditHint').textContent='اطلاعیه‌های منتشرشده بالای صفحه اصلی نمایش داده می‌شوند.';}
 
 function csvExport(rows,filename){
  if(!rows?.length){alert('داده‌ای برای خروجی وجود ندارد.');return;}
@@ -372,17 +381,38 @@ async function loadSecurity(){
  ].map(x=>'<div class="kpi"><span class="muted">'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>').join('');
 }
 
+$('#announcementImage').addEventListener('change',()=>{
+ const file=$('#announcementImage').files[0],preview=$('#announcementImagePreview');
+ if(!file){preview.removeAttribute('src');preview.classList.add('hidden');return;}
+ if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024){alert('فقط عکس JPG، PNG، WebP یا GIF تا حجم ۵ مگابایت مجاز است.');$('#announcementImage').value='';preview.removeAttribute('src');preview.classList.add('hidden');return;}
+ preview.src=URL.createObjectURL(file);preview.classList.remove('hidden');
+});
 $('#announcementForm').addEventListener('submit',async e=>{
  e.preventDefault();const title=$('#announcementTitle').value.trim(),body=$('#announcementBody').value.trim(),category=$('#announcementCategory').value,publish=$('#announcementPublish').checked;
+ const scheduledValue=$('#announcementSchedule').value,expiryValue=$('#announcementExpiry').value;
+ const scheduledAt=scheduledValue?new Date(scheduledValue).toISOString():null,expiresAt=expiryValue?new Date(expiryValue).toISOString():null;
  if(title.length<3||body.length<3){alert('عنوان و متن باید حداقل ۳ کاراکتر باشند.');return;}
+ if(expiresAt&&new Date(expiresAt).getTime()<=(scheduledAt?new Date(scheduledAt).getTime():Date.now())){alert('زمان پایان باید بعد از زمان شروع انتشار باشد.');return;}
  const btn=$('#saveAnnouncement');btn.disabled=true;
- const payload={title,body,category,is_published:publish,is_pinned:$('#announcementPinned').checked,published_at:publish?new Date().toISOString():null,updated_at:new Date().toISOString()};
- let result;
- if(editingAnnouncement){const {error}=await db.from('site_announcements').update(payload).eq('id',editingAnnouncement);result={error};}
- else{const {error}=await db.from('site_announcements').insert(payload);result={error};}
- btn.disabled=false;
- if(result.error){alert('ذخیره اطلاعیه ناموفق بود: '+explain(result.error));return;}
- resetAnnouncementForm();await loadAnnouncements();alert(publish?'اطلاعیه منتشر شد و در صفحه اصلی نمایش داده می‌شود.':'پیش‌نویس ذخیره شد.');
+ try{
+  const current=editingAnnouncement?lastAnnouncements.find(x=>x.id===editingAnnouncement):null;
+  let imageUrl=current?.image_url||null;const file=$('#announcementImage').files[0];
+  if(file){
+   if(!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type)||file.size>5*1024*1024)throw new Error('فایل عکس معتبر نیست یا حجم آن بیشتر از ۵ مگابایت است.');
+   const ext=({ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/gif':'gif'})[file.type];
+   const path=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+   const {data:uploaded,error:uploadError}=await db.storage.from('site-announcements').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+   if(uploadError)throw uploadError;
+   imageUrl=db.storage.from('site-announcements').getPublicUrl(uploaded.path).data.publicUrl;
+  }
+  const payload={title,body,category,image_url:imageUrl,scheduled_at:scheduledAt,expires_at:expiresAt,is_published:publish,is_pinned:$('#announcementPinned').checked,published_at:publish?(scheduledAt||new Date().toISOString()):null,updated_at:new Date().toISOString()};
+  let error;
+  if(editingAnnouncement){({error}=await db.from('site_announcements').update(payload).eq('id',editingAnnouncement));}
+  else{({error}=await db.from('site_announcements').insert(payload));}
+  if(error)throw error;
+  resetAnnouncementForm();await loadAnnouncements();alert(publish?'اطلاعیه ذخیره شد؛ طبق زمان‌بندی نمایش داده می‌شود.':'پیش‌نویس ذخیره شد.');
+ }catch(err){alert('ذخیره اطلاعیه ناموفق بود: '+explain(err));}
+ finally{btn.disabled=false;}
 });
 $('#cancelAnnouncementEdit').addEventListener('click',resetAnnouncementForm);
 $('#reloadAnnouncements').addEventListener('click',loadAnnouncements);
