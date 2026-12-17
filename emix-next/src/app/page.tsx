@@ -11,7 +11,6 @@ const categories = [
   { icon: CarFront, title: "خودروها", detail: "ماشین‌های دنیای وایس سیتی", count: "120+" },
   { icon: Bike, title: "موتورها", detail: "از موتورهای شهری تا اسپرت", count: "45+" },
   { icon: Compass, title: "نقشه بازی", detail: "مکان‌ها و نقاط مهم", count: "نقشه تعاملی" },
-  { icon: Users, title: "گالری کاربران", detail: "تصاویر و اشتراک‌گذاری جامعه", count: "Community" }
 ];
 
 export default function HomePage() {
@@ -37,9 +36,7 @@ export default function HomePage() {
           <nav className="hidden items-center gap-7 text-sm text-white/65 lg:flex">
             <a className="transition hover:text-white" href="#explore">کاوش</a>
             <a className="transition hover:text-white" href="#map">نقشه</a>
-            <a className="transition hover:text-white" href="#community">جامعه</a>
           </nav>
-          <a href="/auth" className="hidden rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-black transition hover:bg-gold sm:inline-flex">ورود / ثبت‌نام</a>
           <button onClick={() => setDrawer(true)} aria-label="باز کردن منو" className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.04] transition hover:border-accent/50 hover:bg-accent/10"><Menu size={21}/></button>
         </div>
       </header>
