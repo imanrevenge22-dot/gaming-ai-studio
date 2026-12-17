@@ -30,6 +30,7 @@
  };
  if(loginTab)loginTab.addEventListener('click',showLogin);
  if(signupTab)signupTab.addEventListener('click',showSignup);
+ if(location.hash==='#signup')showSignup();
  if(signupForm)signupForm.addEventListener('submit',async e=>{
   e.preventDefault();if(!ready())return;
   const username=byId('username'),emailEl=byId('email'),passwordEl=byId('password');
