@@ -462,7 +462,7 @@ main>aside{display:none!important}
   <div class="map-legend">برای دیدن جزئیات روی نشانگر بزن. اطلاعات انتخاب‌شده پایین نقشه نمایش داده می‌شود.</div>
   <div class="loading" id="loading"><div><div class="spinner"></div><b>در حال بارگذاری نقشه و دیتابیس…</b><p class="sub">بار اول ممکن است چند لحظه طول بکشد.</p></div></div>
  </div>
- <div class="map-tools" dir="rtl"><div class="global-search" id="globalSearch"><div class="searchbox"><input id="search" placeholder="جست‌وجوی مکان، خودرو یا آیتم..."></div><div class="results-head" id="resultsHead"><span>نتایج جست‌وجو</span><b id="resultCount">—</b></div><div class="results" id="results"></div></div><a class="btn gallery-link" href="./vehicles.html">گالری خودروها</a><button class="btn" id="home">نمای کلی</button><button id="style" class="active">نقشه رنگی</button><button id="fit">نمایش کل نقشه</button><button id="clearPins">پاک‌کردن نشانگر انتخابی</button></div>
+ <div class="map-tools" dir="rtl"><div class="global-search" id="globalSearch"><div class="searchbox"><input id="search" placeholder="جست‌وجوی مکان، خودرو یا آیتم..."></div></div><a class="btn gallery-link" href="./vehicles.html">گالری خودروها</a><button class="btn" id="home">نمای کلی</button><button id="style" class="active">نقشه رنگی</button><button id="fit">نمایش کل نقشه</button><button id="clearPins">پاک‌کردن نشانگر انتخابی</button></div>
  <section class="detail" id="detail" aria-live="polite">
   <div class="detail-photo"><img id="detailImage" alt="تصویر آیتم انتخاب‌شده" hidden><div id="detailImageFallback"><span id="detailFallbackGlyph">📍</span><small>تصویر تأییدشده برای این مورد هنوز اضافه نشده</small></div></div>
   <div class="detail-content"><div class="detail-top"><div class="eyebrow" id="detailType">جزئیات آیتم انتخاب‌شده</div><button class="x" id="closeDetail" aria-label="بستن">×</button></div>
@@ -672,7 +672,7 @@ function renderMarkers(){
  if(added.length){if(markerLayer.addLayers)markerLayer.addLayers(added);else added.forEach(marker=>marker.addTo(markerLayer))}
  markers=renderItems.map(x=>markerCache.get(x.key)).filter(Boolean);
 }
-function render(){visible=filtered();scheduleMarkerRender();$('#globalSearch').classList.toggle('show-results',$('#search').value.trim().length>0);$('#resultCount').textContent=visible.length.toLocaleString()+' مورد';$('#results').innerHTML=visible.slice(0,100).map(x=>'<button class="result" data-result="'+esc(x.key)+'">'+esc(x.name)+'<small>'+esc(kindName(x.kind))+' · '+esc(x.area)+'</small></button>').join('')||'<div class="sub" style="padding:12px">موردی پیدا نشد.</div>';document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{const x=visible.find(a=>a.key===b.dataset.result);if(x&&map){$('#loading').classList.add('hide');map.invalidateSize({pan:false});map.setView([-Number(x.y),Number(x.x)],Math.max(map.getZoom(),2),{animate:true});popup(x)}});renderCategories()}
+function render(){visible=filtered();scheduleMarkerRender();renderCategories()}
 
 function save(){localStorage.setItem('vi-map-found',JSON.stringify([...found]));localStorage.setItem('vi-map-favs',JSON.stringify([...favs]));render()}
 
