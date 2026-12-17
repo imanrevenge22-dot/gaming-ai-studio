@@ -138,7 +138,7 @@ footer{border-color:#ffffff18;background:#0d0f11}
 <div class="modal" id="modal"><article class="dialog" id="dialog"></article></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let all=[],filtered=[],kind=new URLSearchParams(location.search).get('kind')||'all',page=1,selected=null;const perPage=24;if(!['all','car','moto','other'].includes(kind))kind='all';
+const requestedVehicleId=new URLSearchParams(location.search).get('vehicle');let all=[],filtered=[],kind=new URLSearchParams(location.search).get('kind')||'all',page=1,selected=null;const perPage=24;if(!['all','car','moto','other'].includes(kind))kind='all';
 function category(x){
  const s=[x.name,x.type,x.description].join(' ').toLowerCase();
  if(/motorcycle|motorbike|motorcycle|scooter|manchez|avarus|daemon|carbon rs|bati|faggio|sanchez|nagasaki|dirt.?bike|chopper|double t|enduro|fcr 1000|lectro|nightblade|zombie bobber|zombie chopper|cruiser|sovereign|scorcher/.test(s))return 'moto';
@@ -173,7 +173,7 @@ const VEHICLE_IMAGE_MATCHES=[
  ['electric bike','https://gta6journal.com/media/wiki/vehicles/electric-bike.webp'],
  ['electric scooter','https://gta6journal.com/media/wiki/vehicles/electric-scooter.webp'],
 ];
-function vehicleImageFor(x){const n=String(x.name||'').toLowerCase();const known=VEHICLE_IMAGE_MATCHES.find(([key])=>n.includes(key))?.[1];return known||(x.id?'https://gta6.fbritoferreira.com/screenshots/'+encodeURIComponent(x.id)+'.webp':'')}
+function vehicleImageFor(x){const raw=x.image_url||x.image||x.thumbnail||x.screenshot||'';if(raw){try{return /^https?:\/\//i.test(String(raw))?String(raw):new URL(String(raw),location.href).href}catch(_){}}const n=String(x.name||'').toLowerCase();const known=VEHICLE_IMAGE_MATCHES.find(([key])=>n.includes(key))?.[1];return known||(x.id?'https://gta6.fbritoferreira.com/screenshots/'+encodeURIComponent(x.id)+'.webp':'')}
 function vehicleArt(x,k){
  const src=vehicleImageFor(x);
  return '<div class="art">'+(src?'<img class="vehicle-photo" src="'+src+'" alt="'+esc(x.name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement(\'div\'),{className:\'vehicle-fallback\',innerHTML:\'<span>'+emoji(k)+'</span><small>تصویر مرجع در دسترس نیست</small>\'}))">':'<div class="vehicle-fallback"><span>'+emoji(k)+'</span><small>تصویر مرجع در دیتابیس موجود نیست</small></div>')+'<span class="tag">تصویر مرجع · جامعه طرفداران</span></div>';
@@ -211,6 +211,7 @@ async function load(){
   const blocked=/\b(weapon|weapons|gun|guns|ammo|ammunition|firearm|firearms|rifle|pistol|shotgun|grenade|bomb|explosive|fighter jets?|fighter aircraft|military|army|armored vehicle|tank|combat aircraft)\b/i;
   all=[...(data.locations||[]),...(data.places||[])].filter(x=>x.kind==='vehicle'&&!blocked.test([x.name,x.type,x.description,x.category,x.class].join(' '))).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   render();
+  if(requestedVehicleId){const target=all.find(x=>String(x.id)===requestedVehicleId);if(target){requestAnimationFrame(()=>{const card=document.querySelector('[data-id="'+CSS.escape(requestedVehicleId)+'"]');if(card)card.scrollIntoView({behavior:'smooth',block:'center'});openItem(target)})}}
  }catch(e){$('#grid').innerHTML='<div class="empty">دریافت دیتابیس ممکن نشد. اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کن.</div>';$('#count').textContent='خطا در بارگذاری';console.error(e)}
 }
 load();</script><script id="emix-image-loading-script">
