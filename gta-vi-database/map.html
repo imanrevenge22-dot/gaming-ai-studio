@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b14"><title>EmiX.VI — نقشه تعاملی GTA VI</title>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://gta6.fbritoferreira.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" media="print" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" onload="this.media='all'" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';this.onload=()=>this.media='all'">
 <link rel="stylesheet" media="print" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" onload="this.media='all'" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css';this.onload=()=>this.media='all'">
 <link rel="stylesheet" media="print" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css" onload="this.media='all'" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css';this.onload=()=>this.media='all'">
@@ -327,17 +327,17 @@ main{height:calc(100dvh - 58px)!important;min-height:0!important}
 
 <style id="emix-hide-below-map">
 /* Keep the selected-item card and old category sidebar hidden; show the search toolbar below the map. */
-#detail, #categories, .category-list { display:none !important; }
+#detail { display:none !important; }
 .map-tools { display:flex !important; }
-.map-area { grid-template-rows:minmax(0,1fr) auto auto auto !important; }
+.map-area { grid-template-rows:minmax(0,1fr) auto auto auto auto !important; }
 .map-tools { grid-row:2 !important; }
 .map-color-guide { grid-row:3; display:flex; flex-wrap:wrap; align-items:center; gap:7px 12px; padding:10px 13px; max-height:118px; overflow:auto; background:#0d1320; border-top:1px solid #ffffff16; border-bottom:1px solid #ffffff16; direction:rtl; }
 .map-color-guide .guide-title { flex:0 0 100%; color:#e8edf7; font:700 11px Vazirmatn,sans-serif; }
 .map-color-guide .guide-item { display:inline-flex; align-items:center; gap:6px; color:#c3cada; font:10px Vazirmatn,sans-serif; white-space:nowrap; }
 .map-color-guide .guide-dot { width:10px; height:10px; border-radius:50%; box-shadow:0 0 9px currentColor; }
-.detail { grid-row:4 !important; }
+.map-filters { grid-row:3 !important; }\n.detail { grid-row:5 !important; }
 @media(max-width:760px) {
- .map-area { grid-template-rows:minmax(150px,1fr) auto auto auto !important; }
+ .map-area { grid-template-rows:minmax(150px,1fr) auto auto auto auto !important; }
  .map-tools { display:flex !important; }
  .map-color-guide { max-height:90px; padding:8px; gap:6px 10px; }
  .map-color-guide .guide-item { font-size:9px; }
@@ -350,22 +350,22 @@ html,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden!import
 header{height:58px!important;min-height:58px!important}
 main{display:block!important;width:100%!important;height:calc(100dvh - 58px)!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
 main>aside{display:none!important}
-.map-area{display:grid!important;position:relative!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(180px,1fr) auto auto auto!important;overflow:hidden!important;background:#090d16!important}
+.map-area{display:grid!important;position:relative!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(180px,1fr) auto auto auto auto!important;overflow:hidden!important;background:#090d16!important}
 .map-canvas{display:block!important;position:relative!important;inset:auto!important;grid-row:1!important;width:100%!important;height:100%!important;min-width:0!important;min-height:180px!important;overflow:hidden!important}
 #map{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:180px!important;background:#101827!important;z-index:1!important}
 .map-tools{display:flex!important;position:relative!important;inset:auto!important;grid-row:2!important;width:100%!important;max-width:none!important;min-width:0!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;padding:9px 12px!important;margin:0!important;overflow:visible!important;background:#101522!important;z-index:20!important}
-.map-color-guide{display:flex!important;position:relative!important;grid-row:3!important;width:100%!important;max-height:100px!important;overflow:auto!important;padding:8px 12px!important;margin:0!important;background:#0d1320!important;z-index:5!important}
-.detail{grid-row:4!important;position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;height:auto!important;max-height:170px!important;min-height:0!important;overflow:auto!important}
+.map-filters{display:flex!important;position:relative!important;grid-row:3!important;flex-direction:column!important;gap:7px!important;width:100%!important;min-width:0!important;padding:8px 10px!important;background:#101522!important;overflow:hidden!important;z-index:10!important}\n.map-filters .tabs{display:flex!important;flex-wrap:wrap!important;gap:6px!important;overflow-x:auto!important;max-width:100%!important}\n.map-filters .controls{display:flex!important;flex-wrap:wrap!important;gap:6px!important}\n.map-filters .tabs .tab,.map-filters .controls button{flex:0 0 auto!important;min-height:32px!important;padding:5px 10px!important;font:10px Vazirmatn,sans-serif!important}\n#categories.category-list{display:flex!important;flex-wrap:wrap!important;gap:6px!important;max-height:116px!important;overflow:auto!important;padding:5px 0!important;min-width:0!important}\n#categories .category{flex:0 0 auto!important;min-width:max-content!important}\n.map-color-guide{display:flex!important;position:relative!important;grid-row:4!important;width:100%!important;max-height:100px!important;overflow:auto!important;padding:8px 12px!important;margin:0!important;background:#0d1320!important;z-index:5!important}
+.detail{grid-row:5!important;position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;height:auto!important;max-height:170px!important;min-height:0!important;overflow:auto!important}
 .detail.open{display:grid!important}
 .map-legend{display:none!important}
 @media(max-width:760px){
  header{height:52px!important;min-height:52px!important;padding:0 10px!important}
  main{height:calc(100dvh - 52px)!important}
- .map-area{grid-template-rows:minmax(180px,1fr) auto auto auto!important}
+ .map-area{grid-template-rows:minmax(150px,1fr) auto auto auto auto!important}
  .map-tools{gap:6px!important;padding:7px!important}
  .map-tools>button,.map-tools>.btn{min-height:32px!important;padding:5px 8px!important;font-size:9px!important}
  .global-search{display:block!important;flex:1 1 100%!important;min-width:0!important;max-width:none!important}
- .map-color-guide{max-height:82px!important;padding:7px!important;gap:5px 9px!important}
+ .map-filters{gap:5px!important;padding:6px!important}\n #categories.category-list{max-height:90px!important}\n .map-color-guide{max-height:82px!important;padding:7px!important;gap:5px 9px!important}
  .map-color-guide .guide-item{font-size:9px!important}
  .detail{max-height:145px!important;grid-template-columns:74px minmax(0,1fr)!important;gap:7px!important;padding:7px!important}
  .detail-photo{width:74px!important;height:90px!important}
@@ -521,9 +521,7 @@ main>aside{display:none!important}
 <main>
 <aside>
  <div class="panel-head" id="panelHead"><div class="eyebrow">VI DATABASE / INTERACTIVE MAP</div><h1>نقشه EmiX.VI</h1><div class="sub">نقشه تعاملی جامعه طرفداران با نشانگرهای قابل جست‌وجو. اطلاعات ممکن است تقریبی یا تأییدنشده باشند.</div></div>
- <div class="tabs" id="groups"><button class="tab active" data-group="all">همه</button><button class="tab" data-group="Vehicles">وسایل نقلیه</button><button class="tab" data-group="Collectibles">کلکسیون‌ها</button><button class="tab" data-group="Activities">فعالیت‌های امن</button><button class="tab" data-group="Places">مکان‌ها</button><button class="tab" data-group="Other">سایر</button></div>
- <div class="controls"><button id="foundToggle">مخفی‌کردن پیدا‌شده‌ها</button><button id="favToggle">★ علاقه‌مندی‌ها</button><button id="reset">پاک‌کردن فیلتر</button></div>
- <div class="category-list" id="categories"><div class="sub">در حال دریافت دسته‌ها…</div></div>
+
  
 </aside>
 <section class="map-area">
@@ -532,6 +530,11 @@ main>aside{display:none!important}
   <div class="loading" id="loading"><div><div class="spinner"></div><b>در حال بارگذاری نقشه و دیتابیس…</b><p class="sub">بار اول ممکن است چند لحظه طول بکشد.</p></div></div>
  </div>
  <div class="map-tools" dir="rtl"><div class="global-search" id="globalSearch"><div class="searchbox"><input id="search" placeholder="جست‌وجوی مکان، خودرو یا آیتم..."></div></div><a class="btn gallery-link" id="vehicleGalleryLink" href="./vehicles.html" target="_top">گالری خودروها</a><button class="btn" id="home">نمای کلی</button><button id="style" class="active">نقشه رنگی</button><button id="fit">نمایش کل نقشه</button><button id="clearPins">پاک‌کردن نشانگر انتخابی</button></div>
+ <section class="map-filters" aria-label="فیلترهای نقشه">
+  <div class="tabs" id="groups"><button class="tab active" data-group="all">همه</button><button class="tab" data-group="Vehicles">وسایل نقلیه</button><button class="tab" data-group="Collectibles">کلکسیون‌ها</button><button class="tab" data-group="Activities">فعالیت‌های امن</button><button class="tab" data-group="Places">مکان‌ها</button><button class="tab" data-group="Other">سایر</button></div>
+  <div class="controls"><button id="foundToggle">مخفی‌کردن پیدا‌شده‌ها</button><button id="favToggle">★ علاقه‌مندی‌ها</button><button id="reset">پاک‌کردن فیلتر</button></div>
+  <div class="category-list" id="categories"><div class="sub">در حال دریافت دسته‌ها…</div></div>
+ </section>
  <section class="detail" id="detail" aria-live="polite">
   <div class="detail-photo"><img id="detailImage" alt="تصویر آیتم انتخاب‌شده" hidden><div id="detailImageFallback"><span id="detailFallbackGlyph">📍</span><small>تصویر تأییدشده برای این مورد هنوز اضافه نشده</small></div></div>
   <div class="detail-content"><div class="detail-top"><div class="eyebrow" id="detailType">جزئیات آیتم انتخاب‌شده</div><button class="x" id="closeDetail" aria-label="بستن">×</button></div>
@@ -647,7 +650,7 @@ function groupFor(k){if(k==='vehicle')return 'Vehicles';if(['safehouse','shop','
 function iconFor(k){return ({card:'🃏',scoop:'🧰',waink:'📷',magazine:'📚',meditation:'🧘',underwater:'🐚',kenton:'🎯',playlist:'🎵',hoop:'🏀',arcade:'🕹️',loot:'🎁',doubloon:'🪙',watch:'⌚',clothing:'👕',easteregg:'🥚',package:'📦',meteorite:'☄️',treasure:'💎',bottle:'🍾',bookswap:'📖',mural:'🎨',streetart:'🖌️',vehicle:'🚗',safehouse:'🏠',shop:'🛍️',food:'☕',hotel:'🛏️',transport:'🚉',civic:'🏛️',leisure:'🎡',nature:'🌴',building:'🏢'})[k]||'📍'}
 function initMap(){
  map=L.map('map',{renderer:L.canvas({padding:0.25}),crs:L.CRS.Simple,minZoom:-2,maxZoom:7,zoomControl:true,attributionControl:false,preferCanvas:true,fadeAnimation:false,zoomAnimation:false,markerZoomAnimation:false,updateWhenIdle:true,zoomSnap:0.5});
- L.tileLayer(BASE+'/tiles/day/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,keepBuffer:2,updateWhenIdle:true,updateWhenZooming:false,updateInterval:160,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map);
+ L.tileLayer(BASE+'/tiles/day/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,keepBuffer:4,updateWhenIdle:false,updateWhenZooming:true,updateInterval:80,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map);
  markerLayer=typeof L.markerClusterGroup==='function'?L.markerClusterGroup({maxClusterRadius:42,chunkedLoading:true,chunkInterval:80,chunkDelay:20,spiderfyOnMaxZoom:true,showCoverageOnHover:false,disableClusteringAtZoom:5}):L.layerGroup();
  markerLayer.addTo(map);
  map.fitBounds([[0,0],[-1024,1024]]);
@@ -754,7 +757,7 @@ if(galleryLink)galleryLink.addEventListener('click',event=>{
 const initialQuery=new URLSearchParams(location.search).get('q');
 if(initialQuery){$('#search').value=initialQuery;}
 let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,130)});$('#foundToggle').onclick=()=>{hideFound=!hideFound;$('#foundToggle').classList.toggle('active',hideFound);$('#foundToggle').textContent=hideFound?'نمایش پیدا‌شده‌ها':'مخفی‌کردن پیدا‌شده‌ها';render()};$('#favToggle').onclick=()=>{onlyFav=!onlyFav;$('#favToggle').classList.toggle('active',onlyFav);render()};$('#reset').onclick=()=>{activeKind='all';activeGroup='all';onlyFav=false;hideFound=false;$('#search').value='';document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('active',b.dataset.group==='all'));$('#favToggle').classList.remove('active');$('#foundToggle').classList.remove('active');$('#foundToggle').textContent='مخفی‌کردن پیدا‌شده‌ها';render()};document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;activeKind='all';document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('active',x===b));render()});
-$('#markFound').onclick=()=>{if(!selected)return;found.has(selected.key)?found.delete(selected.key):found.add(selected.key);save();popup(selected)};$('#markFav').onclick=()=>{if(!selected)return;favs.has(selected.key)?favs.delete(selected.key):favs.add(selected.key);save();popup(selected)};$('#closeDetail').onclick=()=>{selected=null;$('#detailName').textContent='روی یکی از نشانگرهای نقشه بزن';$('#detailType').textContent='جزئیات آیتم انتخاب‌شده';$('#detailArea').textContent='نام مکان و اطلاعات آن اینجا نمایش داده می‌شود.';$('#detailDesc').textContent='برای هر مکان، جزئیات مربوط به همان نقطه در این بخش قرار می‌گیرد.';$('#detailImage').hidden=true;$('#detailImageFallback').style.display='flex'};$('#clearPins').onclick=()=>$('#closeDetail').click();$('#fit').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#home').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#style').onclick=()=>{const b=$('#style');const night=b.classList.toggle('active');b.textContent=night?'نقشه رنگی':'نقشه شب';map.eachLayer(l=>{if(l instanceof L.TileLayer)map.removeLayer(l)});L.tileLayer(BASE+'/tiles/'+(night?'day':'night')+'/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map)};
+$('#markFound').onclick=()=>{if(!selected)return;found.has(selected.key)?found.delete(selected.key):found.add(selected.key);save();popup(selected)};$('#markFav').onclick=()=>{if(!selected)return;favs.has(selected.key)?favs.delete(selected.key):favs.add(selected.key);save();popup(selected)};$('#closeDetail').onclick=()=>{selected=null;$('#detailName').textContent='روی یکی از نشانگرهای نقشه بزن';$('#detailType').textContent='جزئیات آیتم انتخاب‌شده';$('#detailArea').textContent='نام مکان و اطلاعات آن اینجا نمایش داده می‌شود.';$('#detailDesc').textContent='برای هر مکان، جزئیات مربوط به همان نقطه در این بخش قرار می‌گیرد.';$('#detailImage').hidden=true;$('#detailImageFallback').style.display='flex'};$('#clearPins').onclick=()=>$('#closeDetail').click();$('#fit').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#home').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#style').onclick=()=>{const b=$('#style');const night=b.classList.toggle('active');b.textContent=night?'نقشه رنگی':'نقشه شب';map.eachLayer(l=>{if(l instanceof L.TileLayer)map.removeLayer(l)});L.tileLayer(BASE+'/tiles/'+(night?'day':'night')+'/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,keepBuffer:4,updateWhenIdle:false,updateWhenZooming:true,updateInterval:80,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map)};
 async function loadMapScript(url,timeoutMs=6500){
  return new Promise((resolve,reject)=>{
   const el=document.createElement('script');let settled=false;
