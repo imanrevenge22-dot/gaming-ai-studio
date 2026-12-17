@@ -686,9 +686,14 @@ function initMap(){
  map.fitBounds([[0,0],[-1024,1024]]);
  map.setMaxBounds([[100,-100],[-1124,1124]]);
  map.on('zoomend moveend',scheduleMarkerRender);
- window.addEventListener('resize',()=>{map.invalidateSize({pan:false});scheduleMarkerRender()},{passive:true});
+ const refreshMapLayout=()=>{requestAnimationFrame(()=>{map.invalidateSize({pan:false});scheduleMarkerRender()})};
+ window.addEventListener('resize',refreshMapLayout,{passive:true});
+ window.addEventListener('orientationchange',()=>setTimeout(refreshMapLayout,180),{passive:true});
+ window.addEventListener('pageshow',refreshMapLayout,{passive:true});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshMapLayout()});
  const mapBox=document.querySelector('.map-canvas');
- if(window.ResizeObserver&&mapBox){const mapResizeObserver=new ResizeObserver(()=>{map.invalidateSize({pan:false});scheduleMarkerRender()});mapResizeObserver.observe(mapBox);}
+ if(window.ResizeObserver&&mapBox){const mapResizeObserver=new ResizeObserver(refreshMapLayout);mapResizeObserver.observe(mapBox);}
+ [120,350,800,1500].forEach(delay=>setTimeout(refreshMapLayout,delay));
 }
 function normalizeSearchText(value){
  return String(value??'').normalize('NFKC').toLocaleLowerCase('fa')
@@ -765,11 +770,11 @@ function renderMarkers(){
   let marker;
   if(typeof L.markerClusterGroup==='function'&&markerLayer.addLayers){
    marker=L.marker([-Number(x.y),Number(x.x)],{icon:markerIcon(x),title:String(x.name||kindName(x.kind)),alt:String(x.name||kindName(x.kind)),keyboard:true});
-   marker.on('click',()=>popup(x));
+   marker.on('click',()=>{popup(x);requestAnimationFrame(()=>{$('#detail').classList.add('open');$('#detail').style.setProperty('display','grid','important')})});
   }else{
    const color=COLORS[x.kind]||'#e9edf7';
    marker=L.circleMarker([-Number(x.y),Number(x.x)],{renderer:map.options.renderer||L.canvas({padding:0.25}),radius:window.innerWidth<760?5:6,color:'#fff',weight:1.2,opacity:.95,fillColor:color,fillOpacity:.95,interactive:true});
-   marker.on('click',e=>{L.DomEvent.stop(e);popup(x)});
+   marker.on('click',e=>{L.DomEvent.stop(e);popup(x);requestAnimationFrame(()=>{$('#detail').classList.add('open');$('#detail').style.setProperty('display','grid','important')})});
   }
   markerCache.set(x.key,marker);added.push(marker);
  }
@@ -955,6 +960,13 @@ new MutationObserver(records=>records.forEach(r=>{
   }
   .detail{position:absolute!important;inset:auto 8px 8px 8px!important;z-index:700!important}
 }
+
+/* Mobile Leaflet recovery: force clickable markers and stable full-size tiles */
+#map,.leaflet-container{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important}
+.leaflet-marker-icon.emix-marker,.emix-marker,.emix-marker *{pointer-events:auto!important;touch-action:manipulation}
+.leaflet-tile-container img{max-width:none!important;max-height:none!important}
+.detail.open{display:grid!important;visibility:visible!important;opacity:1!important}
+@media(max-width:760px){.map-canvas{min-height:390px!important}#map{contain:none!important}}
 </style>
 </body></html>
 
