@@ -13,9 +13,14 @@ on:
     paths:
       - "emix-next/**"
       - ".github/workflows/emix-next-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
+    name: Production build
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -28,6 +33,6 @@ jobs:
         with:
           node-version: 20
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
       - name: Build Next.js
         run: npm run build
