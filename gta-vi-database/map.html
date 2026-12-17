@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b14"><title>EmiX.VI — نقشه تعاملی GTA VI</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css'">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css'">
+<link rel="stylesheet" media="print" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" onload="this.media='all'" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';this.onload=()=>this.media='all'">
+<link rel="stylesheet" media="print" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" onload="this.media='all'" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css';this.onload=()=>this.media='all'">
+<link rel="stylesheet" media="print" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css" onload="this.media='all'" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css';this.onload=()=>this.media='all'">
 <style>
 :root{--bg:#090b14;--panel:#141827;--panel2:#1b2132;--line:#ffffff1c;--pink:#ff5eae;--cyan:#59e1df;--muted:#9ba2b4;--text:#f7f5fa}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Vazirmatn,DM Sans,sans-serif}
@@ -370,8 +370,7 @@ main{height:calc(100dvh - 58px)!important;min-height:0!important}
  </section>
 </section>
 </main>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';this.onerror=()=>{this.onerror=null;this.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'}"></script>
-<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js'"></script>
+
 <script>
 const BASE='https://gta6.fbritoferreira.com';
 const VEHICLE_IMAGE_MATCHES=[
@@ -579,8 +578,38 @@ const initialQuery=new URLSearchParams(location.search).get('q');
 if(initialQuery){$('#search').value=initialQuery;}
 let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,130)});$('#foundToggle').onclick=()=>{hideFound=!hideFound;$('#foundToggle').classList.toggle('active',hideFound);$('#foundToggle').textContent=hideFound?'نمایش پیدا‌شده‌ها':'مخفی‌کردن پیدا‌شده‌ها';render()};$('#favToggle').onclick=()=>{onlyFav=!onlyFav;$('#favToggle').classList.toggle('active',onlyFav);render()};$('#reset').onclick=()=>{activeKind='all';activeGroup='all';onlyFav=false;hideFound=false;$('#search').value='';document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('active',b.dataset.group==='all'));$('#favToggle').classList.remove('active');$('#foundToggle').classList.remove('active');$('#foundToggle').textContent='مخفی‌کردن پیدا‌شده‌ها';render()};document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;activeKind='all';document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('active',x===b));render()});
 $('#markFound').onclick=()=>{if(!selected)return;found.has(selected.key)?found.delete(selected.key):found.add(selected.key);save();popup(selected)};$('#markFav').onclick=()=>{if(!selected)return;favs.has(selected.key)?favs.delete(selected.key):favs.add(selected.key);save();popup(selected)};$('#closeDetail').onclick=()=>{selected=null;$('#detailName').textContent='روی یکی از نشانگرهای نقشه بزن';$('#detailType').textContent='جزئیات آیتم انتخاب‌شده';$('#detailArea').textContent='نام مکان و اطلاعات آن اینجا نمایش داده می‌شود.';$('#detailDesc').textContent='برای هر مکان، جزئیات مربوط به همان نقطه در این بخش قرار می‌گیرد.';$('#detailImage').hidden=true;$('#detailImageFallback').style.display='flex'};$('#clearPins').onclick=()=>$('#closeDetail').click();$('#fit').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#home').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#style').onclick=()=>{const b=$('#style');const night=b.classList.toggle('active');b.textContent=night?'نقشه رنگی':'نقشه شب';map.eachLayer(l=>{if(l instanceof L.TileLayer)map.removeLayer(l)});L.tileLayer(BASE+'/tiles/'+(night?'day':'night')+'/{z}/{z},{y},{x}.webp',{tileSize:256,maxNativeZoom:5,noWrap:true,attribution:'Open GTA 6 Map · CC BY 4.0'}).addTo(map)};
+async function loadMapScript(url,timeoutMs=6500){
+ return new Promise((resolve,reject)=>{
+  const el=document.createElement('script');let settled=false;
+  const timer=setTimeout(()=>{if(settled)return;settled=true;el.remove();reject(Error('Script timeout: '+url))},timeoutMs);
+  el.onload=()=>{if(settled)return;settled=true;clearTimeout(timer);resolve()};
+  el.onerror=()=>{if(settled)return;settled=true;clearTimeout(timer);el.remove();reject(Error('Script failed: '+url))};
+  el.src=url;el.async=true;document.head.appendChild(el);
+ });
+}
+async function ensureMapLibraries(){
+ if(!window.L){
+  const sources=[
+   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js',
+   'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
+   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
+  ];
+  let lastError;
+  for(const src of sources){try{await loadMapScript(src);if(window.L)break}catch(e){lastError=e}}
+  if(!window.L)throw lastError||Error('Leaflet library unavailable');
+ }
+ if(typeof L.markerClusterGroup!=='function'){
+  const sources=[
+   'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js',
+   'https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js',
+   'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js'
+  ];
+  for(const src of sources){try{await loadMapScript(src);if(typeof L.markerClusterGroup==='function')break}catch(e){console.warn(e)}}
+ }
+}
 async function load(){
  try{
+  await ensureMapLibraries();
   if(!window.L)throw Error('Leaflet library did not load');
   initMap();
   let data,localError;
