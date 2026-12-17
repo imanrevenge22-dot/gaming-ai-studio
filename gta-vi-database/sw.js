@@ -1,7 +1,9 @@
-/* EmiX.VI map cache: fast repeat visits without blocking first-time loading. */
+/* EmiX.VI map cache: persistent database, page and tile cache. */
 const CACHE_NAME = "emixvi-map-v1";
 const MAP_PATH = new URL("./map.html", self.registration.scope).pathname;
 const DATA_PATH = new URL("./safe-map-data.json", self.registration.scope).pathname;
+const TILE_PREFIX = new URL("./map-tiles/", self.registration.scope).pathname;
+
 self.addEventListener("install", event => event.waitUntil(self.skipWaiting()));
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
@@ -10,12 +12,13 @@ self.addEventListener("activate", event => {
     await self.clients.claim();
   })());
 });
+
 self.addEventListener("fetch", event => {
   const request = event.request;
   if (request.method !== "GET") return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
-  const TILE_PREFIX = new URL("./map-tiles/", self.registration.scope).pathname;
+
   if (url.pathname.startsWith(TILE_PREFIX)) {
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
@@ -37,36 +40,38 @@ self.addEventListener("fetch", event => {
   }
 
   if (url.pathname === DATA_PATH) {
+    const refresh = (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const response = await fetch(request);
+      if (response && response.ok) await cache.put(request, response.clone());
+      return response;
+    })().catch(() => null);
+    event.waitUntil(refresh.then(() => undefined));
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(request, { ignoreSearch: true });
-      const refresh = fetch(request).then(response => {
-        if (response && response.ok) cache.put(request, response.clone());
-        return response;
-      }).catch(() => null);
-      if (cached) {
-        event.waitUntil(refresh);
-        return cached;
-      }
-      const fresh = await refresh;
-      return fresh || new Response("Map database is temporarily unavailable.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8" } });
+      if (cached) return cached;
+      return (await refresh) || new Response("Map database is temporarily unavailable.", {
+        status: 503,
+        headers: { "Content-Type": "text/plain; charset=utf-8" }
+      });
     })());
     return;
   }
+
   if (url.pathname === MAP_PATH && request.mode === "navigate") {
+    const refresh = (async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const response = await fetch(request);
+      if (response && response.ok) await cache.put(request, response.clone());
+      return response;
+    })().catch(() => null);
+    event.waitUntil(refresh.then(() => undefined));
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = await cache.match(request);
-      const network = fetch(request).then(response => {
-        if (response && response.ok) cache.put(request, response.clone());
-        return response;
-      }).catch(() => null);
-      if (cached) {
-        event.waitUntil(network);
-        return cached;
-      }
-      const fresh = await network;
-      return fresh || new Response("Map page unavailable. Check your connection and retry.", { status: 503 });
+      if (cached) return cached;
+      return (await refresh) || new Response("Map page unavailable. Check your connection and retry.", { status: 503 });
     })());
   }
 });
