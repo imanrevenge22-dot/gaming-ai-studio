@@ -16,6 +16,67 @@ header{display:flex;justify-content:space-between;align-items:center;padding:15p
 .profileHead{display:flex;align-items:center;gap:16px;background:#171426;border:1px solid #ffffff20;border-radius:18px;padding:22px;margin-top:22px}.profileHead .avatar{width:68px;height:68px;font-size:23px}.profileHead h2{margin:0 0 5px}.profileBio{color:#bdb7ca;font-size:12px;line-height:1.9}.back{margin-top:14px}.lightbox{position:fixed;inset:0;background:#000e;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}.lightbox.open{display:flex}.lightbox img{max-width:96vw;max-height:94vh;object-fit:contain}.notice{font-size:11px;color:#ff9bd0;min-height:20px;margin-top:8px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{height:170px}.detail{grid-template-columns:1fr}.hero{min-height:220px;max-height:55vh}}
 @media(max-width:480px){.grid{grid-template-columns:1fr}.card img{height:220px}.wrap h1{font-size:24px}.profileHead{align-items:flex-start}}
+
+/* EmiX.VI modern community refresh */
+:root{color-scheme:dark;--accent:#ff315f;--violet:#8b5cf6;--cyan:#62e8e0;--surface:rgba(22,19,37,.78);--line:rgba(255,255,255,.09)}
+html{scroll-behavior:smooth}
+body{background:#080811;overflow-x:hidden}
+body:before{inset:-15%;background:radial-gradient(ellipse at 12% 8%,#7437ff30,transparent 34%),radial-gradient(ellipse at 88% 18%,#ff315f22,transparent 30%),radial-gradient(ellipse at 55% 100%,#1bb8c51c,transparent 38%);filter:blur(48px)}
+header{padding:14px max(5vw,20px);background:rgba(8,8,17,.76);border-bottom:1px solid var(--line);box-shadow:0 12px 40px #0004}
+.logo{font-size:16px;letter-spacing:1.5px;background:linear-gradient(90deg,#fff 15%,#ff527d 58%,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+header nav{display:flex;gap:10px}
+.btn{padding:11px 17px;border-radius:13px;border:1px solid #ffffff16;background:linear-gradient(145deg,#29233d,#171426);box-shadow:0 6px 18px #0003;color:#f8f6ff;font-size:12px;transition:transform .22s,border-color .22s,box-shadow .22s}
+.btn:hover{transform:translateY(-2px);border-color:#ff527d88;box-shadow:0 9px 24px #ff315f1c}
+.wrap{max-width:1240px;padding:48px 22px 70px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#ff7392;font-weight:800;font-size:10px;letter-spacing:2.4px}
+.eyebrow:before{content:"";width:20px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--violet))}
+.wrap h1{font-size:clamp(28px,4vw,42px);font-weight:900;letter-spacing:-1px;margin:12px 0 8px;background:linear-gradient(100deg,#fff 35%,#d7c9ff 72%,#ff9bb1);-webkit-background-clip:text;background-clip:text;color:transparent}
+.muted{color:#a7a2b8;font-size:12px;line-height:2}
+#heading{position:relative;padding:0 0 18px}
+#heading:after{content:"";display:block;width:100%;height:1px;margin-top:24px;background:linear-gradient(90deg,#ff315f55,#8b5cf633,transparent)}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.card{position:relative;background:linear-gradient(145deg,rgba(32,27,51,.96),rgba(15,14,27,.96));border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 35px #0003;transition:transform .28s,border-color .28s,box-shadow .28s}
+.card:before{content:"";position:absolute;inset:0 18% auto;height:1px;background:linear-gradient(90deg,transparent,#ffffff55,transparent);z-index:1}
+.card:hover{transform:translateY(-7px);border-color:#ff527d70;box-shadow:0 22px 55px #0007,0 0 28px #8b5cf619}
+.cardlink{height:100%}
+.card img{height:235px;transition:transform .5s;filter:saturate(1.08)}
+.card:hover img{transform:scale(1.035)}
+.body{padding:17px 18px 19px}
+.body b{font-size:15px;font-weight:800}
+.body p{font-size:11px;color:#aaa5bb;min-height:38px}
+.by{display:inline-flex;align-items:center;gap:6px;color:#83e9e2;font-weight:700}
+.by:before{content:"";width:6px;height:6px;border-radius:50%;background:#61e5dc;box-shadow:0 0 10px #61e5dc}
+.stats{gap:9px;flex-wrap:wrap;margin-top:15px}
+.stats span{padding:6px 9px;border-radius:9px;background:#ffffff08;border:1px solid #ffffff0c;color:#b9b3c9}
+.empty{padding:50px 24px;background:linear-gradient(145deg,#171426cc,#0e0d19cc);border:1px dashed #ffffff25;border-radius:20px;color:#bcb6ca}
+.detail{gap:25px;margin-top:25px;align-items:start}
+.photoBox,.panel,.profileHead{background:linear-gradient(145deg,rgba(28,24,44,.96),rgba(13,12,24,.96));border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 50px #0005}
+.photoBox{padding:10px}
+.hero{border-radius:17px;background:#080811;min-height:360px}
+.panel{padding:25px;position:relative}
+.panel h2{font-size:25px;font-weight:900;letter-spacing:-.4px}
+.author{padding:15px 0;border-bottom:1px solid var(--line)}
+.avatar{width:46px;height:46px;border:2px solid #ffffff25;background:linear-gradient(135deg,#ff4778,#8959ff 75%);box-shadow:0 5px 18px #8b5cf633}
+.description{font-size:13px;color:#d4cede}
+.actions{align-items:center;margin:20px 0}
+.like{background:linear-gradient(120deg,#a51d55,#67204e);border-color:#ff579155}
+.like.active{background:linear-gradient(120deg,#fa3e77,#a12b88)}
+.comments{border-top:1px solid var(--line);padding-top:18px}
+.comments h3{font-size:16px;font-weight:800}
+.comment{padding:13px 12px;margin:8px 0;border:1px solid #ffffff0b;border-radius:13px;background:#ffffff05}
+.commentForm textarea{background:#0b0a14;border:1px solid #ffffff19;border-radius:14px;outline:none;transition:border-color .2s,box-shadow .2s}
+.commentForm textarea:focus{border-color:#a879ff;box-shadow:0 0 0 3px #8b5cf622}
+.commentForm button{background:linear-gradient(110deg,#b32d69,#7048bd);border:0}
+.profileHead{padding:25px;margin-top:25px}
+.profileHead .avatar{width:76px;height:76px;font-size:26px}
+.profileHead h2{font-size:22px;font-weight:900}
+.profileBio{margin-top:7px}
+.lightbox{backdrop-filter:blur(14px);background:#05040bed}
+.lightbox img{border-radius:12px;box-shadow:0 25px 90px #000b}
+.notice{color:#ff9ab6}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.detail{grid-template-columns:1fr}.photoBox{order:0}.panel{order:1}}
+@media(max-width:560px){.wrap{padding:32px 15px 50px}.grid{grid-template-columns:1fr;gap:16px}.card img{height:230px}.panel{padding:19px}.hero{min-height:220px}.profileHead{padding:18px;gap:12px}.profileHead .avatar{width:58px;height:58px}}
+
 </style></head>
 <body>
 <header><a class="logo" href="./index.html">EMIROXG · VI</a><nav><a class="btn" href="./auth.html">ورود / ثبت‌نام</a></nav></header>
