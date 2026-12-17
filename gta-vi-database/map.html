@@ -343,6 +343,35 @@ main{height:calc(100dvh - 58px)!important;min-height:0!important}
  .map-color-guide .guide-item { font-size:9px; }
 }
 </style>
+
+<style id="emix-clean-map-layout">
+/* One authoritative layout: map first, controls and legend underneath. */
+html,body{width:100%;height:100%;min-height:100%;margin:0;overflow:hidden!important;background:#090b14!important}
+header{height:58px!important;min-height:58px!important}
+main{display:block!important;width:100%!important;height:calc(100dvh - 58px)!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}
+main>aside{display:none!important}
+.map-area{display:grid!important;position:relative!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:minmax(180px,1fr) auto auto auto!important;overflow:hidden!important;background:#090d16!important}
+.map-canvas{display:block!important;position:relative!important;inset:auto!important;grid-row:1!important;width:100%!important;height:100%!important;min-width:0!important;min-height:180px!important;overflow:hidden!important}
+#map{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:180px!important;background:#101827!important;z-index:1!important}
+.map-tools{display:flex!important;position:relative!important;inset:auto!important;grid-row:2!important;width:100%!important;max-width:none!important;min-width:0!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;padding:9px 12px!important;margin:0!important;overflow:visible!important;background:#101522!important;z-index:20!important}
+.map-color-guide{display:flex!important;position:relative!important;grid-row:3!important;width:100%!important;max-height:100px!important;overflow:auto!important;padding:8px 12px!important;margin:0!important;background:#0d1320!important;z-index:5!important}
+.detail{grid-row:4!important;position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;height:auto!important;max-height:170px!important;min-height:0!important;overflow:auto!important}
+.detail.open{display:grid!important}
+.map-legend{display:none!important}
+@media(max-width:760px){
+ header{height:52px!important;min-height:52px!important;padding:0 10px!important}
+ main{height:calc(100dvh - 52px)!important}
+ .map-area{grid-template-rows:minmax(180px,1fr) auto auto auto!important}
+ .map-tools{gap:6px!important;padding:7px!important}
+ .map-tools>button,.map-tools>.btn{min-height:32px!important;padding:5px 8px!important;font-size:9px!important}
+ .global-search{display:block!important;flex:1 1 100%!important;min-width:0!important;max-width:none!important}
+ .map-color-guide{max-height:82px!important;padding:7px!important;gap:5px 9px!important}
+ .map-color-guide .guide-item{font-size:9px!important}
+ .detail{max-height:145px!important;grid-template-columns:74px minmax(0,1fr)!important;gap:7px!important;padding:7px!important}
+ .detail-photo{width:74px!important;height:90px!important}
+}
+</style>
+
 </head>
 <body>
 <header><div class="brand"><b>VI</b> EMIX.VI</div><div class="header-caption">نقشه تعاملی GTA VI</div></header>
