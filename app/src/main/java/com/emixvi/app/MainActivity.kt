@@ -173,9 +173,12 @@ class MainActivity : ComponentActivity() {
 
     private fun offlineHtml() = """
         <!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1">
-        <style>body{margin:0;background:#090a0d;color:#fff;font:16px sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center}
-        main{padding:32px}h1{color:#ff45d4}button{background:linear-gradient(90deg,#a020f0,#ff3caa);border:0;border-radius:14px;padding:14px 26px;color:white;font-weight:bold}</style>
-        </head><body><main><h1>EmiX.VI</h1><p>اتصال اینترنت برقرار نیست.</p><button onclick="location.reload()">تلاش دوباره</button></main></body></html>
+        <style>
+        *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 35%,#251039,#090a0d 68%);color:#fff;font:16px sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center}
+        main{padding:32px}.crown{font-size:48px;color:#ff45d4;text-shadow:0 0 22px #a020f0}h1{margin:0;font-size:54px;line-height:1.05;font-weight:900;letter-spacing:-3px;color:#fff;text-shadow:0 0 18px #ff45d4}h1 span{display:block;color:#ff45d4;letter-spacing:5px}p{color:#d8cce4;margin:26px 0}
+        .spin{width:38px;height:38px;margin:0 auto 24px;border:3px solid #ffffff25;border-top-color:#ff45d4;border-right-color:#9c4dff;border-radius:50%;animation:turn .8s linear infinite;box-shadow:0 0 18px #ff45d455}
+        button{background:linear-gradient(90deg,#a020f0,#ff3caa);border:0;border-radius:14px;padding:14px 26px;color:white;font-weight:bold}@keyframes turn{to{transform:rotate(360deg)}}</style>
+        </head><body><main><div class="crown">♛</div><h1>EM<span>VI</span></h1><p>اتصال اینترنت برقرار نیست.</p><div class="spin" aria-label="در حال تلاش برای اتصال"></div><button onclick="location.reload()">تلاش دوباره</button></main></body></html>
     """.trimIndent()
 
     override fun onNewIntent(intent: Intent) {
