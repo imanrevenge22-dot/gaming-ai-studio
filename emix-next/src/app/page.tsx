@@ -4,7 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft, ArrowUpLeft, Bike, CarFront, ChevronLeft, Compass, Gamepad2,
-  Menu, Search, ShieldCheck, Sparkles, Users, X
+  Menu, Search, ShieldCheck, Sparkles, X
 } from "lucide-react";
 
 const categories = [
@@ -98,7 +98,7 @@ export default function HomePage() {
       <section id="map" className="container relative z-10 py-14">
         <div className="overflow-hidden rounded-[28px] border border-white/10 bg-[#11151d]">
           <div className="grid lg:grid-cols-[.8fr_1.2fr]">
-            <div className="p-8 md:p-12"><div className="mb-3 text-xs font-bold tracking-[.25em] text-accent">INTERACTIVE MAP</div><h2 className="text-3xl font-black">شهر رو<br/>روی نقشه پیدا کن.</h2><p className="mt-5 text-sm leading-8 text-white/50">مکان خودروها و موتورها رو پیدا کن، جزئیات هر نقطه رو ببین و شهر رو با جزئیات بیشتری بشناس.</p><a href="/map" className="mt-8 inline-flex items-center gap-3 rounded-xl border border-white/15 px-5 py-3 text-sm font-bold transition hover:border-accent hover:bg-accent/10">باز کردن نقشه <ArrowLeft size={16}/></a></div>
+            <div className="p-8 md:p-12"><div className="mb-3 text-xs font-bold tracking-[.25em] text-accent">INTERACTIVE MAP</div><h2 className="text-3xl font-black">شهر رو<br/>روی نقشه پیدا کن.</h2><p className="mt-5 text-sm leading-8 text-white/50">مکان خودروها و موتورها رو پیدا کن، جزئیات هر نقطه رو ببین و شهر رو با جزئیات بیشتری بشناس.</p><a href="/legacy/map.html" className="mt-8 inline-flex items-center gap-3 rounded-xl border border-white/15 px-5 py-3 text-sm font-bold transition hover:border-accent hover:bg-accent/10">باز کردن نقشه <ArrowLeft size={16}/></a></div>
             <div className="relative min-h-[280px] overflow-hidden bg-[#18212a]">
               <div className="absolute inset-0 opacity-70" style={{backgroundImage:"linear-gradient(rgba(215,180,119,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(215,180,119,.08) 1px,transparent 1px)",backgroundSize:"34px 34px",transform:"rotate(-12deg) scale(1.3)"}}/>
               <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_55%_45%,rgba(67,117,118,.35),transparent_60%)]"/>
@@ -112,7 +112,7 @@ export default function HomePage() {
       <section id="community" className="container relative z-10 py-14">
         <div className="flex flex-col items-start justify-between gap-6 rounded-[26px] border border-accent/20 bg-gradient-to-l from-accent/15 via-white/[0.035] to-transparent p-8 md:flex-row md:items-center md:p-10">
           <div><div className="mb-2 flex items-center gap-2 text-xs font-bold tracking-[.2em] text-gold"><ShieldCheck size={14}/> EMIX COMMUNITY</div><h2 className="text-2xl font-black md:text-3xl">بخشی از جامعه EmiX باش.</h2><p className="mt-3 text-sm text-white/50">تصاویر و تجربه‌هات رو با بقیه طرفدارها به اشتراک بذار.</p></div>
-          <a href="/community" className="inline-flex shrink-0 items-center gap-3 rounded-xl bg-white px-5 py-3.5 text-sm font-black text-black transition hover:bg-gold">ورود به گالری کاربران <ArrowLeft size={16}/></a>
+          <a href="/legacy/community.html" className="inline-flex shrink-0 items-center gap-3 rounded-xl bg-white px-5 py-3.5 text-sm font-black text-black transition hover:bg-gold">ورود به گالری کاربران <ArrowLeft size={16}/></a>
         </div>
       </section>
 
@@ -124,7 +124,7 @@ export default function HomePage() {
         {drawer && <><motion.button aria-label="بستن منو" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setDrawer(false)} className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm"/><motion.aside initial={{x:"100%"}} animate={{x:0}} exit={{x:"100%"}} transition={{type:"spring",damping:28,stiffness:260}} className="fixed right-0 top-0 z-[60] flex h-full w-[min(390px,88vw)] flex-col border-l border-white/10 bg-[#0e1118] p-6 shadow-2xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-6"><div className="text-xl font-black">EmiX<span className="text-accent">.VI</span></div><button onClick={()=>setDrawer(false)} className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 hover:bg-white/10"><X size={19}/></button></div>
           <div className="mt-7 rounded-xl border border-white/10 bg-white/[0.04] p-3"><div className="flex items-center gap-2 text-white/40"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="جست‌وجو در EmiX..." className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/35"/></div></div>
-          <nav className="mt-7 flex flex-col gap-2 text-sm">{[["صفحه اصلی","#"],["خودروها","/vehicles"],["موتورها","/vehicles?type=motorcycle"],["نقشه تعاملی","/map"],["گالری کاربران","/community"],["ورود / ثبت‌نام","/auth"]].map(([label,href])=><a key={label} href={href} onClick={()=>setDrawer(false)} className="flex items-center justify-between rounded-xl px-4 py-4 text-white/75 transition hover:bg-white/[0.06] hover:text-white">{label}<ChevronLeft size={16} className="text-white/25"/></a>)}</nav>
+          <nav className="mt-7 flex flex-col gap-2 text-sm">{[["صفحه اصلی","#"],["خودروها","/legacy/vehicles.html"],["موتورها","/legacy/vehicles.html?kind=motorcycle"],["نقشه تعاملی","/legacy/map.html"],["گالری کاربران","/legacy/community.html"],["ورود / ثبت‌نام","/legacy/auth.html"]].map(([label,href])=><a key={label} href={href} onClick={()=>setDrawer(false)} className="flex items-center justify-between rounded-xl px-4 py-4 text-white/75 transition hover:bg-white/[0.06] hover:text-white">{label}<ChevronLeft size={16} className="text-white/25"/></a>)}</nav>
           <div className="mt-auto rounded-2xl border border-accent/20 bg-accent/10 p-4"><div className="text-sm font-bold">VICE CITY DATABASE</div><p className="mt-2 text-xs leading-6 text-white/45">همه چیز درباره دنیای GTA VI، در یک تجربه یکپارچه.</p></div>
         </motion.aside></>}
       </AnimatePresence>
