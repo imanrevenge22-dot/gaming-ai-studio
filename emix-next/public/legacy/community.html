@@ -1,6 +1,119 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090711"><title>گالری کاربران | EmiX.VI</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
-*{box-sizing:border-box}body{margin:0;background:#090711;color:#fff;font-family:Vazirmatn,sans-serif;min-height:100vh}body:before{content:"";position:fixed;inset:-30%;z-index:-1;background:radial-gradient(circle at 15% 20%,#8d35ff35,transparent 35%),radial-gradient(circle at 80% 80%,#ff38bd25,transparent 35%);filter:blur(25px);animation:glow 20s infinite alternate}@keyframes glow{to{transform:translate(3%,-2%)}}header{display:flex;justify-content:space-between;padding:15px 5vw;border-bottom:1px solid #ffffff20;background:#0b0917e8}.logo{font-weight:900;letter-spacing:2px}a{color:#6be4dc;text-decoration:none}.btn{display:inline-block;padding:9px 13px;border:1px solid #ffffff25;border-radius:9px;background:#201b32;color:#fff;font-size:11px}.wrap{max-width:1100px;margin:auto;padding:30px 16px}.eyebrow{color:#6be4dc;font-size:10px;letter-spacing:3px}.wrap h1{font-size:30px;margin:9px 0}.muted{color:#aaa4ba;font-size:12px;line-height:1.9}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:25px}.card{overflow:hidden;background:#171426;border:1px solid #ffffff20;border-radius:15px}.card img{width:100%;height:220px;object-fit:cover;display:block;background:linear-gradient(140deg,#25203a,#533064)}.body{padding:14px}.body b{font-size:14px}.body p{color:#aaa4ba;font-size:11px;line-height:1.8}.by{font-size:10px;color:#6be4dc}.empty{padding:35px;text-align:center;color:#aaa4ba;border:1px solid #ffffff20;border-radius:14px;grid-column:1/-1}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{height:150px}}@media(max-width:440px){.grid{grid-template-columns:1fr}}
-</style></head><body><header><a class="logo" href="./index.html">EMIROXG · VI</a><nav><a class="btn" href="./auth.html">ورود / ارسال عکس</a></nav></header><main class="wrap"><div class="eyebrow">گالری کاربران · COMMUNITY GARAGE</div><h1>گالری کاربران EmiX.VI</h1><p class="muted">عکس‌های تأییدشده کاربران؛ نام خودرو و نام کاربری ارسال‌کننده نمایش داده می‌شود.</p><section class="grid" id="gallery"><div class="empty">در حال دریافت عکس‌های تأییدشده…</div></section></main>
-<script src="./supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-(async()=>{const root=document.querySelector('#gallery'),cfg=window.EMIX_SUPABASE_CONFIG;if(!cfg?.url||!cfg?.anonKey||cfg.url.includes('YOUR_')){root.innerHTML='<div class="empty">گالری پس از راه‌اندازی دیتابیس فعال می‌شود.</div>';return}const db=window.supabase.createClient(cfg.url,cfg.anonKey);const {data,error}=await db.functions.invoke('public-gallery',{method:'GET'});if(error||!data?.items){root.innerHTML='<div class="empty">گالری فعلاً در دسترس نیست.</div>';return}root.innerHTML=data.items.length?data.items.filter(x=>x.image_url).map(x=>'<article class="card"><img loading="lazy" src="'+x.image_url+'" alt="'+esc(x.title)+'"><div class="body"><b>'+esc(x.title)+'</b><p>'+esc(x.description||'')+'</p><div class="by">ارسال‌شده توسط '+esc(x.username)+'</div></div></article>').join(''):'<div class="empty">هنوز خودرویی تأیید نشده است.</div>';function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}})();
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090711"><title>گالری کاربران | EmiX.VI</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090711;color:#fff;font-family:Vazirmatn,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:-30%;z-index:-1;background:radial-gradient(circle at 15% 20%,#8d35ff35,transparent 35%),radial-gradient(circle at 80% 80%,#ff38bd25,transparent 35%);filter:blur(25px);animation:glow 20s infinite alternate}@keyframes glow{to{transform:translate(3%,-2%)}}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 5vw;border-bottom:1px solid #ffffff20;background:#0b0917e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(16px)}
+.logo{font-weight:900;letter-spacing:2px;color:#fff}a{color:#6be4dc;text-decoration:none}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border:1px solid #ffffff25;border-radius:11px;background:#201b32;color:#fff;font:700 11px Vazirmatn;cursor:pointer}
+.wrap{max-width:1100px;margin:auto;padding:30px 16px}.eyebrow{color:#6be4dc;font-size:10px;letter-spacing:3px}.wrap h1{font-size:30px;margin:9px 0}.muted{color:#aaa4ba;font-size:12px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:25px}.card{overflow:hidden;background:#171426;border:1px solid #ffffff20;border-radius:17px;transition:.2s}.card:hover{transform:translateY(-3px);border-color:#b44fff88;box-shadow:0 15px 40px #0005}.cardlink{display:block;color:inherit}.card img{width:100%;height:220px;object-fit:cover;display:block;background:linear-gradient(140deg,#25203a,#533064)}.body{padding:14px}.body b{font-size:14px}.body p{color:#aaa4ba;font-size:11px;line-height:1.8}.by{font-size:10px;color:#6be4dc}.stats{display:flex;gap:14px;color:#aaa4ba;font-size:10px;margin-top:12px}
+.empty{padding:35px;text-align:center;color:#aaa4ba;border:1px solid #ffffff20;border-radius:14px;grid-column:1/-1}
+.detail{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:22px;margin-top:22px}.photoBox,.panel{background:#171426;border:1px solid #ffffff20;border-radius:18px;overflow:hidden}.hero{width:100%;max-height:75vh;min-height:300px;object-fit:contain;display:block;background:#090711;cursor:zoom-in}.panel{padding:20px}.panel h2{margin:5px 0 12px;font-size:22px}.author{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #ffffff18;margin-bottom:12px}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ff42b5,#8853ff);font-weight:900}.author a{font-weight:800}.description{font-size:12px;line-height:2;color:#c5bfd3;white-space:pre-wrap}.actions{display:flex;gap:9px;margin:16px 0}.like{background:#3a1836;border-color:#a8418c}.like.active{background:#b82e72}.comments{border-top:1px solid #ffffff18;padding-top:15px}.comments h3{font-size:14px}.comment{padding:10px 0;border-bottom:1px solid #ffffff12}.comment b{font-size:11px}.comment p{font-size:12px;line-height:1.8;color:#d0cada;margin:5px 0}.comment time{font-size:9px;color:#858095}.commentForm textarea{width:100%;min-height:82px;resize:vertical;background:#0e0c18;border:1px solid #ffffff22;border-radius:11px;color:#fff;padding:12px;font:12px Vazirmatn;margin:10px 0}.commentForm button{width:100%}
+.profileHead{display:flex;align-items:center;gap:16px;background:#171426;border:1px solid #ffffff20;border-radius:18px;padding:22px;margin-top:22px}.profileHead .avatar{width:68px;height:68px;font-size:23px}.profileHead h2{margin:0 0 5px}.profileBio{color:#bdb7ca;font-size:12px;line-height:1.9}.back{margin-top:14px}.lightbox{position:fixed;inset:0;background:#000e;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}.lightbox.open{display:flex}.lightbox img{max-width:96vw;max-height:94vh;object-fit:contain}.notice{font-size:11px;color:#ff9bd0;min-height:20px;margin-top:8px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card img{height:170px}.detail{grid-template-columns:1fr}.hero{min-height:220px;max-height:55vh}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.card img{height:220px}.wrap h1{font-size:24px}.profileHead{align-items:flex-start}}
+</style></head>
+<body>
+<header><a class="logo" href="./index.html">EMIROXG · VI</a><nav><a class="btn" href="./auth.html">ورود / ثبت‌نام</a></nav></header>
+<main class="wrap"><div class="eyebrow">COMMUNITY GARAGE · EMIX.VI</div><div id="heading"><h1>گالری کاربران EmiX.VI</h1><p class="muted">خودروهای تأییدشده کاربران؛ وارد هر پست شو، عکس رو تمام‌صفحه ببین، پروفایل صاحبش رو باز کن و لایک یا کامنت بذار.</p></div><section id="gallery" class="grid"><div class="empty">در حال دریافت عکس‌های تأییدشده…</div></section></main>
+<div id="lightbox" class="lightbox" aria-label="نمایش تمام صفحه عکس"><img alt="نمایش تمام صفحه"></div>
+<script src="./supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async()=>{
+const root=document.querySelector('#gallery'),heading=document.querySelector('#heading'),lightbox=document.querySelector('#lightbox'),params=new URLSearchParams(location.search);
+const cfg=window.EMIX_SUPABASE_CONFIG;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const faDate=v=>v?new Date(v).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'}):'';
+const profileUrl=id=>'./community.html?user='+encodeURIComponent(id);
+const postUrl=id=>'./community.html?post='+encodeURIComponent(id);
+if(!cfg?.url||!cfg?.anonKey||cfg.url.includes('YOUR_')){root.innerHTML='<div class="empty">اتصال دیتابیس هنوز تنظیم نشده.</div>';return}
+const db=window.supabase.createClient(cfg.url,cfg.anonKey);
+const [{data:galleryData,error:galleryError},{data:userData}] = await Promise.all([
+ db.functions.invoke('public-gallery',{method:'GET'}),db.auth.getUser()
+]);
+if(galleryError||!galleryData?.items){root.innerHTML='<div class="empty">گالری فعلاً در دسترس نیست. کمی بعد دوباره تلاش کن.</div>';return}
+const items=(galleryData.items||[]).filter(x=>x.image_url);
+const currentUser=userData?.user||null;
+const initials=s=>(String(s||'؟').trim()[0]||'؟').toUpperCase();
+function card(x){return '<article class="card"><a class="cardlink" href="'+postUrl(x.id)+'"><img loading="lazy" src="'+esc(x.image_url)+'" alt="'+esc(x.title)+'"><div class="body"><b>'+esc(x.title)+'</b><p>'+esc(x.description||'')+'</p><div class="by">ارسال‌شده توسط '+esc(x.author?.username||x.username||'کاربر')+'</div><div class="stats"><span>♥ '+(x.like_count||0)+' لایک</span><span>◉ '+(x.comment_count||0)+' نظر</span><span>مشاهده پست ←</span></div></div></a></article>'}
+async function loadStats(list){
+ if(!list.length)return;
+ const ids=list.map(x=>x.id);
+ const [likes,comments]=await Promise.all([
+  db.from('vehicle_likes').select('submission_id').in('submission_id',ids),
+  db.from('vehicle_comments').select('submission_id').in('submission_id',ids)
+ ]);
+ const lc={},cc={};(likes.data||[]).forEach(v=>lc[v.submission_id]=(lc[v.submission_id]||0)+1);(comments.data||[]).forEach(v=>cc[v.submission_id]=(cc[v.submission_id]||0)+1);
+ list.forEach(x=>{x.like_count=lc[x.id]||0;x.comment_count=cc[x.id]||0});
+}
+async function renderGrid(list){await loadStats(list);root.className='grid';root.innerHTML=list.length?list.map(card).join(''):'<div class="empty">هنوز پستی برای نمایش وجود ندارد.</div>'}
+function showLightbox(src){lightbox.querySelector('img').src=src;lightbox.classList.add('open')}
+lightbox.addEventListener('click',()=>lightbox.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lightbox.classList.remove('open')});
+
+const postId=params.get('post'),profileId=params.get('user');
+if(postId){
+ const item=items.find(x=>x.id===postId);
+ if(!item){heading.innerHTML='<h1>پست پیدا نشد</h1><a class="btn back" href="./community.html">بازگشت به گالری</a>';root.innerHTML='<div class="empty">این پست وجود ندارد یا دیگر منتشر نیست.</div>';return}
+ heading.innerHTML='<a class="btn" href="./community.html">← بازگشت به گالری</a><h1>جزئیات خودرو</h1>';
+ await renderPost(item);
+}else if(profileId){
+ const {data:profile,error}=await db.from('profiles').select('id,username,display_name,bio,created_at').eq('id',profileId).maybeSingle();
+ if(error||!profile){heading.innerHTML='<h1>پروفایل پیدا نشد</h1><a class="btn" href="./community.html">بازگشت به گالری</a>';root.innerHTML='<div class="empty">این پروفایل در دسترس نیست.</div>';return}
+ heading.innerHTML='<a class="btn" href="./community.html">← بازگشت به گالری</a>';
+ const mine=items.filter(x=>x.user_id===profileId);
+ root.className='';
+ root.innerHTML='<section class="profileHead"><div class="avatar">'+esc(initials(profile.display_name||profile.username))+'</div><div><h2>'+esc(profile.display_name||profile.username)+'</h2><a href="'+profileUrl(profile.id)+'">@'+esc(profile.username)+'</a><div class="muted">عضو از '+esc(new Date(profile.created_at).toLocaleDateString('fa-IR'))+' · '+mine.length+' پست منتشرشده</div><div class="profileBio">'+esc(profile.bio||'این کاربر هنوز توضیحی برای پروفایلش ننوشته.')+'</div></div></section><h2 style="margin-top:28px">خودروهای منتشرشده</h2><section id="profilePosts" class="grid"></section>';
+ const profilePosts=document.querySelector('#profilePosts');await loadStats(mine);profilePosts.innerHTML=mine.length?mine.map(card).join(''):'<div class="empty">هنوز خودروی تأییدشده‌ای از این کاربر منتشر نشده.</div>';
+}else{
+ await renderGrid(items);
+}
+
+async function renderPost(item){
+ root.className='';root.innerHTML='<div class="detail"><div class="photoBox"><img id="postPhoto" class="hero" src="'+esc(item.image_url)+'" alt="'+esc(item.title)+'" title="برای تمام‌صفحه کلیک کن"></div><section class="panel"><div class="eyebrow">VEHICLE SHOWCASE</div><h2>'+esc(item.title)+'</h2><div class="author"><div class="avatar">'+esc(initials(item.author?.display_name||item.username))+'</div><div><a href="'+profileUrl(item.user_id)+'">'+esc(item.author?.display_name||item.author?.username||item.username||'کاربر')+'</a><div class="muted">@'+esc(item.author?.username||item.username||'')+'</div></div></div><p class="description">'+esc(item.description||'توضیحی برای این خودرو ثبت نشده.')+'</p><div class="muted">تاریخ انتشار: '+esc(faDate(item.created_at))+'</div><div class="actions"><button id="likeBtn" class="btn like">♥ لایک</button><span id="likeCount" class="btn">۰ لایک</span></div><div id="postNotice" class="notice"></div><section class="comments"><h3>نظرات کاربران</h3><div id="commentList" class="muted">در حال دریافت نظرات…</div><form id="commentForm" class="commentForm"><textarea id="commentText" maxlength="1000" placeholder="نظرت درباره این خودرو رو بنویس…"></textarea><button class="btn" type="submit">ارسال دیدگاه</button><div class="notice" id="commentNotice"></div></form></section></section></div>';
+ document.querySelector('#postPhoto').addEventListener('click',()=>showLightbox(item.image_url));
+ const notice=document.querySelector('#postNotice'),likeBtn=document.querySelector('#likeBtn'),likeCount=document.querySelector('#likeCount');
+ async function refreshLikes(){
+  const {data:likes,error}=await db.from('vehicle_likes').select('user_id').eq('submission_id',item.id);
+  if(error){notice.textContent='بارگذاری لایک‌ها ناموفق بود.';return}
+  likeCount.textContent=(likes||[]).length+' لایک';
+  const mine=currentUser&&(likes||[]).some(v=>v.user_id===currentUser.id);
+  likeBtn.classList.toggle('active',!!mine);likeBtn.textContent=mine?'♥ لایک‌شده':'♡ لایک';
+  likeBtn.disabled=!currentUser;
+  if(!currentUser)likeBtn.title='برای لایک وارد حساب شو';
+ }
+ await refreshLikes();
+ likeBtn.addEventListener('click',async()=>{
+  if(!currentUser){notice.textContent='برای لایک کردن اول وارد حساب شو.';return}
+  likeBtn.disabled=true;
+  const {data:existing}=await db.from('vehicle_likes').select('user_id').eq('submission_id',item.id).eq('user_id',currentUser.id).maybeSingle();
+  const result=existing
+   ? await db.from('vehicle_likes').delete().eq('submission_id',item.id).eq('user_id',currentUser.id)
+   : await db.from('vehicle_likes').insert({submission_id:item.id,user_id:currentUser.id});
+  if(result.error)notice.textContent=result.error.message;else notice.textContent='';
+  await refreshLikes();
+ });
+ async function refreshComments(){
+  const box=document.querySelector('#commentList');
+  const {data,error}=await db.from('vehicle_comments').select('id,user_id,username,body,created_at').eq('submission_id',item.id).order('created_at',{ascending:true}).limit(100);
+  if(error){box.textContent='دریافت نظرات ناموفق بود.';return}
+  box.innerHTML=data?.length?data.map(c=>'<article class="comment"><b><a href="'+profileUrl(c.user_id)+'">@'+esc(c.username)+'</a></b><p>'+esc(c.body)+'</p><time>'+esc(faDate(c.created_at))+'</time></article>').join(''):'<p>هنوز نظری ثبت نشده؛ اولین نفر باش!</p>';
+ }
+ await refreshComments();
+ document.querySelector('#commentForm').addEventListener('submit',async e=>{
+  e.preventDefault();const msg=document.querySelector('#commentNotice'),input=document.querySelector('#commentText'),body=input.value.trim();
+  if(!currentUser){msg.textContent='برای ثبت نظر اول وارد حساب شو.';return}
+  if(!body){msg.textContent='متن نظر خالیه.';return}
+  const {data:profile}=await db.from('profiles').select('username').eq('id',currentUser.id).maybeSingle();
+  if(!profile?.username){msg.textContent='پروفایل کاربری پیدا نشد.';return}
+  const {error}=await db.from('vehicle_comments').insert({submission_id:item.id,user_id:currentUser.id,username:profile.username,body});
+  if(error){msg.textContent=error.message;return}
+  input.value='';msg.textContent='دیدگاه ثبت شد.';await refreshComments();
+ });
+}
+})();
 </script></body></html>
