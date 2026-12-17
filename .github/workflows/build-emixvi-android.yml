@@ -1,0 +1,37 @@
+name: Build EmiX.VI Android APK
+on:
+  push:
+    branches: [android-app-build]
+    paths:
+      - 'android-emixvi-source.zip.b64'
+      - '.github/workflows/build-emixvi-android.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Unpack Android project
+        run: |
+          base64 -d android-emixvi-source.zip.b64 > /tmp/emixvi.zip
+          mkdir android-project
+          unzip -q /tmp/emixvi.zip -d android-project
+      - name: Build debug APK
+        run: gradle -p android-project assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EmiXVI-debug-apk
+          path: android-project/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
