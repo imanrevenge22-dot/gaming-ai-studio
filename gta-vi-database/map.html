@@ -517,7 +517,7 @@ const setup=img=>{
  img.parentNode.insertBefore(frame,img);frame.appendChild(img);
  const done=()=>{frame.classList.remove('is-loading','is-error')};
  const fail=()=>{frame.classList.remove('is-loading');frame.classList.add('is-error')};
- img.addEventListener('load',done,{once:true});img.addEventListener('error',fail,{once:true});
+ img.addEventListener('load',done);img.addEventListener('error',fail);
  if(img.complete){if(img.naturalWidth>0)done();else if(img.currentSrc||img.src)fail()}
  else frame.classList.add('is-loading');
 };
