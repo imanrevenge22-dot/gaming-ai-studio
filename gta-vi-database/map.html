@@ -807,3 +807,68 @@ new MutationObserver(records=>records.forEach(r=>{
 })();
 </script>
 </body></html>
+<style id="emix-clean-map-footer">
+/* FINAL FIX: clean layout below the map; keep only search and vehicle gallery visible. */
+.map-area{
+  display:grid!important;
+  grid-template-rows:minmax(0,1fr) auto!important;
+  position:relative!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+.map-canvas{
+  grid-row:1!important;
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+#map{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+.map-tools{
+  grid-row:2!important;
+  position:relative!important;
+  inset:auto!important;
+  display:flex!important;
+  flex-direction:row!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:9px!important;
+  width:100%!important;
+  padding:10px 12px!important;
+  margin:0!important;
+  background:#101522!important;
+  border-top:1px solid var(--line)!important;
+  box-shadow:0 -8px 24px #0005!important;
+}
+.map-tools>button{display:none!important}
+.map-tools>.global-search{
+  order:1!important;
+  flex:1 1 260px!important;
+  width:auto!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+}
+.map-tools>.global-search .searchbox,
+.map-tools>.global-search input{width:100%!important;min-width:0!important}
+.map-tools>.gallery-link{
+  order:2!important;
+  display:inline-flex!important;
+  flex:0 0 auto!important;
+  min-width:145px!important;
+  min-height:42px!important;
+  padding:9px 16px!important;
+  white-space:nowrap!important;
+  justify-content:center!important;
+}
+@media(max-width:760px){
+  .map-area{grid-template-rows:minmax(0,1fr) auto!important}
+  .map-tools{flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:9px 10px!important}
+  .map-tools>.global-search{flex:0 0 auto!important;width:100%!important}
+  .map-tools>.global-search input{padding:10px 12px!important;font-size:11px!important}
+  .map-tools>.gallery-link{flex:0 0 auto!important;width:100%!important;min-width:0!important;min-height:40px!important}
+}
+</style>
