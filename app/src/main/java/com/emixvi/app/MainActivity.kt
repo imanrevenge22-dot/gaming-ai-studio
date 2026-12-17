@@ -135,9 +135,17 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openInternal(uri: Uri) {
-        val path = uri.getQueryParameter("url")
-        val target = path?.takeIf { it.startsWith("/") && !it.startsWith("//") }
-        webView.loadUrl(if (target != null) "https://imanrevenge22-dot.github.io$target" else homeUrl)
+        val target = when {
+            uri.scheme == "https" && uri.host == "imanrevenge22-dot.github.io" &&
+                uri.path.orEmpty().startsWith("/gaming-ai-studio/gta-vi-database") -> uri.toString()
+            uri.scheme == "emixvi" -> {
+                val path = uri.getQueryParameter("url")
+                path?.takeIf { it.startsWith("/") && !it.startsWith("//") }
+                    ?.let { "https://imanrevenge22-dot.github.io$it" }
+            }
+            else -> null
+        }
+        webView.loadUrl(target ?: homeUrl)
     }
 
     private fun offlineHtml() = """
