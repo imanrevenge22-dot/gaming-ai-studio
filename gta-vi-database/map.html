@@ -758,26 +758,31 @@ function searchScore(x,query){
 }
 function filtered(){
  const q=normalizeSearchText($('#search').value);
- return all.filter(x=>
+ const entries=all.filter(x=>
   (!pinnedVehicleId||(x.kind==='vehicle'&&String(x.id)===pinnedVehicleId))&&
-  (!pinnedVehicleName||(x.kind==='vehicle'&&normalizeSearchText(x.name)===normalizeSearchText(pinnedVehicleName)))&&
+  (!pinnedVehicleName||(x.kind==='vehicle'&&x._searchName===normalizeSearchText(pinnedVehicleName)))&&
   (!activeKinds.size||activeKinds.has(x.kind))&&
   (activeGroup==='all'||groupFor(x.kind)===activeGroup)&&
   (!hideFound||!found.has(x.key))&&(!onlyFav||favs.has(x.key))
- ).map(x=>({item:x,score:searchScore(x,q)}))
-  .filter(entry=>entry.score>0)
-  .sort((a,b)=>b.score-a.score||String(a.item.name||'').localeCompare(String(b.item.name||''),'fa'))
-  .map(entry=>entry.item);
+ ).map(x=>({item:x,score:searchScore(x,q)})).filter(entry=>entry.score>0);
+ // Avoid sorting the entire database when the search box is empty.
+ if(q)entries.sort((a,b)=>b.score-a.score||String(a.item.name||'').localeCompare(String(b.item.name||''),'fa'));
+ return entries.map(entry=>entry.item);
 }
 function renderCategories(){
  const groups=[['Vehicles','وسایل نقلیه'],['Collectibles','کلکسیون‌ها'],['Activities','فعالیت‌ها'],['Places','مکان‌ها و خدمات'],['Other','سایر']];
- const counts={};all.forEach(x=>counts[x.kind]=(counts[x.kind]||0)+1);
+ const counts=Object.create(null),foundCounts=Object.create(null);
+ let done=0;
+ for(const x of all){
+  counts[x.kind]=(counts[x.kind]||0)+1;
+  if(found.has(x.key)){foundCounts[x.kind]=(foundCounts[x.kind]||0)+1;done++;}
+ }
  const keys=Object.keys(counts).sort((a,b)=>kindName(a).localeCompare(kindName(b),'fa'));
  const groupMarkup=groups.map(([group,label])=>{
   const items=keys.filter(k=>groupFor(k)===group);
   if(!items.length)return '';
-  const total=items.reduce((n,k)=>n+counts[k],0);
-  return '<details class="category-group" '+(activeGroup===group||activeGroup==='all'?'open':'')+'><summary><span>'+label+'</span><small>'+total.toLocaleString()+'</small></summary><div class="category-group-items">'+items.map(k=>'<div class="category-row"><button class="category '+(activeKinds.has(k)?'active':'')+'" data-kind="'+k+'"><span class="cat-left"><i class="dot" style="background:'+(COLORS[k]||'#9aa4b2')+'"></i>'+esc(kindName(k))+'</span><span class="count">'+all.filter(x=>x.kind===k&&found.has(x.key)).length.toLocaleString()+' / '+counts[k].toLocaleString()+'</span></button><button class="category-only" data-only="'+k+'" title="نمایش فقط این دسته">فقط</button></div>').join('')+'</div></details>';
+  let total=0;for(const k of items)total+=counts[k];
+  return '<details class="category-group" '+(activeGroup===group||activeGroup==='all'?'open':'')+'><summary><span>'+label+'</span><small>'+total.toLocaleString()+'</small></summary><div class="category-group-items">'+items.map(k=>'<div class="category-row"><button class="category '+(activeKinds.has(k)?'active':'')+'" data-kind="'+k+'"><span class="cat-left"><i class="dot" style="background:'+(COLORS[k]||'#9aa4b2')+'"></i>'+esc(kindName(k))+'</span><span class="count">'+(foundCounts[k]||0).toLocaleString()+' / '+counts[k].toLocaleString()+'</span></button><button class="category-only" data-only="'+k+'" title="نمایش فقط این دسته">فقط</button></div>').join('')+'</div></details>';
  }).join('');
  $('#categories').innerHTML='<button class="category all-categories '+(!activeKinds.size?'active':'')+'" data-kind="all"><span class="cat-left">◉ همه دسته‌ها</span><span class="count">'+all.length.toLocaleString()+'</span></button>'+groupMarkup;
  document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{
@@ -792,9 +797,8 @@ function renderCategories(){
   document.querySelectorAll('[data-group]').forEach(t=>t.classList.toggle('active',t.dataset.group===activeGroup));
   render();
  });
- const total=all.length,done=all.reduce((n,x)=>n+(found.has(x.key)?1:0),0);
- $('#progressCount').textContent=done.toLocaleString()+' از '+total.toLocaleString();
- $('#progressBar').style.width=(total?done/total*100:0)+'%';
+ $('#progressCount').textContent=done.toLocaleString()+' از '+all.length.toLocaleString();
+ $('#progressBar').style.width=(all.length?done/all.length*100:0)+'%';
 }
 function popup(x){
  selected=x;
