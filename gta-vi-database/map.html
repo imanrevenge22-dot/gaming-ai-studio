@@ -292,7 +292,7 @@ aside{background:linear-gradient(180deg,#121725,#0d111c);border-left:1px solid #
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'"></script>
 <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js'"></script>
 <script>
-const BASE='https://gta6.fbritoferreira.com';
+const BASE='https://raw.githubusercontent.com/fbritoferreira/gta6/main/public';
 const VEHICLE_IMAGE_MATCHES=[
  ['mamba gt','https://gta6journal.com/media/wiki/vehicles/mamba-gt.webp'],
  ['sentinel classic','https://gta6journal.com/media/wiki/vehicles/sentinel-classic-cabriolet.webp'],
@@ -404,7 +404,43 @@ function initMap(){
  map.on('zoomend moveend',scheduleMarkerRender);
  window.addEventListener('resize',()=>{map.invalidateSize({pan:false});scheduleMarkerRender()},{passive:true});
 }
-function filtered(){const q=$('#search').value.trim().toLowerCase();return all.filter(x=>(!pinnedVehicleId||(x.kind==='vehicle'&&String(x.id)===pinnedVehicleId))&&(!pinnedVehicleName||(x.kind==='vehicle'&&String(x.name||'').trim().toLowerCase()===pinnedVehicleName.trim().toLowerCase()))&&(activeKind==='all'||x.kind===activeKind)&&(activeGroup==='all'||groupFor(x.kind)===activeGroup)&&(!hideFound||!found.has(x.key))&&(!onlyFav||favs.has(x.key))&&(!q||[x.name,x.type,x.area,x.desc].join(' ').toLowerCase().includes(q)))}
+function normalizeSearchText(value){
+ return String(value??'').normalize('NFKC').toLocaleLowerCase('fa')
+  .replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[ۀة]/g,'ه')
+  .replace(/[\u064B-\u065F\u0670]/g,'')
+  .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+function searchScore(x,query){
+ if(!query)return 1;
+ const name=normalizeSearchText(x.name);
+ const fields=[
+  name,normalizeSearchText(x.type),normalizeSearchText(x.area),
+  normalizeSearchText(x.region),normalizeSearchText(regionName(x.region)),
+  normalizeSearchText(x.desc),normalizeSearchText(x.service),
+  normalizeSearchText(x.real_life),normalizeSearchText(kindName(x.kind))
+ ].filter(Boolean);
+ if(name===query)return 1000;
+ if(name.startsWith(query))return 850;
+ if(name.includes(query))return 700;
+ const words=query.split(' ').filter(Boolean);
+ if(!words.length)return 0;
+ const matched=words.filter(word=>fields.some(field=>field.includes(word)));
+ if(matched.length!==words.length)return 0;
+ return 300+matched.length*10;
+}
+function filtered(){
+ const q=normalizeSearchText($('#search').value);
+ return all.filter(x=>
+  (!pinnedVehicleId||(x.kind==='vehicle'&&String(x.id)===pinnedVehicleId))&&
+  (!pinnedVehicleName||(x.kind==='vehicle'&&normalizeSearchText(x.name)===normalizeSearchText(pinnedVehicleName)))&&
+  (activeKind==='all'||x.kind===activeKind)&&
+  (activeGroup==='all'||groupFor(x.kind)===activeGroup)&&
+  (!hideFound||!found.has(x.key))&&(!onlyFav||favs.has(x.key))
+ ).map(x=>({item:x,score:searchScore(x,q)}))
+  .filter(entry=>entry.score>0)
+  .sort((a,b)=>b.score-a.score||String(a.item.name||'').localeCompare(String(b.item.name||''),'fa'))
+  .map(entry=>entry.item);
+}
 function renderCategories(){const counts={};all.forEach(x=>counts[x.kind]=(counts[x.kind]||0)+1);const keys=Object.keys(counts).sort((a,b)=>kindName(a).localeCompare(kindName(b),'fa'));$('#categories').innerHTML='<button class="category '+(activeKind==='all'?'active':'')+'" data-kind="all"><span class="cat-left">🌐 همه دسته‌ها</span><span class="count">'+all.length.toLocaleString()+'</span></button>'+keys.map(k=>'<button class="category '+(activeKind===k?'active':'')+'" data-kind="'+k+'"><span class="cat-left"><i class="dot" style="background:'+COLORS[k]+'"></i>'+esc(kindName(k))+'</span><span class="count">'+counts[k].toLocaleString()+'</span></button>').join('');document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{activeKind=b.dataset.kind;activeGroup='all';document.querySelectorAll('[data-group]').forEach(t=>t.classList.toggle('active',t.dataset.group==='all'));render()})}
 function popup(x){
  selected=x;
@@ -454,7 +490,7 @@ function renderMarkers(){
  if(added.length){if(markerLayer.addLayers)markerLayer.addLayers(added);else added.forEach(marker=>marker.addTo(markerLayer))}
  markers=renderItems.map(x=>markerCache.get(x.key)).filter(Boolean);
 }
-function render(){visible=filtered();scheduleMarkerRender();$('#globalSearch').classList.toggle('show-results',$('#search').value.trim().length>0);$('#resultCount').textContent=visible.length.toLocaleString()+' مورد';$('#results').innerHTML=visible.slice(0,100).map(x=>'<button class="result" data-result="'+esc(x.key)+'">'+esc(x.name)+'<small>'+esc(kindName(x.kind))+' · '+esc(x.area)+'</small></button>').join('')||'<div class="sub" style="padding:12px">موردی پیدا نشد.</div>';document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{const x=visible.find(a=>a.key===b.dataset.result);if(x){map.setView([-x.y,x.x],Math.max(map.getZoom(),2));popup(x)}});renderCategories()}
+function render(){visible=filtered();scheduleMarkerRender();$('#globalSearch').classList.toggle('show-results',$('#search').value.trim().length>0);$('#resultCount').textContent=visible.length.toLocaleString()+' مورد';$('#results').innerHTML=visible.slice(0,100).map(x=>'<button class="result" data-result="'+esc(x.key)+'">'+esc(x.name)+'<small>'+esc(kindName(x.kind))+' · '+esc(x.area)+'</small></button>').join('')||'<div class="sub" style="padding:12px">موردی پیدا نشد.</div>';document.querySelectorAll('[data-result]').forEach(b=>b.onclick=()=>{const x=visible.find(a=>a.key===b.dataset.result);if(x&&map){$('#loading').classList.add('hide');map.invalidateSize({pan:false});map.setView([-Number(x.y),Number(x.x)],Math.max(map.getZoom(),2),{animate:true});popup(x)}});renderCategories()}
 
 function save(){localStorage.setItem('vi-map-found',JSON.stringify([...found]));localStorage.setItem('vi-map-favs',JSON.stringify([...favs]));render()}
 
