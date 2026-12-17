@@ -427,6 +427,25 @@ main>aside{display:none!important}
  .map-color-guide{grid-template-columns:minmax(0,1fr)!important}
 }
 </style>
+
+<style id="emix-remove-compressed-map-guide">
+/* The compressed color-guide cards are removed; keep search and action buttons intact. */
+#mapColorGuide,.map-color-guide{display:none!important}
+.map-area{grid-template-rows:minmax(180px,1fr) auto auto!important}
+.map-tools{grid-row:2!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:9px!important;padding:10px 12px!important}
+.map-tools>.global-search{order:-1!important;flex:1 1 100%!important;width:100%!important;max-width:none!important;min-width:0!important}
+.map-tools>.global-search .searchbox,.map-tools>.global-search input{width:100%!important;min-width:0!important}
+.map-tools>button,.map-tools>.btn{flex:0 1 auto!important;min-width:max-content!important;min-height:38px!important}
+.detail{grid-row:3!important}
+@media(max-width:760px){
+ .map-area{grid-template-rows:minmax(180px,1fr) auto auto!important}
+ .map-tools{gap:7px!important;padding:8px!important}
+ .map-tools>.global-search{flex:1 1 100%!important}
+ .map-tools>button,.map-tools>.btn{flex:1 1 calc(50% - 7px)!important;min-width:0!important;min-height:36px!important}
+ .map-tools>.gallery-link{flex:1 1 100%!important}
+}
+</style>
+
 </head>
 <body>
 <header><div class="brand"><b>VI</b> EMIX.VI</div><div class="header-caption">نقشه تعاملی GTA VI</div></header>
@@ -444,7 +463,6 @@ main>aside{display:none!important}
   <div class="loading" id="loading"><div><div class="spinner"></div><b>در حال بارگذاری نقشه و دیتابیس…</b><p class="sub">بار اول ممکن است چند لحظه طول بکشد.</p></div></div>
  </div>
  <div class="map-tools" dir="rtl"><div class="global-search" id="globalSearch"><div class="searchbox"><input id="search" placeholder="جست‌وجوی مکان، خودرو یا آیتم..."></div><div class="results-head" id="resultsHead"><span>نتایج جست‌وجو</span><b id="resultCount">—</b></div><div class="results" id="results"></div></div><a class="btn gallery-link" href="./vehicles.html">گالری خودروها</a><button class="btn" id="home">نمای کلی</button><button id="style" class="active">نقشه رنگی</button><button id="fit">نمایش کل نقشه</button><button id="clearPins">پاک‌کردن نشانگر انتخابی</button></div>
- <div class="map-color-guide" id="mapColorGuide" aria-label="راهنمای رنگ نشانگرهای نقشه"><div class="guide-title">راهنمای رنگ نشانگرها · هر رنگ نشان‌دهنده نوع آیتم است</div></div>
  <section class="detail" id="detail" aria-live="polite">
   <div class="detail-photo"><img id="detailImage" alt="تصویر آیتم انتخاب‌شده" hidden><div id="detailImageFallback"><span id="detailFallbackGlyph">📍</span><small>تصویر تأییدشده برای این مورد هنوز اضافه نشده</small></div></div>
   <div class="detail-content"><div class="detail-top"><div class="eyebrow" id="detailType">جزئیات آیتم انتخاب‌شده</div><button class="x" id="closeDetail" aria-label="بستن">×</button></div>
@@ -605,7 +623,7 @@ function filtered(){
   .sort((a,b)=>b.score-a.score||String(a.item.name||'').localeCompare(String(b.item.name||''),'fa'))
   .map(entry=>entry.item);
 }
-function renderCategories(){const counts={};all.forEach(x=>counts[x.kind]=(counts[x.kind]||0)+1);const keys=Object.keys(counts).sort((a,b)=>kindName(a).localeCompare(kindName(b),'fa'));$('#categories').innerHTML='<button class="category '+(activeKind==='all'?'active':'')+'" data-kind="all"><span class="cat-left">🌐 همه دسته‌ها</span><span class="count">'+all.length.toLocaleString()+'</span></button>'+keys.map(k=>'<button class="category '+(activeKind===k?'active':'')+'" data-kind="'+k+'"><span class="cat-left"><i class="dot" style="background:'+COLORS[k]+'"></i>'+esc(kindName(k))+'</span><span class="count">'+counts[k].toLocaleString()+'</span></button>').join('');const guide=$('#mapColorGuide');if(guide)guide.innerHTML='<div class="guide-title">راهنمای رنگ نشانگرها · هر رنگ نشان‌دهنده نوع آیتم است</div>'+keys.map(k=>'<span class="guide-item"><i class="guide-dot" style="background:'+ (COLORS[k]||'#e9edf7') +';color:'+(COLORS[k]||'#e9edf7')+'"></i>'+esc(kindName(k))+'</span>').join('');document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{activeKind=b.dataset.kind;activeGroup='all';document.querySelectorAll('[data-group]').forEach(t=>t.classList.toggle('active',t.dataset.group==='all'));render()})}
+function renderCategories(){const counts={};all.forEach(x=>counts[x.kind]=(counts[x.kind]||0)+1);const keys=Object.keys(counts).sort((a,b)=>kindName(a).localeCompare(kindName(b),'fa'));$('#categories').innerHTML='<button class="category '+(activeKind==='all'?'active':'')+'" data-kind="all"><span class="cat-left">🌐 همه دسته‌ها</span><span class="count">'+all.length.toLocaleString()+'</span></button>'+keys.map(k=>'<button class="category '+(activeKind===k?'active':'')+'" data-kind="'+k+'"><span class="cat-left"><i class="dot" style="background:'+COLORS[k]+'"></i>'+esc(kindName(k))+'</span><span class="count">'+counts[k].toLocaleString()+'</span></button>').join('');document.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{activeKind=b.dataset.kind;activeGroup='all';document.querySelectorAll('[data-group]').forEach(t=>t.classList.toggle('active',t.dataset.group==='all'));render()})}
 function popup(x){
  selected=x;
  $('#detailType').textContent=kindName(x.kind)+' · '+(x.type||'مورد نقشه');
