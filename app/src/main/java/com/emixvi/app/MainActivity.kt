@@ -1,5 +1,7 @@
 package com.emixvi.app
 
+import android.animation.AnimatorSet
+import android.animation.ObjectAnimator
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -7,17 +9,20 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.view.animation.AccelerateDecelerateInterpolator
 import android.webkit.*
 import android.widget.ProgressBar
+import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 
-// EmiX.VI Android entry point with website-aware deep links. Build revision 3.
 class MainActivity : ComponentActivity() {
     private lateinit var webView: WebView
     private lateinit var progress: ProgressBar
+    private lateinit var splashOverlay: View
+    private lateinit var splashLogo: TextView
     private var uploadCallback: ValueCallback<Array<Uri>>? = null
 
     private val filePicker = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -43,6 +48,9 @@ class MainActivity : ComponentActivity() {
 
         webView = findViewById(R.id.webView)
         progress = findViewById(R.id.progressBar)
+        splashOverlay = findViewById(R.id.splashOverlay)
+        splashLogo = findViewById(R.id.splashLogo)
+        animateWelcome()
 
         webView.settings.apply {
             javaScriptEnabled = true
@@ -65,6 +73,7 @@ class MainActivity : ComponentActivity() {
 
             override fun onPageFinished(view: WebView?, url: String?) {
                 progress.visibility = View.GONE
+                hideWelcome()
                 super.onPageFinished(view, url)
             }
 
@@ -126,6 +135,28 @@ class MainActivity : ComponentActivity() {
         if (incoming != null) openInternal(incoming) else webView.loadUrl(homeUrl)
     }
 
+    private fun animateWelcome() {
+        splashLogo.alpha = 0f
+        splashLogo.scaleX = 0.78f
+        splashLogo.scaleY = 0.78f
+        val fade = ObjectAnimator.ofFloat(splashLogo, View.ALPHA, 0f, 1f)
+        val growX = ObjectAnimator.ofFloat(splashLogo, View.SCALE_X, 0.78f, 1f)
+        val growY = ObjectAnimator.ofFloat(splashLogo, View.SCALE_Y, 0.78f, 1f)
+        AnimatorSet().apply {
+            playTogether(fade, growX, growY)
+            duration = 850
+            interpolator = AccelerateDecelerateInterpolator()
+            start()
+        }
+    }
+
+    private fun hideWelcome() {
+        if (splashOverlay.visibility != View.VISIBLE) return
+        splashOverlay.animate().alpha(0f).setDuration(420).withEndAction {
+            splashOverlay.visibility = View.GONE
+        }.start()
+    }
+
     private fun openInternal(uri: Uri) {
         val target = when {
             uri.scheme == "https" && uri.host == "imanrevenge22-dot.github.io" &&
@@ -143,7 +174,7 @@ class MainActivity : ComponentActivity() {
     private fun offlineHtml() = """
         <!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1">
         <style>body{margin:0;background:#090a0d;color:#fff;font:16px sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center}
-        main{padding:32px}h1{color:#ff453a}button{background:linear-gradient(90deg,#ff3030,#ff8a24);border:0;border-radius:14px;padding:14px 26px;color:white;font-weight:bold}</style>
+        main{padding:32px}h1{color:#ff45d4}button{background:linear-gradient(90deg,#a020f0,#ff3caa);border:0;border-radius:14px;padding:14px 26px;color:white;font-weight:bold}</style>
         </head><body><main><h1>EmiX.VI</h1><p>اتصال اینترنت برقرار نیست.</p><button onclick="location.reload()">تلاش دوباره</button></main></body></html>
     """.trimIndent()
 
