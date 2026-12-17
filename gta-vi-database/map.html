@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b14"><title>EmiX.VI — نقشه تعاملی GTA VI</title>
+<link rel="preload" href="./safe-map-data.json?v=2" as="fetch" crossorigin="anonymous">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(error=>console.warn("Map cache unavailable:",error)),{once:true})}</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="preconnect" href="https://gta6.fbritoferreira.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" media="print" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" onload="this.media='all'" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css';this.onload=()=>this.media='all'">
 <link rel="stylesheet" media="print" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css" onload="this.media='all'" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css';this.onload=()=>this.media='all'">
@@ -879,7 +881,7 @@ $('#fullscreen').onclick=async()=>{
 };
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)$('#fullscreen').textContent='تمام‌صفحه ⛶';setTimeout(()=>map&&map.invalidateSize({pan:false}),120)});
 $('#home').onclick=()=>map.fitBounds([[0,0],[-1024,1024]]);$('#style').onclick=()=>{const b=$('#style');const day=b.classList.toggle('active');b.textContent=day?'نقشه رنگی':'نقشه شب';addBaseTiles(day?'day':'night');};
-async function loadMapScript(url,timeoutMs=6500){
+async function loadMapScript(url,timeoutMs=4000){
  return new Promise((resolve,reject)=>{
   const el=document.createElement('script');let settled=false;
   const timer=setTimeout(()=>{if(settled)return;settled=true;el.remove();reject(Error('Script timeout: '+url))},timeoutMs);
@@ -891,9 +893,8 @@ async function loadMapScript(url,timeoutMs=6500){
 async function ensureMapLibraries(){
  if(!window.L){
   const sources=[
-   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js',
    'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js',
-   'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'
+   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js'
   ];
   let lastError;
   for(const src of sources){try{await loadMapScript(src);if(window.L)break}catch(e){lastError=e}}
@@ -901,9 +902,8 @@ async function ensureMapLibraries(){
  }
  if(typeof L.markerClusterGroup!=='function'){
   const sources=[
-   'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js',
    'https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js',
-   'https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js'
+   'https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js'
   ];
   for(const src of sources){try{await loadMapScript(src);if(typeof L.markerClusterGroup==='function')break}catch(e){console.warn(e)}}
  }
@@ -914,7 +914,7 @@ async function load(){
   const dataPromise=(async()=>{
    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),18000);
    let response;
-   try{response=await fetch('./safe-map-data.json?v=2',{cache:'force-cache',signal:controller.signal})}finally{clearTimeout(timeout)}
+   try{response=await fetch('./safe-map-data.json?v=2',{cache:'default',signal:controller.signal})}finally{clearTimeout(timeout)}
    if(!response.ok)throw Error('Local database HTTP '+response.status);
    const data=await response.json();
    if(!Array.isArray(data.locations)||!Array.isArray(data.places))throw Error('Local database format is invalid');
@@ -962,7 +962,7 @@ if(vehicleId||vehicleName){
  const loading=$('#loading');
  loading.classList.remove('hide');
  loading.style.cssText='position:absolute;inset:0;z-index:600;display:block;padding:0;background:#090b14';
- loading.innerHTML='<iframe title="نقشه اصلی GTA VI" src="https://gta6.fbritoferreira.com/" style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#090b14" loading="eager" referrerpolicy="no-referrer"></iframe><div style="position:absolute;top:8px;right:8px;z-index:3;display:flex;gap:6px;align-items:center;background:#111827eF;border:1px solid #ffffff30;border-radius:8px;padding:7px 10px;color:#fff;font:11px Vazirmatn,sans-serif"><span>نمای جایگزین نقشه</span><a href="https://gta6.fbritoferreira.com/" target="_blank" rel="noopener" style="color:#ff9bd1">بازکردن کامل ↗</a><button onclick="location.reload()" style="border:0;background:#ffffff18;color:white;border-radius:5px;padding:4px 7px">تلاش مجدد</button></div>';
+ loading.innerHTML='<div style="position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:#090b14;color:#fff;font:14px Vazirmatn,sans-serif"><strong>اتصال به نقشه کامل نشد</strong><span style="color:#9ba2b4;font-size:12px">لطفاً اتصال اینترنت را بررسی کن و دوباره تلاش کن.</span><button onclick="location.reload()" style="border:1px solid #ff5eae;background:#ff5eae;color:#090b14;border-radius:9px;padding:9px 18px;font:inherit;cursor:pointer">تلاش دوباره</button></div>';;
 }
 }
 load();
