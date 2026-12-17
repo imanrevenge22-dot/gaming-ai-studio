@@ -128,7 +128,7 @@ footer{border-color:#ffffff18;background:#0d0f11}
 <div class="modal" id="modal"><article class="dialog" id="dialog"></article></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let all=[],filtered=[],kind=new URLSearchParams(location.search).get('kind')||'all',page=1,selected=null;const perPage=24;if(!['all','car','moto','other'].includes(kind))kind='all';
+const pageParams=new URLSearchParams(location.search);let all=[],filtered=[],kind=pageParams.get('kind')||'all',page=1,selected=null;const initialQuery=pageParams.get('q')||'';const perPage=24;if(!['all','car','moto','other'].includes(kind))kind='all';
 function category(x){
  const s=[x.name,x.type,x.description].join(' ').toLowerCase();
  if(/motorcycle|motorbike|motorcycle|scooter|manchez|avarus|daemon|carbon rs|bati|faggio|sanchez|nagasaki|dirt.?bike|chopper|double t|enduro|fcr 1000|lectro|nightblade|zombie bobber|zombie chopper|cruiser|sovereign|scorcher/.test(s))return 'moto';
@@ -189,7 +189,7 @@ function openItem(x){
  $('#modal').classList.add('show');$('#close').onclick=()=>$('#modal').classList.remove('show');
 }
 $('#modal').onclick=e=>{if(e.target.id==='modal')$('#modal').classList.remove('show')};
-$('#q').oninput=()=>{page=1;render()};
+$('#q').value=initialQuery;$('#q').oninput=()=>{page=1;render()};
 document.querySelectorAll('[data-kind]').forEach(b=>{b.classList.toggle('active',b.dataset.kind===kind);b.onclick=()=>{kind=b.dataset.kind;page=1;const u=new URL(location.href);if(kind==='all')u.searchParams.delete('kind');else u.searchParams.set('kind',kind);history.replaceState({},'',u);document.querySelectorAll('[data-kind]').forEach(t=>t.classList.toggle('active',t===b));render()}});
 $('#reset').onclick=()=>{$('#q').value='';kind='all';page=1;document.querySelectorAll('[data-kind]').forEach(t=>t.classList.toggle('active',t.dataset.kind==='all'));render()};
 $('#prev').onclick=()=>{page--;render();window.scrollTo({top:250,behavior:'smooth'})};
