@@ -13,9 +13,21 @@ const categories = [
   { icon: Compass, title: "نقشه بازی", detail: "مکان‌ها و نقاط مهم", count: "نقشه تعاملی" },
 ];
 
+const searchItems = [
+  { title: "خودروها", detail: "جست‌وجو در دیتابیس ماشین‌ها", keywords: "ماشین car خودرو وسیله", href: "/legacy/vehicles.html?kind=car" },
+  { title: "موتورها", detail: "دیتابیس موتورها و موتورهای اسپرت", keywords: "موتور موتور سیکلت bike moto motorcycle", href: "/legacy/vehicles.html?kind=moto" },
+  { title: "نقشه تعاملی", detail: "مکان‌ها و نمایش وسایل روی نقشه", keywords: "map مکان نقشه لوکیشن", href: "/legacy/map.html" },
+  { title: "گالری کاربران", detail: "تصاویر تأییدشده جامعه EmiX", keywords: "گالری عکس کاربران community", href: "/legacy/community.html" },
+  { title: "ورود و ثبت‌نام", detail: "ورود به حساب و گاراژ شخصی", keywords: "login signup account حساب", href: "/legacy/auth.html" },
+];
+
 export default function HomePage() {
   const [drawer, setDrawer] = useState(false);
   const [query, setQuery] = useState("");
+  const normalizedQuery = query.trim().toLocaleLowerCase();
+  const searchResults = normalizedQuery
+    ? searchItems.filter(item => `${item.title} ${item.detail} ${item.keywords}`.toLocaleLowerCase().includes(normalizedQuery)).slice(0, 5)
+    : [];
 
   return (
     <main className="min-h-screen overflow-hidden bg-ink text-white">
@@ -28,10 +40,11 @@ export default function HomePage() {
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent shadow-glow"><Gamepad2 size={22}/></span>
             <span>EmiX<span className="text-accent">.VI</span></span>
           </a>
-          <div className="mx-auto hidden w-full max-w-[470px] items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3 md:flex">
+          <div className="relative mx-auto hidden w-full max-w-[470px] items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3 md:flex">
             <Search size={18} className="text-white/40"/>
-            <input value={query} onChange={e => setQuery(e.target.value)} placeholder="جست‌وجوی خودرو، موتور، مکان..." className="w-full bg-transparent text-sm outline-none placeholder:text-white/35"/>
-            <kbd className="rounded-md border border-white/10 px-2 py-1 text-[10px] text-white/35">⌘ K</kbd>
+            <input value={query} onChange={e => setQuery(e.target.value)} onKeyDown={e => { if (e.key === "Enter") window.location.href = searchResults[0]?.href || `/legacy/vehicles.html?q=${encodeURIComponent(query)}`; }} placeholder="جست‌وجوی خودرو، موتور، مکان..." className="w-full bg-transparent text-sm outline-none placeholder:text-white/35" aria-label="جست‌وجو در EmiX.VI"/>
+            <kbd className="rounded-md border border-white/10 px-2 py-1 text-[10px] text-white/35">↵</kbd>
+            {normalizedQuery && <div className="absolute right-0 top-[calc(100%+10px)] z-50 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#11151d] p-2 shadow-2xl">{searchResults.length ? searchResults.map(item => <a key={item.title} href={item.href} className="block rounded-xl px-4 py-3 transition hover:bg-white/[0.07]"><span className="block text-sm font-bold">{item.title}</span><span className="mt-1 block text-xs text-white/45">{item.detail}</span></a>) : <a href={`/legacy/vehicles.html?q=${encodeURIComponent(query)}`} className="block rounded-xl px-4 py-3 text-sm hover:bg-white/[0.07]">جست‌وجوی «{query}» در همه وسایل نقلیه</a>}</div>}
           </div>
           <nav className="hidden items-center gap-7 text-sm text-white/65 lg:flex">
             <a className="transition hover:text-white" href="#explore">کاوش</a>
@@ -123,7 +136,7 @@ export default function HomePage() {
       <AnimatePresence>
         {drawer && <><motion.button aria-label="بستن منو" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={()=>setDrawer(false)} className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm"/><motion.aside initial={{x:"100%"}} animate={{x:0}} exit={{x:"100%"}} transition={{type:"spring",damping:28,stiffness:260}} className="fixed right-0 top-0 z-[60] flex h-full w-[min(390px,88vw)] flex-col border-l border-white/10 bg-[#0e1118] p-6 shadow-2xl">
           <div className="flex items-center justify-between border-b border-white/10 pb-6"><div className="text-xl font-black">EmiX<span className="text-accent">.VI</span></div><button onClick={()=>setDrawer(false)} className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 hover:bg-white/10"><X size={19}/></button></div>
-          <div className="mt-7 rounded-xl border border-white/10 bg-white/[0.04] p-3"><div className="flex items-center gap-2 text-white/40"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="جست‌وجو در EmiX..." className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/35"/></div></div>
+          <div className="relative mt-7 rounded-xl border border-white/10 bg-white/[0.04] p-3"><div className="flex items-center gap-2 text-white/40"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==="Enter")window.location.href=searchResults[0]?.href||`/legacy/vehicles.html?q=${encodeURIComponent(query)}`;}} placeholder="جست‌وجو در EmiX..." className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/35" aria-label="جست‌وجو در EmiX"/></div>{normalizedQuery && <div className="mt-2 border-t border-white/10 pt-2">{searchResults.length ? searchResults.map(item=><a key={item.title} href={item.href} onClick={()=>setDrawer(false)} className="block rounded-lg px-3 py-3 hover:bg-white/[0.06]"><span className="block text-sm font-bold">{item.title}</span><span className="mt-1 block text-xs text-white/45">{item.detail}</span></a>) : <a href={`/legacy/vehicles.html?q=${encodeURIComponent(query)}`} onClick={()=>setDrawer(false)} className="block rounded-lg px-3 py-3 text-sm hover:bg-white/[0.06]">جست‌وجوی «{query}» در همه وسایل نقلیه</a>}</div>}</div>
           <nav className="mt-7 flex flex-col gap-2 text-sm">{[["صفحه اصلی","#"],["خودروها","/legacy/vehicles.html"],["موتورها","/legacy/vehicles.html?kind=moto"],["نقشه تعاملی","/legacy/map.html"],["گالری کاربران","/legacy/community.html"],["ورود / ثبت‌نام","/legacy/auth.html"]].map(([label,href])=><a key={label} href={href} onClick={()=>setDrawer(false)} className="flex items-center justify-between rounded-xl px-4 py-4 text-white/75 transition hover:bg-white/[0.06] hover:text-white">{label}<ChevronLeft size={16} className="text-white/25"/></a>)}</nav>
           <div className="mt-auto rounded-2xl border border-accent/20 bg-accent/10 p-4"><div className="text-sm font-bold">VICE CITY DATABASE</div><p className="mt-2 text-xs leading-6 text-white/45">همه چیز درباره دنیای GTA VI، در یک تجربه یکپارچه.</p></div>
         </motion.aside></>}
