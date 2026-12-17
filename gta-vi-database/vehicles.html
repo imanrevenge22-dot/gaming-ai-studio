@@ -130,7 +130,7 @@ footer{border-color:#ffffff18;background:#0d0f11}
 </head>
 <body>
 <header class="top" style="position:sticky"><a class="brand" href="./map.html">EMIRO<b>X</b>G <span style="color:#fff">· VI</span></a><div class="top-actions"><a class="btn" href="./map.html">بازگشت به نقشه</a><a class="btn" href="./news.html">اخبار GTA VI</a><a class="btn" href="./auth.html">ورود کاربران</a><a class="btn" href="./community.html">گالری جامعه</a><a class="btn primary" href="https://t.me/EmiroXG" target="_blank" rel="noopener noreferrer">عضویت در تلگرام ↗</a></div></header>
-<section class="hero"><div class="eyebrow">EMIROXG PRESENTS · VEHICLE DATABASE</div><h1>تمام ماشین‌های <span style="color:var(--pink)">GTA VI</span></h1><p>فهرست ماشین‌ها و وسایل نقلیه لئونیدا. اطلاعات این فهرست از دیتابیس جامعه طرفداران آمده و <strong>به معنی تأیید رسمی Rockstar نیست.</strong></p><p><a class="btn" href="https://www.gtabase.com/de/gta-6/fahrzeuge/" target="_blank" rel="noopener noreferrer">مشاهده فهرست و تصاویر در GTABase ↗</a></p></section>
+<section class="hero"><div class="eyebrow">EMIROXG PRESENTS · VEHICLE DATABASE</div><h1>تمام ماشین‌های <span style="color:var(--pink)">GTA VI</span></h1><p>فهرست ماشین‌ها و وسایل نقلیه لئونیدا. اطلاعات این فهرست از دیتابیس جامعه طرفداران آمده و <strong>به معنی تأیید رسمی Rockstar نیست.</strong></p><p>تصاویر مرجع فقط در مواردی نمایش داده می‌شوند که منبع قابل استفاده و در دسترس باشد؛ برای موارد دیگر تصویر جایگزین مشخص شده است.</p></section>
 <main class="wrap"><div class="toolbar"><input id="q" class="search" placeholder="جست‌وجوی نام خودرو، برند یا مدل..."><button class="btn" id="reset">پاک‌کردن فیلترها</button></div>
 <nav class="filters" id="filters"><button class="filter active" data-kind="all">🚘 همه وسایل</button><button class="filter" data-kind="car">🚗 ماشین‌ها</button><button class="filter" data-kind="moto">🏍️ موتورها</button><button class="filter" data-kind="other">🚤 سایر وسایل</button></nav>
 <div class="status"><span id="count">در حال بارگذاری...</span><span>COMMUNITY DATABASE · NOT OFFICIAL</span></div><section class="grid" id="grid"><div class="empty">در حال دریافت فهرست ماشین‌ها…</div></section><div class="pagination"><button class="btn" id="prev">قبلی</button><span id="page">۱ / ۱</span><button class="btn" id="next">بعدی</button></div></main>
@@ -208,8 +208,8 @@ async function load(){
  try{
   const r=await fetch('./safe-map-data.json?v=2',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);
   const data=await r.json();
-  const blocked=/\b(weapon|weapons|gun|guns|ammo|ammunition|firearm|firearms|rifle|pistol|shotgun|grenade|bomb|explosive|fighter jets?|military aircraft)\b/i;
-  all=[...(data.locations||[]),...(data.places||[])].filter(x=>x.kind==='vehicle'&&!blocked.test([x.name,x.type,x.description].join(' '))).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  const blocked=/\b(weapon|weapons|gun|guns|ammo|ammunition|firearm|firearms|rifle|pistol|shotgun|grenade|bomb|explosive|fighter jets?|fighter aircraft|military|army|armored vehicle|tank|combat aircraft)\b/i;
+  all=[...(data.locations||[]),...(data.places||[])].filter(x=>x.kind==='vehicle'&&!blocked.test([x.name,x.type,x.description,x.category,x.class].join(' '))).sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   render();
  }catch(e){$('#grid').innerHTML='<div class="empty">دریافت دیتابیس ممکن نشد. اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کن.</div>';$('#count').textContent='خطا در بارگذاری';console.error(e)}
 }
