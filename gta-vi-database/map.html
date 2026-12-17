@@ -801,7 +801,7 @@ new MutationObserver(records=>records.forEach(r=>{
   if(!link)return;
   e.preventDefault();
   e.stopPropagation();
-  location.assign(new URL('./vehicles.html',location.href).href);
+  window.top.location.assign(new URL('./vehicles.html',window.top.location.href).href);
  };
  document.addEventListener('click',goToGallery,true);
 })();
