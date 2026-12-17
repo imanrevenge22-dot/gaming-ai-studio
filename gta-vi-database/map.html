@@ -531,7 +531,7 @@ main>aside{display:none!important}
   <div class="map-legend">برای دیدن جزئیات روی نشانگر بزن. اطلاعات انتخاب‌شده پایین نقشه نمایش داده می‌شود.</div>
   <div class="loading" id="loading"><div><div class="spinner"></div><b>در حال بارگذاری نقشه و دیتابیس…</b><p class="sub">بار اول ممکن است چند لحظه طول بکشد.</p></div></div>
  </div>
- <div class="map-tools" dir="rtl"><div class="global-search" id="globalSearch"><div class="searchbox"><input id="search" placeholder="جست‌وجوی مکان، خودرو یا آیتم..."></div></div><a class="btn gallery-link" href="./vehicles.html" target="_top">گالری خودروها</a><button class="btn" id="home">نمای کلی</button><button id="style" class="active">نقشه رنگی</button><button id="fit">نمایش کل نقشه</button><button id="clearPins">پاک‌کردن نشانگر انتخابی</button></div>
+ <div class="map-tools" dir="rtl"><div class="global-search" id="globalSearch"><div class="searchbox"><input id="search" placeholder="جست‌وجوی مکان، خودرو یا آیتم..."></div></div><a class="btn gallery-link" id="vehicleGalleryLink" href="./vehicles.html" target="_top">گالری خودروها</a></div>
  <section class="detail" id="detail" aria-live="polite">
   <div class="detail-photo"><img id="detailImage" alt="تصویر آیتم انتخاب‌شده" hidden><div id="detailImageFallback"><span id="detailFallbackGlyph">📍</span><small>تصویر تأییدشده برای این مورد هنوز اضافه نشده</small></div></div>
   <div class="detail-content"><div class="detail-top"><div class="eyebrow" id="detailType">جزئیات آیتم انتخاب‌شده</div><button class="x" id="closeDetail" aria-label="بستن">×</button></div>
@@ -741,10 +741,16 @@ function renderMarkers(){
  if(added.length){if(markerLayer.addLayers)markerLayer.addLayers(added);else added.forEach(marker=>marker.addTo(markerLayer))}
  markers=renderItems.map(x=>markerCache.get(x.key)).filter(Boolean);
 }
-function render(){visible=filtered();scheduleMarkerRender();renderCategories()}
+function render(){visible=filtered();scheduleMarkerRender()}
 
 function save(){localStorage.setItem('vi-map-found',JSON.stringify([...found]));localStorage.setItem('vi-map-favs',JSON.stringify([...favs]));render()}
 
+const galleryLink=$('#vehicleGalleryLink');
+if(galleryLink)galleryLink.addEventListener('click',event=>{
+ event.preventDefault();
+ const destination=new URL('./vehicles.html',window.top.location.href);
+ window.top.location.assign(destination.href);
+});
 const initialQuery=new URLSearchParams(location.search).get('q');
 if(initialQuery){$('#search').value=initialQuery;}
 let searchTimer;$('#search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(render,130)});$('#foundToggle').onclick=()=>{hideFound=!hideFound;$('#foundToggle').classList.toggle('active',hideFound);$('#foundToggle').textContent=hideFound?'نمایش پیدا‌شده‌ها':'مخفی‌کردن پیدا‌شده‌ها';render()};$('#favToggle').onclick=()=>{onlyFav=!onlyFav;$('#favToggle').classList.toggle('active',onlyFav);render()};$('#reset').onclick=()=>{activeKind='all';activeGroup='all';onlyFav=false;hideFound=false;$('#search').value='';document.querySelectorAll('[data-group]').forEach(b=>b.classList.toggle('active',b.dataset.group==='all'));$('#favToggle').classList.remove('active');$('#foundToggle').classList.remove('active');$('#foundToggle').textContent='مخفی‌کردن پیدا‌شده‌ها';render()};document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{activeGroup=b.dataset.group;activeKind='all';document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('active',x===b));render()});
