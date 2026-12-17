@@ -197,7 +197,8 @@ async function loadSubmissions(){
  const {data,error}=await query;
  if(error){root.innerHTML='<div class="empty">دریافت ارسال‌ها ناموفق بود.<br>'+esc(explain(error))+'</div>';return;}
  if(!data?.length){root.innerHTML='<div class="empty">موردی در این دسته وجود ندارد.</div>';return;}
- lastSubmissions=data;\n const items=await Promise.all(data.map(async item=>{
+ lastSubmissions=data;
+ const items=await Promise.all(data.map(async item=>{
   let image='';
   if(item.image_path){const {data:img,error:imgError}=await db.storage.from('vehicle-submissions').createSignedUrl(item.image_path,300);if(!imgError)image=img?.signedUrl||'';}
   return {...item,image};
@@ -256,7 +257,7 @@ async function loadReports(){
 function csvExport(rows,filename){
  if(!rows?.length){alert('داده‌ای برای خروجی وجود ندارد.');return;}
  const keys=Object.keys(rows[0]),quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const csv='\\uFEFF'+[keys.map(quote).join(','),...rows.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\\r\\n');
+ const csv='\uFEFF'+[keys.map(quote).join(','),...rows.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\r\n');
  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
 }
